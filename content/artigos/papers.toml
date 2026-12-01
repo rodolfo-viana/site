@@ -46,3 +46,18 @@ pdf_url = "https://dl.acm.org/doi/pdf/10.1145/3815420"
 authors = [
     { given = "Rodolfo O.", family = "Viana" },
 ]
+
+[[articles]]
+title = "Ranking MRI Reconstructions from Incomplete Fourier Measurements"
+journal = "Proceedings of the 44th International Conference on Machine Learning"
+date = 2027-07-21
+year = 2027
+volume = "53"
+issue = "3"
+pages = "183--192"
+doi = "10.1145/3815420"
+article_url = "https://dl.acm.org/doi/10.1145/3815420"
+pdf_url = "https://dl.acm.org/doi/pdf/10.1145/3815420"
+authors = [
+    { given = "Rodolfo O.", family = "Viana" },
+]
