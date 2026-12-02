@@ -1,0 +1,37 @@
+/* Keep long mathematical expressions and wide data tables readable on a phone. */
+.prose .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.2em;
+}
+.prose .katex-display > .katex {
+    width: max-content;
+    min-width: 100%;
+}
+
+.prose .footnotes-list {
+    padding-inline-start: 2em;
+}
+
+.prose .footnotes-list > li {
+    margin: 0;
+    padding-inline-start: 0.35em;
+}
+
+.prose .footnotes-list > li + li {
+    margin-block-start: 1em;
+}
+
+.prose .footnotes-list > li > p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+@media (max-width: 48rem) {
+    .prose table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
