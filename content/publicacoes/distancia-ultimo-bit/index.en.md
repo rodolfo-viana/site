@@ -136,8 +136,8 @@ print(Fraction("31.99") < ratio < 32)
 
 The answer is `True`. Both crossings lie far beyond column 8193. In the CPU and GPU passes, all 16,388 outputs agreed bit for bit with enumeration. A crossing displaced by nearly \\(32\\tau\\) can coexist with an entire image of correct answers. I can also move the site to \\(p=2^k\\) and use \\(h=1+2^{k-53}\\). The plot shows the ratio computed with fractions for each mask, without allocating the larger images.
 
-{{ result_chart(id="edt-crossings", image="crossings.png", title="Error in the crossing position",
-    alt="On a logarithmic scale, extrapolated crossing error divided by tolerance grows from about one half to just under 4,096. The point at k equal to 13 is just below 32.") }}
+{{ result_chart(id="edt-crossings", title="Error in the crossing position",
+    description="On a logarithmic scale, extrapolated crossing error divided by tolerance grows from about one half to just under 4,096. The point at k equal to 13 is just below 32.") }}
 
 ## What I can bound inside the grid
 
@@ -217,8 +217,8 @@ Two dense examples give the bound some scale. First take a fully marked \\(1\\ti
 
 For the second example, mark every point of a \\(2\\times n\\) mask with spacings \\((2^{100},1)\\). Every \\(f\_p\\) on the final axis is zero, but the preceding axis supplied an upper bound of \\(B=2^{200}\\). This gives \\(G=B\\) and \\(\\tau=2^{154}\\). All finite crossings lie between zero and \\(2^{80}\\). Every site survives. At every query the rounded window endpoints are \\(-\\tau\\) and \\(+\\tau\\). Each of the \\(n\\) queries visits exactly \\(n\\) candidates. The minimum at every position is zero and its winner is unique. The quadratic work in this pass comes from the scale bound it inherited.
 
-{{ result_chart(id="edt-work", image="work.png", title="Cost evaluations per query",
-    alt="On the left, measured means stay close to one for Bernoulli masks and follow the line length for the dense anisotropic mask. On the right, the unit-grid formula increases beyond exponent 22.") }}
+{{ result_chart(id="edt-work", title="Cost evaluations per query",
+    description="Bernoulli masks average close to one evaluation per query. For the dense anisotropic mask, the average equals the line length. The unit-grid formula gives one evaluation per query through exponent 22 and increases from exponent 23 onward.") }}
 
 I also measured time. Visiting the same number of sites can have quite different memory costs. I compiled three line routines for the same CPU, the stack with a margin, a contiguous enumeration with precomputed squares, and the envelope that evaluates a single site. Each batch contained 64 lines. I pinned one logical core on a Ryzen 9 5900XT, used GCC 15.2 with `-O3`, and disabled floating-point contraction. Timing started after scratch allocation and included table or tolerance setup and output writes. After three warm-ups I balanced the six possible orders of the routines over twelve repetitions. The medians below are in milliseconds.
 
@@ -264,8 +264,8 @@ Because this volume is isotropic, there's a third practical convention. I can co
 
 For a radius \\(t\\), define \\(C(t)\\) as the number of pore centers whose distance to the nearest solid center is **less than or equal to** \\(t\\). The first four radii I tried, one, two, five and ten voxel widths, gave identical counts. After observing differences in the maps, I specified a second analysis before computing any more counts. On an isotropic grid, integer offsets whose squares sum to \\(j\\) occupy one shell. I took every attainable \\(j\\) up to the deepest pore voxel and used \\(t\_j=\\rho(h\\sqrt j)\\) with **one rounding**. I checked each threshold by comparing \\(h^2j\\) as a fraction with the squared midpoints between adjacent floating-point numbers. This kept an extra rounding from creeping into the ruler I was using for the comparison.
 
-{{ result_chart(id="edt-counts", image="counts.png", title="Difference in pore voxel counts for Berea sandstone",
-    alt="The count difference is zero at 157 of 163 radii. The highest difference is 42 voxels at 27.2543 micrometers. The other five are one or two voxels.", data="edt-counts") }}
+{{ result_chart(id="edt-counts", title="Difference in pore voxel counts for Berea sandstone",
+    description="The count difference is zero at 157 of 163 radii. The highest difference is 42 voxels at 27.2543 micrometers. The other five are one or two voxels.", data="edt-counts") }}
 
 At the largest discrepancy, \\(j=26\\), all 8,310 voxels on the shell lie at the same geometric distance from the rock. The stored value \\(t\_{26}\\) falls just **below** the real value of \\(h\\sqrt{26}\\). In fact \\(\\lfloor t\_{26}^2/h^2\\rfloor=25\\) when I use the stored values and compare them in real arithmetic. An integer rule including shells \\(j\\le26\\) counts all 8,310. A geometric comparison with the stored physical radius excludes all 8,310. Here is what happened between those two endpoints.
 

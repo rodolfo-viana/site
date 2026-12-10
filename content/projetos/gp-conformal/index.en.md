@@ -280,7 +280,7 @@ The table shows that, in the case of NE-GP, raw prediction coverages vary from 9
 After applying the conformal method, coverages are consistently adjusted to values close to 90%, which is the desired nominal coverage level. This result confirms the effectiveness of conformal prediction in calibrating prediction intervals to achieve desired coverage, regardless of model or dataset.
 
 {{ gp_prediction_intervals(label="Prediction intervals for seed 42",
-    alt="Observed and predicted values for CCPP, Concrete, and Naval. Six panels compare intervals before and after calibration for NE-GP and NE-SVGP.",
+    description="For seed 42, calibration reduces the average prediction interval width for both NE-GP and NE-SVGP on CCPP, Concrete, and Naval. On CCPP, the intervals narrow more for NE-GP than for NE-SVGP.",
     raw="Raw interval", calibrated="Conformal interval", observed="Observed", predicted="Predicted",
     index="Index", value="Value") }}
 

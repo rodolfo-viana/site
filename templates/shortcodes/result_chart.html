@@ -3,6 +3,6 @@
 <script type="module" src="{{ get_url(path='js/charts/' ~ page.extra.chart_script ~ '.js') }}"></script>
 {% endif %}
 <figure class="result-chart" id="{{ id }}" aria-label="{{ title }}">
-  <a class="chart-fallback" href="./{{ image }}"><img class="no-lightense" src="./{{ image }}" alt="{{ alt }}" loading="lazy"></a>
+  <p>{{ description }}</p>
   {% if data is defined %}<script type="application/json">{{ load_data(path='data/' ~ data ~ '.json', format='plain') | safe }}</script>{% endif %}
 </figure>

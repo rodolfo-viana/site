@@ -9,11 +9,6 @@ body.dark #gp-conformal-intervals {
   --calibrated-band: #367564;
 }
 
-#gp-conformal-intervals .interval-fallback {
-  display: block;
-  border: 0;
-}
-
 #gp-conformal-intervals :is(.interval-key, .interval-bands:not([hidden]), .interval-symbols) {
   display: flex;
   flex-wrap: wrap;

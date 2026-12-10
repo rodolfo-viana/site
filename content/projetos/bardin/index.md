@@ -314,7 +314,8 @@ A coleta de dados foi realizada através da API do repositório institucional da
 - **Período:** 2015-2024
 - **Campos extraídos:** UUID, handle, título, resumo, data de publicação, campus, curso, autores, orientadores, palavras-chave
 
-{{ bardin_chart(chart="temporal_distribution", title="TCCs por ano") }}
+{{ bardin_chart(chart="temporal_distribution", title="TCCs por ano",
+    description="Em 2020 foram registrados 192 TCCs, o menor total anual da série. O maior foi em 2023, com 2.771 TCCs.") }}
 
 O processo resultou na coleta de 13.213 documentos, armazenados em banco de dados SQLite com esquema normalizado para garantir integridade referencial. Destes, 13.112 possuem resumos e títulos em português, e puderam ser utilizados neste estudo.
 
@@ -395,7 +396,8 @@ Os cinco principais institutos/faculdades em termos de produção foram:
 4. **Faculdade de Odontologia:** 1031 TCCs
 5. **Instituto de Geociências e Ciências Exatas:** 1005 TCCs
 
-{{ bardin_chart(chart="campus_distribution", title="TCCs nos 15 campi com maior produção") }}
+{{ bardin_chart(chart="campus_distribution", title="TCCs nos 15 campi com maior produção",
+    description="O Instituto de Biociências registrou 2.209 TCCs e a Faculdade de Engenharia, 2.083, os dois maiores totais entre os campi.") }}
 
 Os cursos com maior produção foram:
 
@@ -410,7 +412,8 @@ Os cursos com maior produção foram:
 9. **Comunicação: Rádio, Tv e Internet:** 394 TCCs
 10. **Engenharia Ambiental:** 377 TCCs
 
-{{ bardin_chart(chart="course_distribution", title="TCCs nos 20 cursos com maior produção") }}
+{{ bardin_chart(chart="course_distribution", title="TCCs nos 20 cursos com maior produção",
+    description="Ciências Biológicas reuniu 1.249 TCCs e Odontologia, 1.208. Educação Física veio em seguida, com 701.") }}
 
 ## Identificação e Caracterização de Tópicos
 
@@ -631,7 +634,8 @@ Os 10 tópicos mais prevalentes foram:
 
 A análise temporal revelou padrões significativos de evolução dos tópicos ao longo do período estudado:
 
-{{ bardin_chart(chart="temporal_heatmap", title="Participação dos 20 principais tópicos por ano") }}
+{{ bardin_chart(chart="temporal_heatmap", title="Participação dos 20 principais tópicos por ano",
+    description="O tópico 0 passou de 9,5% dos documentos classificados em 2015 para 12,4% em 2019 e 5,7% em 2024. O tópico 1 atingiu 9,0% em 2021.") }}
 
 É possível, ainda, determinar tópicos emergentes e declinantes. Os tópicos identificados com maior crescimento incluem:
 
@@ -641,7 +645,8 @@ A análise temporal revelou padrões significativos de evolução dos tópicos a
 4. **Tópico 48 (Medicina Veterinária - Estágios):** Crescimento em formação prática e estágios curriculares
 5. **Tópico 187 (Câncer Ginecológico):** Crescimento em pesquisas sobre câncer de colo de útero
 
-{{ bardin_chart(chart="emerging_topics", title="Os cinco tópicos de maior crescimento") }}
+{{ bardin_chart(chart="emerging_topics", title="Os cinco tópicos de maior crescimento",
+    description="O tópico 48 passou de 2 documentos em 2021 para 22 em 2024. O tópico 60 chegou a 14 documentos tanto em 2023 quanto em 2024.") }}
 
 Entre os tópicos com tendência de declínio, sugerindo mudanças nas prioridades de pesquisa, estão:
 
@@ -651,13 +656,15 @@ Entre os tópicos com tendência de declínio, sugerindo mudanças nas prioridad
 4. **Tópico 145 (Comércio China-Brasil):** Redução em análises de exportação e importação com a China
 5. **Tópico 63 (Engenharia Automotiva):** Declínio em estudos de simulação de suspensão e projetos SAE
 
-{{ bardin_chart(chart="declining_topics", title="Os cinco tópicos de maior declínio") }}
+{{ bardin_chart(chart="declining_topics", title="Os cinco tópicos de maior declínio",
+    description="Os tópicos 100 e 83 chegaram a 11 documentos cada em 2017. Ambos ficaram com zero documentos de 2020 a 2024.") }}
 
 ## Análise Geográfica
 
 O teste qui-quadrado implementado no sistema avalia a independência entre campus e distribuição de tópicos, permitindo identificar especializações regionais:
 
-{{ bardin_chart(chart="geographic_heatmap", title="Participação dos 15 principais tópicos por campus") }}
+{{ bardin_chart(chart="geographic_heatmap", title="Participação dos 15 principais tópicos por campus",
+    description="No Instituto de Artes, 55,7% dos documentos classificados pertencem ao tópico 0. Na Faculdade de Ciências e Tecnologia, 49,3% pertencem ao tópico 2.") }}
 
 Alguns dos padrões de especialização identificados são:
 
@@ -701,7 +708,8 @@ Alguns dos padrões de especialização identificados são:
 - **Tópico 2 (6,3%):** Urbano, cidade, espaço, bairro - urbanismo e arquitetura
 - **Tópico 55 (5,9%):** Comunicação, público, comunicação público, bauru - relações públicas e comunicação organizacional
 
-{{ bardin_chart(chart="campus_topic_distribution", title="Dez tópicos mais frequentes em cada um dos cinco principais campi") }}
+{{ bardin_chart(chart="campus_topic_distribution", title="Dez tópicos mais frequentes em cada um dos cinco principais campi",
+    description="O tópico 10 liderou no Instituto de Biociências, com 88 documentos. Na Faculdade de Engenharia, o tópico 3 foi o mais frequente, com 124.") }}
 
 ## Limitações Identificadas
 

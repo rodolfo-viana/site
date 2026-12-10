@@ -483,8 +483,8 @@ A tabela mostra os resultados arredondados. As colunas de erro e de diferença d
 
 Em todas as linhas, \\(g\_\\star=-1\\). Para a inicialização constante em \\((1,1)\\), o erro na solução e a diferença de objetivo são zero no ponto avaliado.
 
-{{ result_chart(id="gradient-convergence", image="convergencia.svg", title="Convergência dos gradientes e do erro na solução",
-    alt="Convergência dos gradientes para menos um, partindo de duas inicializações constantes, e redução do erro na solução e da diferença de objetivo para a inicialização em zero") }}
+{{ result_chart(id="gradient-convergence", title="Convergência dos gradientes e do erro na solução",
+    description="À medida que o número de passos aumenta, o gradiente se aproxima de −1 nas duas inicializações. Para a inicialização em zero, o erro na solução e a diferença de objetivo também diminuem.") }}
 
 ## O que as diferenças finitas verificam
 

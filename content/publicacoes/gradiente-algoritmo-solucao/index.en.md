@@ -483,8 +483,8 @@ The table shows the rounded results. The error and objective gap columns corresp
 
 In every row, \\(g\_\\star=-1\\). For the constant initialization at \\((1,1)\\), the solution error and objective gap are zero at the evaluation point.
 
-{{ result_chart(id="gradient-convergence", image="convergencia.en.svg", title="Convergence of gradients and solution error",
-    alt="Gradients converging to minus one from two constant initializations, with decreasing solution error and objective gap for the zero initialization") }}
+{{ result_chart(id="gradient-convergence", title="Convergence of gradients and solution error",
+    description="As the number of steps increases, the gradient approaches −1 from both initializations. With the zero initialization, the solution error and the objective gap also decrease.") }}
 
 ## What finite differences check
 

@@ -314,7 +314,8 @@ Data collection was performed through Unesp's institutional repository API, impl
 - **Period:** 2015-2024
 - **Extracted fields:** UUID, handle, title, abstract, publication date, campus, course, authors, advisors, keywords
 
-{{ bardin_chart(chart="temporal_distribution", title="Undergraduate theses by year") }}
+{{ bardin_chart(chart="temporal_distribution", title="Undergraduate theses by year",
+    description="The annual count was lowest in 2020, with 192 theses, and highest in 2023, with 2,771.") }}
 
 The process resulted in the collection of 13,213 documents, stored in a SQLite database with a normalized schema to ensure referential integrity. Of these, 13,112 have abstracts and titles in Portuguese and could be used in this study.
 
@@ -395,7 +396,8 @@ The five main institutes/faculties in terms of production were:
 4. **Faculty of Dentistry:** 1,031 TCCs
 5. **Institute of Geosciences and Exact Sciences:** 1,005 TCCs
 
-{{ bardin_chart(chart="campus_distribution", title="Undergraduate theses at the 15 most productive campuses") }}
+{{ bardin_chart(chart="campus_distribution", title="Undergraduate theses at the 15 most productive campuses",
+    description="The Institute of Biosciences recorded 2,209 theses and the Faculty of Engineering recorded 2,083, the two highest campus totals.") }}
 
 The courses with the highest production were:
 
@@ -410,7 +412,8 @@ The courses with the highest production were:
 9. **Communication: Radio, TV and Internet:** 394 TCCs
 10. **Environmental Engineering:** 377 TCCs
 
-{{ bardin_chart(chart="course_distribution", title="Undergraduate theses in the 20 most productive degree programs") }}
+{{ bardin_chart(chart="course_distribution", title="Undergraduate theses in the 20 most productive degree programs",
+    description="Biological Sciences accounted for 1,249 theses and Dentistry for 1,208. Physical Education followed with 701.") }}
 
 ## Topic Identification and Characterization
 
@@ -631,7 +634,8 @@ The 10 most prevalent topics were:
 
 Temporal analysis revealed significant patterns in topic evolution throughout the studied period:
 
-{{ bardin_chart(chart="temporal_heatmap", title="Share of the top 20 topics by year") }}
+{{ bardin_chart(chart="temporal_heatmap", title="Share of the top 20 topics by year",
+    description="Topic 0 accounted for 9.5% of classified documents in 2015, 12.4% in 2019, and 5.7% in 2024. Topic 1 reached 9.0% in 2021.") }}
 
 It is also possible to determine emerging and declining topics. Topics identified with the highest growth include:
 
@@ -641,7 +645,8 @@ It is also possible to determine emerging and declining topics. Topics identifie
 4. **Topic 48 (Veterinary Medicine - Internships):** Growth in practical training and curricular internships
 5. **Topic 187 (Gynecological Cancer):** Growth in cervical cancer research
 
-{{ bardin_chart(chart="emerging_topics", title="The five fastest-growing topics") }}
+{{ bardin_chart(chart="emerging_topics", title="The five fastest-growing topics",
+    description="Topic 48 grew from 2 documents in 2021 to 22 in 2024. Topic 60 accounted for 14 documents in both 2023 and 2024.") }}
 
 Among topics with a declining trend, suggesting changes in research priorities, are:
 
@@ -651,13 +656,15 @@ Among topics with a declining trend, suggesting changes in research priorities, 
 4. **Topic 145 (China-Brazil Trade):** Reduction in export and import analyses with China
 5. **Topic 63 (Automotive Engineering):** Decline in suspension simulation studies and SAE projects
 
-{{ bardin_chart(chart="declining_topics", title="The five fastest-declining topics") }}
+{{ bardin_chart(chart="declining_topics", title="The five fastest-declining topics",
+    description="Topics 100 and 83 each peaked at 11 documents in 2017. Neither had any documents from 2020 through 2024.") }}
 
 ## Geographic Analysis
 
 The chi-square test implemented in the system evaluates independence between campus and topic distribution, allowing identification of regional specializations:
 
-{{ bardin_chart(chart="geographic_heatmap", title="Share of the top 15 topics by campus") }}
+{{ bardin_chart(chart="geographic_heatmap", title="Share of the top 15 topics by campus",
+    description="Topic 0 accounts for 55.7% of classified documents at the Institute of Arts. Topic 2 accounts for 49.3% at the Faculty of Sciences and Technology.") }}
 
 Some of the identified specialization patterns are:
 
@@ -701,7 +708,8 @@ Some of the identified specialization patterns are:
 - **Topic 2 (6.3%):** Urban, city, space, neighborhood - urbanism and architecture
 - **Topic 55 (5.9%):** Communication, public, public communication, bauru - public relations and organizational communication
 
-{{ bardin_chart(chart="campus_topic_distribution", title="Ten most frequent topics at each of the five leading campuses") }}
+{{ bardin_chart(chart="campus_topic_distribution", title="Ten most frequent topics at each of the five leading campuses",
+    description="Topic 10 led at the Institute of Biosciences with 88 documents. At the Faculty of Engineering, topic 3 was the most frequent with 124.") }}
 
 ## Identified Limitations
 

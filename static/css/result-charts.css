@@ -15,11 +15,6 @@ body.dark .result-chart {
   --chart-purple: #c49ed6;
 }
 
-.result-chart .chart-fallback {
-  display: block;
-  border: 0;
-}
-
 .result-chart :is(svg, .chart-axis, input) {
   font: inherit;
 }

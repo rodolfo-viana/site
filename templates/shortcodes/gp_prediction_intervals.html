@@ -1,8 +1,6 @@
 <link rel="stylesheet" href="./prediction-intervals.css">
 <figure id="gp-conformal-intervals" aria-label="{{ label }}" data-index="{{ index }}" data-value="{{ value }}">
-  <a class="interval-fallback" href="./combined_models_all_datasets.png">
-    <img class="no-lightense" src="./combined_models_all_datasets.png" alt="{{ alt }}" width="4093" height="2801" loading="lazy">
-  </a>
+  <p class="interval-fallback">{{ description }}</p>
   <div class="interval-key">
     <div class="interval-bands" hidden>
       <label><input type="checkbox" value="raw" checked aria-controls="interval-panels"> {{ raw }}</label>

@@ -16,11 +16,6 @@ body.dark .bardin-chart {
   --bardin-series-5: #ba9bd6;
 }
 
-.bardin-chart .bardin-fallback {
-  display: block;
-  border: 0;
-}
-
 .bardin-chart .bardin-title {
   padding-bottom: 0.4em;
   margin-bottom: 0.75em;

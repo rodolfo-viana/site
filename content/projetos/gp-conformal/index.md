@@ -282,7 +282,7 @@ Após a aplicação do método conformal, as coberturas são consistentemente aj
 Em relação à largura dos intervalos, observamos que, na maioria dos casos, a predição conformal resultou em intervalos mais estreitos. Isso é uma consequência direta da redução da cobertura para o nível nominal de 90\%. É importante notar que, idealmente, desejamos intervalos de predição que sejam o mais estreitos possível, condicionado a atingir a cobertura desejada. Quanto ao desempenho, vemos que o NE-SVGP supera significativamente o NE-GP nos conjuntos de dados Naval (0,984 contra 0,933) e Concrete (0,877 contra 0,796), além de apresentar desempenho ligeiramente superior no conjunto CCPP (0,945 contra 0,941).
 
 {{ gp_prediction_intervals(label="Intervalos de predição na semente 42",
-    alt="Valores reais e preditos para CCPP, Concrete e Naval. Os seis painéis comparam os intervalos antes e depois da calibração dos modelos NE-GP e NE-SVGP.",
+    description="Na semente 42, a calibração reduz a largura média dos intervalos de predição de NE-GP e NE-SVGP nos três conjuntos. No CCPP, os intervalos do NE-GP se estreitam mais do que os do NE-SVGP.",
     raw="Intervalo bruto", calibrated="Intervalo conformal", observed="Real", predicted="Predito",
     index="Índice", value="Valor") }}
 
