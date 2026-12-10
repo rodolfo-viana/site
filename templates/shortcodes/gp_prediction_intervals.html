@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="./prediction-intervals.css">
+<figure id="gp-conformal-intervals" aria-label="{{ label }}" data-index="{{ index }}" data-value="{{ value }}">
+  <a class="interval-fallback" href="./combined_models_all_datasets.png">
+    <img class="no-lightense" src="./combined_models_all_datasets.png" alt="{{ alt }}" width="4093" height="2801" loading="lazy">
+  </a>
+  <div class="interval-key">
+    <div class="interval-bands" hidden>
+      <label><input type="checkbox" value="raw" checked aria-controls="interval-panels"> {{ raw }}</label>
+      <label><input type="checkbox" value="calibrated" checked aria-controls="interval-panels"> {{ calibrated }}</label>
+    </div>
+    <div class="interval-symbols">
+      <span hidden><i class="observed-symbol" aria-hidden="true"></i> {{ observed }}</span>
+      <span hidden><i class="predicted-symbol" aria-hidden="true">×</i> {{ predicted }}</span>
+    </div>
+  </div>
+  <div id="interval-panels" hidden></div>
+  {# Seed-42 results_denormalized, sampled with range(0, n, n // 30) as in the source figure:
+     https://github.com/rodolfo-viana/mestrado_unesp/blob/5f15ad42f0622a98b95ce3f4762f2d7041938958/disciplinas_2025S1/redes_neurais_artificiais/artigo/code/plot_models.py #}
+  <script type="application/json">{{ load_data(path="data/gp-conformal.json", format="plain") | safe }}</script>
+</figure>
+<script defer src="./prediction-intervals.js"></script>

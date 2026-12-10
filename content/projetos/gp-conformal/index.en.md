@@ -8,6 +8,7 @@ weight = 8
 tags=["machine learning", "gaussian processes", "neural networks"]
 
 [extra]
+d3 = true
 math = true
 toc = true
 
@@ -278,7 +279,10 @@ The table shows that, in the case of NE-GP, raw prediction coverages vary from 9
 
 After applying the conformal method, coverages are consistently adjusted to values close to 90%, which is the desired nominal coverage level. This result confirms the effectiveness of conformal prediction in calibrating prediction intervals to achieve desired coverage, regardless of model or dataset.
 
-<img src="./combined_models_all_datasets.png" style="width:100%; height:auto; max-width:100%;">
+{{ gp_prediction_intervals(label="Prediction intervals for seed 42",
+    alt="Observed and predicted values for CCPP, Concrete, and Naval. Six panels compare intervals before and after calibration for NE-GP and NE-SVGP.",
+    raw="Raw interval", calibrated="Conformal interval", observed="Observed", predicted="Predicted",
+    index="Index", value="Value") }}
 
 The figure, with results from executions on seed 42, illustrates the trade-off between coverage and interval width. With NE-GP, across all datasets, conformal calibration reduces coverage to approximately 90%, while also reducing interval width. The effect is particularly pronounced in the CCPP dataset, where mean width is reduced from 2.64 to 0.76, a reduction of 71.2%, while coverage goes from 99.89% to 90.13%.
 

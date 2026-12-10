@@ -8,6 +8,7 @@ weight = 1
 tags=["aprendizado de máquina", "processos gaussianos", "classificação"]
 
 [extra]
+d3 = true
 math = true
 toc = true
 
@@ -163,10 +164,7 @@ O modelo alcançou excelente desempenho preditivo, com acurácia superior a 96\%
 
 A matriz de confusão revela apenas 4 predições incorretas em 114 amostras de teste.
 
-<figure style="width:60%; height:auto; max-width:60%; display:block; margin: 0 auto;">
-  <img src="./matriz.png" style="background-color: white">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Matriz de confusão</figcaption>
-</figure>
+{{ gp_confusion_matrix(label="Matriz de confusão", actual="Real", predicted="Predito", negative="Negativo", positive="Positivo", normalize="Mostrar percentual por classe real") }}
 
 ## Calibração de Probabilidades
 

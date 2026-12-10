@@ -8,6 +8,7 @@ weight = 2
 tags=["aprendizado de máquina", "processamento de linguagem natural", "unesp"]
 
 [extra]
+d3 = true
 math = true
 mermaid = true
 toc = true
@@ -313,11 +314,7 @@ A coleta de dados foi realizada através da API do repositório institucional da
 - **Período:** 2015-2024
 - **Campos extraídos:** UUID, handle, título, resumo, data de publicação, campus, curso, autores, orientadores, palavras-chave
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./temporal_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Distribuição temporal dos TCCs coletados
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="temporal_distribution", title="TCCs por ano") }}
 
 O processo resultou na coleta de 13.213 documentos, armazenados em banco de dados SQLite com esquema normalizado para garantir integridade referencial. Destes, 13.112 possuem resumos e títulos em português, e puderam ser utilizados neste estudo.
 
@@ -398,11 +395,7 @@ Os cinco principais institutos/faculdades em termos de produção foram:
 4. **Faculdade de Odontologia:** 1031 TCCs
 5. **Instituto de Geociências e Ciências Exatas:** 1005 TCCs
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./campus_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Distribuição de TCCs pelos principais campi da Unesp
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="campus_distribution", title="TCCs nos 15 campi com maior produção") }}
 
 Os cursos com maior produção foram:
 
@@ -417,11 +410,7 @@ Os cursos com maior produção foram:
 9. **Comunicação: Rádio, Tv e Internet:** 394 TCCs
 10. **Engenharia Ambiental:** 377 TCCs
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./course_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Top 20 cursos por número de TCCs produzidos
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="course_distribution", title="TCCs nos 20 cursos com maior produção") }}
 
 ## Identificação e Caracterização de Tópicos
 
@@ -642,11 +631,7 @@ Os 10 tópicos mais prevalentes foram:
 
 A análise temporal revelou padrões significativos de evolução dos tópicos ao longo do período estudado:
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./temporal_heatmap.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Heatmap da evolução temporal dos 20 principais tópicos
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="temporal_heatmap", title="Participação dos 20 principais tópicos por ano") }}
 
 É possível, ainda, determinar tópicos emergentes e declinantes. Os tópicos identificados com maior crescimento incluem:
 
@@ -656,11 +641,7 @@ A análise temporal revelou padrões significativos de evolução dos tópicos a
 4. **Tópico 48 (Medicina Veterinária - Estágios):** Crescimento em formação prática e estágios curriculares
 5. **Tópico 187 (Câncer Ginecológico):** Crescimento em pesquisas sobre câncer de colo de útero
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./emerging_topics.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Evolução temporal dos 5 tópicos mais emergentes
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="emerging_topics", title="Os cinco tópicos de maior crescimento") }}
 
 Entre os tópicos com tendência de declínio, sugerindo mudanças nas prioridades de pesquisa, estão:
 
@@ -670,21 +651,13 @@ Entre os tópicos com tendência de declínio, sugerindo mudanças nas prioridad
 4. **Tópico 145 (Comércio China-Brasil):** Redução em análises de exportação e importação com a China
 5. **Tópico 63 (Engenharia Automotiva):** Declínio em estudos de simulação de suspensão e projetos SAE
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./declining_topics.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Evolução temporal dos 5 tópicos declinantes
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="declining_topics", title="Os cinco tópicos de maior declínio") }}
 
 ## Análise Geográfica
 
 O teste qui-quadrado implementado no sistema avalia a independência entre campus e distribuição de tópicos, permitindo identificar especializações regionais:
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./geographic_heatmap.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Distribuição de tópicos pelos principais campi
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="geographic_heatmap", title="Participação dos 15 principais tópicos por campus") }}
 
 Alguns dos padrões de especialização identificados são:
 
@@ -728,11 +701,7 @@ Alguns dos padrões de especialização identificados são:
 - **Tópico 2 (6,3%):** Urbano, cidade, espaço, bairro - urbanismo e arquitetura
 - **Tópico 55 (5,9%):** Comunicação, público, comunicação público, bauru - relações públicas e comunicação organizacional
 
-<figure style="width:100%; height:auto; max-width:100%; display:block; margin: 0 auto;">
-  <img src="./campus_topic_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Distribuição proporcional de tópicos por campus
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="campus_topic_distribution", title="Dez tópicos mais frequentes em cada um dos cinco principais campi") }}
 
 ## Limitações Identificadas
 

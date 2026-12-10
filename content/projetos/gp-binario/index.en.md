@@ -8,6 +8,7 @@ weight = 1
 tags=["machine learning", "gaussian processes", "classification"]
 
 [extra]
+d3 = true
 math = true
 toc = true
 
@@ -163,10 +164,7 @@ The model achieved excellent predictive performance, with accuracy above 96% and
 
 The confusion matrix reveals only 4 incorrect predictions out of 114 test samples.
 
-<figure style="width:60%; height:auto; max-width:60%; display:block; margin: 0 auto;">
-  <img src="./matriz.png" style="background-color: white">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Confusion matrix</figcaption>
-</figure>
+{{ gp_confusion_matrix(label="Confusion matrix", actual="Actual", predicted="Predicted", negative="Negative", positive="Positive", normalize="Show percentage within each actual class") }}
 
 ## Probability Calibration
 

@@ -1,0 +1,105 @@
+#gp-conformal-intervals {
+  --raw-band: #a5b5dd;
+  --calibrated-band: #79cbb5;
+  margin-block: 1.5em;
+}
+
+body.dark #gp-conformal-intervals {
+  --raw-band: #455777;
+  --calibrated-band: #367564;
+}
+
+#gp-conformal-intervals .interval-fallback {
+  display: block;
+  border: 0;
+}
+
+#gp-conformal-intervals :is(.interval-key, .interval-bands:not([hidden]), .interval-symbols) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em 1em;
+}
+
+#gp-conformal-intervals .interval-key {
+  margin-bottom: 1em;
+}
+
+#gp-conformal-intervals .interval-key :is(label, span:not([hidden])) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+#gp-conformal-intervals label {
+  min-height: 2.75em;
+  cursor: pointer;
+}
+
+#gp-conformal-intervals input[value="raw"] {
+  accent-color: var(--raw-band);
+}
+
+#gp-conformal-intervals input[value="calibrated"] {
+  accent-color: var(--calibrated-band);
+}
+
+#gp-conformal-intervals .observed-symbol {
+  width: 0.55em;
+  height: 0.55em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+#gp-conformal-intervals .predicted-symbol {
+  font: inherit;
+}
+
+#interval-panels:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20em), 1fr));
+  gap: 1.25em 1em;
+}
+
+#interval-panels .interval-panel {
+  min-width: 0;
+  text-align: center;
+}
+
+#interval-panels svg {
+  display: block;
+  width: 100%;
+  height: 14em;
+}
+
+#interval-panels svg,
+#interval-panels .interval-axis {
+  font: inherit;
+}
+
+#interval-panels .axis-label {
+  fill: currentColor;
+  text-anchor: middle;
+}
+
+#interval-panels .value-axis .tick line {
+  stroke: var(--text-decoration-color);
+  stroke-opacity: 0.5;
+  stroke-dasharray: 3 3;
+}
+
+#interval-panels .raw-band { fill: var(--raw-band); }
+#interval-panels .calibrated-band { fill: var(--calibrated-band); }
+
+#interval-panels .observed {
+  fill: var(--bg-color);
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+#interval-panels .predicted {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}

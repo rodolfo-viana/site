@@ -1,0 +1,246 @@
+.prose .bardin-chart {
+  --bardin-series-1: var(--primary-color);
+  --bardin-series-2: #a4510c;
+  --bardin-series-3: #197657;
+  --bardin-series-4: #b43f4e;
+  --bardin-series-5: #795393;
+  container-type: inline-size;
+  margin: 1.75em 0;
+  font: inherit;
+}
+
+body.dark .bardin-chart {
+  --bardin-series-2: #eda464;
+  --bardin-series-3: #67c39e;
+  --bardin-series-4: #f48b94;
+  --bardin-series-5: #ba9bd6;
+}
+
+.bardin-chart .bardin-fallback {
+  display: block;
+  border: 0;
+}
+
+.bardin-chart .bardin-title {
+  padding-bottom: 0.4em;
+  margin-bottom: 0.75em;
+  border-bottom: 1px solid var(--text-decoration-color);
+}
+
+.bardin-chart :is(svg, .bardin-axis, select, table, th) {
+  font: inherit;
+}
+
+.bardin-chart :is(.bardin-count, .bardin-reading, .bardin-heat) {
+  font-variant-numeric: tabular-nums;
+}
+
+.bardin-chart .bardin-toolbar,
+.bardin-chart .bardin-key,
+.bardin-chart .bardin-scale,
+.bardin-chart .bardin-ramp,
+.bardin-chart .bardin-series,
+.bardin-chart label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.bardin-chart .bardin-toolbar,
+.bardin-chart .bardin-scale {
+  gap: 0.5em 1.25em;
+  margin-bottom: 0.65em;
+}
+
+.bardin-chart .bardin-key {
+  gap: 0.15em 1em;
+}
+
+.bardin-chart .bardin-series {
+  gap: 0.25em;
+}
+
+.bardin-chart .bardin-series svg {
+  width: 1em;
+  height: 1em;
+}
+
+.bardin-chart .bardin-reading {
+  padding-inline-start: 0.25em;
+}
+
+.bardin-chart select {
+  color: inherit;
+  background: var(--bg-color);
+  border: 1px solid var(--text-decoration-color);
+  border-radius: 0.2em;
+  min-height: 2.2em;
+  padding-inline: 0.4em;
+}
+
+.bardin-chart :is(select, .bardin-heat-scroll):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.bardin-chart .bardin-time {
+  display: block;
+  width: 100%;
+  height: 16em;
+  touch-action: pan-y;
+}
+
+.bardin-chart .bardin-unit {
+  fill: currentColor;
+}
+
+.bardin-chart .bardin-grid .domain {
+  display: none;
+}
+
+.bardin-chart .bardin-grid .tick line {
+  stroke: var(--text-decoration-color);
+  stroke-opacity: 0.45;
+}
+
+.bardin-chart .bardin-cursor {
+  stroke: currentColor;
+  stroke-dasharray: 3 4;
+  opacity: 0.65;
+}
+
+.bardin-chart .bardin-marks rect {
+  fill-opacity: 0.72;
+}
+
+.bardin-chart .bardin-marks .bardin-selected {
+  fill-opacity: 1;
+}
+
+.bardin-chart .bardin-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.bardin-chart .bardin-point {
+  fill: currentColor;
+  stroke: var(--bg-color);
+  stroke-width: 0.8;
+}
+
+.bardin-chart .bardin-bars {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bardin-chart .bardin-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) 1fr 4.5ch;
+  align-items: center;
+  gap: 0.75em;
+  padding-block: 0.32em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.bardin-chart .bardin-count {
+  text-align: end;
+}
+
+.bardin-chart .bardin-track {
+  display: block;
+  height: 0.55em;
+  background: var(--primary-decoration-color);
+}
+
+.bardin-chart .bardin-track > span {
+  display: block;
+  height: 100%;
+  background: var(--bardin-series-1);
+}
+
+.bardin-chart[data-chart="campus_distribution"] .bardin-track > span {
+  background: var(--bardin-series-2);
+}
+
+.bardin-chart[data-chart="course_distribution"] .bardin-track > span {
+  background: var(--bardin-series-3);
+}
+
+.bardin-chart .bardin-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr));
+  gap: 1.2em 1.8em;
+  margin-top: 0.65em;
+}
+
+.bardin-chart .bardin-panel-name {
+  border-bottom: 1px solid var(--text-decoration-color);
+  padding-bottom: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.bardin-chart .bardin-panels .bardin-bars li {
+  grid-template-columns: 5.6em 1fr 3.2ch;
+  padding-block: 0.2em;
+}
+
+.bardin-chart .bardin-ramp i {
+  width: 6em;
+  height: 0.7em;
+}
+
+.bardin-chart .bardin-heat-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0;
+}
+
+.bardin-chart .bardin-heat {
+  --row-width: 5em;
+  width: 100%;
+  min-width: calc(var(--row-width) + 31em);
+  table-layout: fixed;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 1px;
+}
+
+.bardin-chart .bardin-heat :is(th, td) {
+  border: 0;
+  padding: 0.3em 0.1em;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.bardin-chart .bardin-heat th:first-child {
+  width: var(--row-width);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: start;
+  color: var(--text-color);
+  background: var(--bg-color);
+  padding-inline-end: 0.55em;
+}
+
+.bardin-chart[data-chart="geographic_heatmap"] .bardin-heat {
+  --row-width: clamp(7em, 35cqw, 9.5em);
+  min-width: calc(var(--row-width) + 36em);
+}
+
+@container (max-width: 32em) {
+  .bardin-chart > div > .bardin-bars li {
+    grid-template-columns: 1fr auto;
+    gap: 0.25em 0.5em;
+    padding-block: 0.45em;
+  }
+
+  .bardin-chart > div > .bardin-bars .bardin-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

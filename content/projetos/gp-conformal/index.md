@@ -8,6 +8,7 @@ weight = 8
 tags=["aprendizado de máquina", "processos gaussianos", "redes neurais"]
 
 [extra]
+d3 = true
 math = true
 toc = true
 
@@ -280,7 +281,10 @@ Após a aplicação do método conformal, as coberturas são consistentemente aj
 
 Em relação à largura dos intervalos, observamos que, na maioria dos casos, a predição conformal resultou em intervalos mais estreitos. Isso é uma consequência direta da redução da cobertura para o nível nominal de 90\%. É importante notar que, idealmente, desejamos intervalos de predição que sejam o mais estreitos possível, condicionado a atingir a cobertura desejada. Quanto ao desempenho, vemos que o NE-SVGP supera significativamente o NE-GP nos conjuntos de dados Naval (0,984 contra 0,933) e Concrete (0,877 contra 0,796), além de apresentar desempenho ligeiramente superior no conjunto CCPP (0,945 contra 0,941).
 
-<img src="./combined_models_all_datasets.png" style="width:100%; height:auto; max-width:100%;">
+{{ gp_prediction_intervals(label="Intervalos de predição na semente 42",
+    alt="Valores reais e preditos para CCPP, Concrete e Naval. Os seis painéis comparam os intervalos antes e depois da calibração dos modelos NE-GP e NE-SVGP.",
+    raw="Intervalo bruto", calibrated="Intervalo conformal", observed="Real", predicted="Predito",
+    index="Índice", value="Valor") }}
 
 A figura, com resultados de execuções na semente 42, ilustra o _trade-off_ entre cobertura e largura dos intervalos. Com NE-GP, em todos os conjuntos de dados, a calibração conformal reduz a cobertura para aproximadamente 90%, enquanto também reduz a largura dos intervalos. O efeito é particularmente pronunciado no conjunto CCPP, onde a largura média é reduzida de 2,64 para 0,76, uma redução de 71,2%, enquanto a cobertura passa de 99,89% para 90,13%. 
 

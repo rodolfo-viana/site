@@ -8,6 +8,7 @@ weight = 2
 tags=["machine learning", "natural language processing", "unesp"]
 
 [extra]
+d3 = true
 math = true
 mermaid = true
 toc = true
@@ -313,11 +314,7 @@ Data collection was performed through Unesp's institutional repository API, impl
 - **Period:** 2015-2024
 - **Extracted fields:** UUID, handle, title, abstract, publication date, campus, course, authors, advisors, keywords
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./temporal_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Temporal distribution of collected TCCs
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="temporal_distribution", title="Undergraduate theses by year") }}
 
 The process resulted in the collection of 13,213 documents, stored in a SQLite database with a normalized schema to ensure referential integrity. Of these, 13,112 have abstracts and titles in Portuguese and could be used in this study.
 
@@ -398,11 +395,7 @@ The five main institutes/faculties in terms of production were:
 4. **Faculty of Dentistry:** 1,031 TCCs
 5. **Institute of Geosciences and Exact Sciences:** 1,005 TCCs
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./campus_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Distribution of TCCs across main Unesp campuses
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="campus_distribution", title="Undergraduate theses at the 15 most productive campuses") }}
 
 The courses with the highest production were:
 
@@ -417,11 +410,7 @@ The courses with the highest production were:
 9. **Communication: Radio, TV and Internet:** 394 TCCs
 10. **Environmental Engineering:** 377 TCCs
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./course_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Top 20 courses by number of TCCs produced
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="course_distribution", title="Undergraduate theses in the 20 most productive degree programs") }}
 
 ## Topic Identification and Characterization
 
@@ -642,11 +631,7 @@ The 10 most prevalent topics were:
 
 Temporal analysis revealed significant patterns in topic evolution throughout the studied period:
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./temporal_heatmap.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Heatmap of temporal evolution of top 20 topics
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="temporal_heatmap", title="Share of the top 20 topics by year") }}
 
 It is also possible to determine emerging and declining topics. Topics identified with the highest growth include:
 
@@ -656,11 +641,7 @@ It is also possible to determine emerging and declining topics. Topics identifie
 4. **Topic 48 (Veterinary Medicine - Internships):** Growth in practical training and curricular internships
 5. **Topic 187 (Gynecological Cancer):** Growth in cervical cancer research
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./emerging_topics.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Temporal evolution of the 5 most emerging topics
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="emerging_topics", title="The five fastest-growing topics") }}
 
 Among topics with a declining trend, suggesting changes in research priorities, are:
 
@@ -670,21 +651,13 @@ Among topics with a declining trend, suggesting changes in research priorities, 
 4. **Topic 145 (China-Brazil Trade):** Reduction in export and import analyses with China
 5. **Topic 63 (Automotive Engineering):** Decline in suspension simulation studies and SAE projects
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./declining_topics.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Temporal evolution of 5 declining topics
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="declining_topics", title="The five fastest-declining topics") }}
 
 ## Geographic Analysis
 
 The chi-square test implemented in the system evaluates independence between campus and topic distribution, allowing identification of regional specializations:
 
-<figure style="width:85%; height:auto; max-width:85%; display:block; margin: 0 auto;">
-  <img src="./geographic_heatmap.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Topic distribution across main campuses
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="geographic_heatmap", title="Share of the top 15 topics by campus") }}
 
 Some of the identified specialization patterns are:
 
@@ -728,11 +701,7 @@ Some of the identified specialization patterns are:
 - **Topic 2 (6.3%):** Urban, city, space, neighborhood - urbanism and architecture
 - **Topic 55 (5.9%):** Communication, public, public communication, bauru - public relations and organizational communication
 
-<figure style="width:100%; height:auto; max-width:100%; display:block; margin: 0 auto;">
-  <img src="./campus_topic_distribution.png">
-  <figcaption style="margin-top: 1px; font-size: 0.8em; color: #555; line-height:1.5;">Proportional distribution of topics by campus
-  </figcaption>
-</figure>
+{{ bardin_chart(chart="campus_topic_distribution", title="Ten most frequent topics at each of the five leading campuses") }}
 
 ## Identified Limitations
 

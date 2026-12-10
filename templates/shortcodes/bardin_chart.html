@@ -1,0 +1,13 @@
+{% if nth == 1 %}
+<link rel="stylesheet" href="./bardin-charts.css">
+{# Plotted aggregates from mestrado_unesp, disciplinas_2025S2/aprendizado_profundo/implementacao/output
+   at bd84c8d7f8dd44dac586560f558e5a515d1af68a. The pre-analysis rankings also reproduce the
+   integer bar widths in the original campus and course figures. Heatmap shares use one decimal. #}
+<script type="application/json" id="bardin-data">{{ load_data(path="data/bardin.json", format="plain") | safe }}</script>
+<script defer src="./bardin-charts.js"></script>
+{% endif %}
+{% set image_path = "content/projetos/bardin/" ~ chart ~ ".png" %}
+{% set dimensions = get_image_metadata(path=image_path) %}
+<figure class="bardin-chart" id="bardin-{{ chart | replace(from='_', to='-') }}" data-chart="{{ chart }}" aria-label="{{ title }}">
+  <a class="bardin-fallback" href="./{{ chart }}.png"><img class="no-lightense" src="./{{ chart }}.png" width="{{ dimensions.width }}" height="{{ dimensions.height }}" loading="lazy" alt="{{ title }}"></a>
+</figure>
