@@ -1,17 +1,13 @@
-{% extends "_base.html" %}
+{% extends "_layout.html" %}
 
 {% block page %}tag-single{% endblock page %}
 {% block lang %}{{ lang }}{% endblock lang %}
 {% block title %}{{ term.name }}{% endblock title %}
 {% block desc %}<meta name="description" content="{{ trans(key='tagged', lang=lang) }} {{ term.name }}">{% endblock desc %}
 
-{% block content %}
+{% block page_content %}
 <div id="wrapper">
-  <header><nav>
-    <a id="back-link" href="{{ get_url(path='tags', lang=lang) }}">← {{ trans(key="back", lang=lang) }}</a>
-    {% if lang == config.default_language %}{% set other_lang = "en" %}{% else %}{% set other_lang = config.default_language %}{% endif %}
-    <a class="lang-switch" href="{{ get_url(path='tags', lang=other_lang) }}" hreflang="{{ other_lang }}">{{ trans(key="switch_label", lang=lang) }}</a>
-  </nav></header>
+  <a id="back-link" href="{{ get_url(path='tags', lang=lang) }}">← {{ trans(key="back", lang=lang) }}</a>
   <main class="layout-list">
     <div class="title"><span># {{ term.name }}</span></div>
     <div class="post-list">
@@ -25,4 +21,4 @@
   </main>
   {% include "_footer.html" %}
 </div>
-{% endblock content %}
+{% endblock page_content %}

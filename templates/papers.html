@@ -1,11 +1,11 @@
-{% extends "_base.html" %}
+{% extends "_layout.html" %}
 
 {% block page %}blog articles{% endblock page %}
 {% block lang %}{{ section.lang }}{% endblock lang %}
 {% block title %}{{ section.title }}{% endblock title %}
 {% block desc %}<meta name="description" content="{% if section.description %}{{ section.description }}{% else %}{{ section.extra.subtitle }}{% endif %}">{% endblock desc %}
 
-{% block content %}
+{% block page_content %}
 {% set data = load_data(path="content/artigos/papers.toml", format="toml") %}
 {% set articles = data.articles | sort(attribute="date") | reverse %}
 {% set article_icon = load_data(path="icon/external-link.svg") %}
@@ -13,10 +13,7 @@
 {% set copy_icon = load_data(path="icon/copy.svg") %}
 {% set check_icon = load_data(path="icon/check.svg") %}
 <div id="wrapper">
-  <header><nav>
-    <a id="back-link" href="{{ get_url(path='/', lang=section.lang) }}">← {{ trans(key="back", lang=section.lang) }}</a>
-    {% for translation in section.translations %}{% if translation.lang != section.lang %}<a class="lang-switch" href="{{ translation.permalink }}" hreflang="{{ translation.lang }}">{{ trans(key="switch_label", lang=section.lang) }}</a>{% endif %}{% endfor %}
-  </nav></header>
+  <a id="back-link" href="{{ get_url(path='/', lang=section.lang) }}">← {{ trans(key="back", lang=section.lang) }}</a>
   {% include "_section_title.html" %}
   <main class="article-list">
     {% for article in articles %}
@@ -71,6 +68,6 @@
   </main>
   {% include "_footer.html" %}
 </div>
-{% endblock content %}
+{% endblock page_content %}
 
 {% block script %}<script src="{{ get_url(path='js/articles.js') }}"></script>{% endblock script %}

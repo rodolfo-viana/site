@@ -1,4 +1,4 @@
-{% extends "_base.html" %}
+{% extends "_layout.html" %}
 
 {% block page %}post{% endblock page %}
 {% block lang %}{{ page.lang }}{% endblock lang %}
@@ -16,7 +16,7 @@
 {% if page.extra.d3 %}<script src="{{ get_url(path='js/d3.min.js') }}"></script>{% endif %}
 {% endblock head %}
 
-{% block content %}
+{% block page_content %}
 {% set section_path = page.ancestors | last %}
 {% set parent = get_section(path=section_path) %}
 <div id="wrapper">
@@ -33,10 +33,7 @@
     {% if parent.extra.back_to_top %}{% set icon = load_data(path="icon/arrow-up.svg") %}<button id="back-to-top" aria-label="back to top">{{ icon | safe }}</button>{% endif %}
   </aside>
   <main>
-    <header><nav>
-      <a id="back-link" href="{{ parent.permalink }}">← {{ trans(key="back", lang=page.lang) }}</a>
-      {% for translation in page.translations %}{% if translation.lang != page.lang %}<a class="lang-switch" href="{{ translation.permalink }}" hreflang="{{ translation.lang }}">{{ trans(key="switch_label", lang=page.lang) }}</a>{% endif %}{% endfor %}
-    </nav></header>
+    <a id="back-link" href="{{ parent.permalink }}">← {{ trans(key="back", lang=page.lang) }}</a>
     <div>
       {% if page.extra.copy is defined %}{% set allow_copy = page.extra.copy %}{% else %}{% set allow_copy = parent.extra.copy %}{% endif %}
       {% if allow_copy %}{% set copy_icon = load_data(path="icon/copy.svg") %}{% set check_icon = load_data(path="icon/check.svg") %}<div id="copy-cfg" style="display:none" data-copy-icon="{{ copy_icon }}" data-check-icon="{{ check_icon }}"></div>{% endif %}
@@ -55,7 +52,7 @@
     {% include "_footer.html" %}
   </main>
 </div>
-{% endblock content %}
+{% endblock page_content %}
 
 {% block script %}
 <script src="{{ get_url(path='js/lightense.min.js') }}"></script>

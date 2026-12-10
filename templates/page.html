@@ -1,11 +1,11 @@
-{% extends "_base.html" %}
+{% extends "_layout.html" %}
 
 {% block page %}post{% endblock page %}
 {% block lang %}{{ page.lang }}{% endblock lang %}
 {% block title %}{{ page.title }}{% endblock title %}
 {% block desc %}<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">{% endblock desc %}
 
-{% block content %}
+{% block page_content %}
 <div id="wrapper">
   <div id="blank"></div>
   <aside>
@@ -24,10 +24,7 @@
     {% endif %}
   </aside>
   <main>
-    <header><nav>
-      <a id="back-link" href="{{ get_url(path='/', lang=page.lang) }}">← {{ trans(key="back", lang=page.lang) }}</a>
-      {% for translation in page.translations %}{% if translation.lang != page.lang %}<a class="lang-switch" href="{{ translation.permalink }}" hreflang="{{ translation.lang }}">{{ trans(key="switch_label", lang=page.lang) }}</a>{% endif %}{% endfor %}
-    </nav></header>
+    <a id="back-link" href="{{ get_url(path='/', lang=page.lang) }}">← {{ trans(key="back", lang=page.lang) }}</a>
     <div>
       <article class="prose">
         <h1>{{ page.title }}</h1>
@@ -37,6 +34,6 @@
     {% include "_footer.html" %}
   </main>
 </div>
-{% endblock content %}
+{% endblock page_content %}
 
 {% block script %}<script src="{{ get_url(path='js/lightense.min.js') }}"></script>{% endblock script %}

@@ -1,0 +1,53 @@
+{% extends "_base.html" %}
+
+{% block content %}
+{% set header_lang = lang | default(value=config.default_language) %}
+{% set home = get_section(path="_index.md", lang=header_lang, metadata_only=true) %}
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="site-identity">
+      {% if home.extra.avatar %}<img src="{{ get_url(path=home.extra.avatar) }}" alt="">{% endif %}
+      <div>
+        <a class="site-name" href="{{ home.permalink }}">{{ home.extra.name }}</a>
+        {% if home.extra.bio %}<p class="site-bio">{{ home.extra.bio }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="site-links">
+      <nav aria-label="{{ trans(key='main_navigation', lang=header_lang) }}">
+        {% for item in config.extra.sections %}
+          {% if item.is_external %}
+          <a href="{{ item.path }}" target="_blank" rel="noreferrer noopener">{{ trans(key=item.key, lang=header_lang) }}</a>
+          {% else %}
+          <a href="{{ get_url(path=item.path, lang=header_lang) }}" class="instant">{{ trans(key=item.key, lang=header_lang) }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if page is defined %}
+          {% set translations = page.translations %}
+        {% elif section is defined %}
+          {% set translations = section.translations %}
+        {% else %}
+          {% set translations = home.translations %}
+        {% endif %}
+        {% for translation in translations %}
+          {% if translation.lang != header_lang %}
+            {% if taxonomy is defined %}
+              {% set switch_url = get_url(path=taxonomy.name, lang=translation.lang) %}
+            {% else %}
+              {% set switch_url = translation.permalink %}
+            {% endif %}
+            <a href="{{ switch_url }}" hreflang="{{ translation.lang }}" title="{{ trans(key='switch_to', lang=header_lang) }}">{{ trans(key="switch_label", lang=header_lang) }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+      <div class="site-profiles">
+        {% for link in home.extra.links %}
+        <a href="{{ link.url }}" aria-label="{{ link.name }}" target="_blank" rel="noreferrer noopener">
+          {{ load_data(path="icon/" ~ link.icon ~ ".svg") | safe }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</header>
+{% block page_content %}{% endblock page_content %}
+{% endblock content %}
