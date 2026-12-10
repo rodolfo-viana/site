@@ -8,6 +8,8 @@ weight = 1
 tags = ["segmentação de imagens", "métricas de avaliação", "análise numérica", "ponto flutuante"]
 
 [extra]
+d3 = true
+chart_script = "distance"
 math = true
 toc = true
 +++
@@ -134,7 +136,8 @@ print(Fraction("31.99") < ratio < 32)
 
 A resposta é `True`. Os dois cruzamentos ficam muito depois da coluna 8193. Nos passes de CPU e GPU, todas as 16.388 saídas coincidiram bit a bit com a enumeração. Isso explica como um erro de quase \\(32\\tau\\) na posição do cruzamento pode coexistir com uma imagem inteira correta. Posso ainda variar o índice \\(p=2^k\\) e usar \\(h=1+2^{k-53}\\). A figura mostra a razão calculada com frações para cada máscara, sem precisar alocar as maiores.
 
-{{ figure(src="cruzamentos.png", alt="Em escala logarítmica, a razão entre o erro do cruzamento extrapolado e a tolerância sobe de cerca de meio a pouco menos de 4.096. O ponto em k igual a 13 fica logo abaixo de 32.", caption="Cada ponto usa dois candidatos. O eixo vertical mede o deslocamento do cruzamento real em unidades da margem interna da pilha. A linha tracejada corresponde a uma tolerância. O losango marca a máscara de 8.194 colunas.") }}
+{{ result_chart(id="edt-crossings", image="cruzamentos.png", title="Erro na posição do cruzamento",
+    alt="Em escala logarítmica, a razão entre o erro do cruzamento extrapolado e a tolerância sobe de cerca de meio a pouco menos de 4.096. O ponto em k igual a 13 fica logo abaixo de 32.") }}
 
 ## O que consigo limitar dentro da grade
 
@@ -214,7 +217,8 @@ Duas linhas densas ajudam a interpretar esse limite. Na primeira, tome uma másc
 
 Na segunda, marque todos os pontos de uma máscara de \\(2\\times n\\) e use espaçamentos \\((2^{100},1)\\). No último eixo todo \\(f\_p\\) vale zero, mas o limite que veio do primeiro eixo é \\(B=2^{200}\\). O cálculo dá \\(G=B\\) e \\(\\tau=2^{154}\\). Todos os cruzamentos finitos estão entre zero e \\(2^{80}\\). Toda a pilha sobrevive. As duas extremidades arredondadas da janela em qualquer consulta são \\(-\\tau\\) e \\(+\\tau\\). Cada uma das \\(n\\) consultas visita exatamente \\(n\\) candidatos. O mínimo em cada posição é zero e seu vencedor é único. O custo quadrático desse passe vem do limite de escala que ele recebeu.
 
-{{ figure(src="trabalho.png", alt="Na esquerda, as médias medidas ficam perto de um para máscaras de Bernoulli e acompanham o comprimento da linha para a máscara densa anisotrópica. Na direita, a fórmula para a grade unitária cresce depois da potência 22.", caption="Número médio de custos avaliados por consulta, incluindo o primeiro. À esquerda estão medições para linhas de 64, 128 e 256 amostras. À direita está o valor deduzido da fórmula da grade unitária. As duas escalas verticais são logarítmicas.") }}
+{{ result_chart(id="edt-work", image="trabalho.png", title="Avaliações de custo por consulta",
+    alt="Na esquerda, as médias medidas ficam perto de um para máscaras de Bernoulli e acompanham o comprimento da linha para a máscara densa anisotrópica. Na direita, a fórmula para a grade unitária cresce depois da potência 22.") }}
 
 Também medi tempo, pois visitar o mesmo número de candidatos pode ter custos diferentes de memória. Compilei para a mesma CPU três rotinas de linha, a pilha com margem, a enumeração contígua com os quadrados pré-calculados e a envoltória que avalia um único ponto. Foram 64 linhas por lote em um núcleo lógico fixo do Ryzen 9 5900XT, GCC 15.2, otimização `-O3` e contração de ponto flutuante desativada. O relógio começa depois de alocar o espaço de trabalho e inclui a preparação da tabela ou da tolerância e a escrita da saída. Alternei as seis ordens possíveis das rotinas em doze repetições após três aquecimentos. A tabela traz medianas em milissegundos para comprimentos que permitem ver a inversão.
 
@@ -260,7 +264,8 @@ Como o volume é isotrópico, existe uma terceira convenção prática. Posso ca
 
 Para um raio \\(t\\), defino \\(C(t)\\) como o número de centros de poro a distância **menor ou igual** a \\(t\\) do sólido mais próximo. Nos primeiros quatro raios que testei, um, dois, cinco e dez espaçamentos, as contagens coincidiram. Depois de observar as diferenças nos mapas, fixei uma segunda análise antes de calcular outras contagens. Em uma grade isotrópica, deslocamentos inteiros cuja soma dos quadrados vale \\(j\\) pertencem à mesma casca. Tomei todos os \\(j\\) atingíveis até o poro mais profundo e usei \\(t\_j=\\rho(h\\sqrt j)\\) com **um único arredondamento**. Confirmei cada limiar comparando \\(h^2j\\), com frações, aos quadrados dos pontos médios entre números de máquina adjacentes. Assim evitei introduzir mais um arredondamento ao construir a régua da comparação.
 
-{{ figure(src="contagens.png", alt="A diferença de contagens fica em zero para 157 dos 163 raios. O desvio mais alto, de 42 voxels, ocorre a 27,2543 micrômetros. Os outros cinco são de um ou dois voxels.", caption="Em cada raio subtraí a contagem do SciPy da contagem por enumeração na imagem original. Os círculos azuis marcam acordo e os losangos roxos marcam os seis raios com diferença. O espaçamento entrou nas contas em metros.") }}
+{{ result_chart(id="edt-counts", image="contagens.png", title="Diferença entre as contagens no arenito de Berea",
+    alt="A diferença de contagens fica em zero para 157 dos 163 raios. O desvio mais alto, de 42 voxels, ocorre a 27,2543 micrômetros. Os outros cinco são de um ou dois voxels.", data="edt-counts") }}
 
 No maior desvio, \\(j=26\\), os 8.310 voxels da casca ficam à mesma distância geométrica da rocha. O valor armazenado de \\(t\_{26}\\) está logo **abaixo** do valor real de \\(h\\sqrt{26}\\). De fato \\(\\lfloor t\_{26}^2/h^2\\rfloor=25\\) usando os valores armazenados e fazendo a comparação em aritmética real. Uma regra inteira que inclui a casca \\(j\\le26\\) conta todos os 8.310. Uma comparação geométrica com o raio físico armazenado exclui os 8.310. Eis o que aconteceu entre esses dois extremos.
 

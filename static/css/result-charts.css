@@ -1,0 +1,338 @@
+.prose .result-chart {
+  --chart-blue: var(--primary-color);
+  --chart-orange: #a4510c;
+  --chart-green: #197657;
+  --chart-purple: #75378c;
+  container-type: inline-size;
+  min-width: 0;
+  margin: 1.75em 0;
+  font: inherit;
+}
+
+body.dark .result-chart {
+  --chart-orange: #eda464;
+  --chart-green: #67c39e;
+  --chart-purple: #c49ed6;
+}
+
+.result-chart .chart-fallback {
+  display: block;
+  border: 0;
+}
+
+.result-chart :is(svg, .chart-axis, input) {
+  font: inherit;
+}
+
+.result-chart .chart-panel-title {
+  margin-bottom: 0.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--text-decoration-color);
+}
+
+.result-chart .chart-panel + .chart-panel {
+  margin-top: 1.25em;
+}
+
+.result-chart :is(.step-limit, .chart-key, .chart-key-item) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.7em;
+}
+
+.result-chart :is(.step-limit, .chart-key) {
+  margin-bottom: 0.5em;
+}
+
+.result-chart .step-limit input {
+  width: min(9em, 100%);
+  height: 2em;
+  margin: 0;
+  accent-color: var(--chart-blue);
+}
+
+.result-chart input:focus-visible {
+  outline: 2px solid var(--chart-blue);
+  outline-offset: 2px;
+}
+
+.result-chart .chart-key-item {
+  flex-wrap: nowrap;
+  gap: 0.3em;
+}
+
+.result-chart :is(.step-limit, .chart-reading) {
+  font-variant-numeric: tabular-nums;
+}
+
+.result-chart .chart-key .chart-reading {
+  display: inline-block;
+  margin-inline-start: 0.3em;
+  white-space: nowrap;
+}
+
+.result-chart .chart-swatch {
+  width: 1.4em;
+  height: 1em;
+  flex: none;
+}
+
+.result-chart .series-plot,
+.result-chart .dice-plot {
+  display: block;
+  width: 100%;
+  height: 16em;
+}
+
+.result-chart .chart-x-label {
+  text-align: center;
+}
+
+.result-chart .chart-grid .domain {
+  display: none;
+}
+
+.result-chart .chart-grid .tick line {
+  stroke: var(--text-decoration-color);
+  stroke-opacity: 0.45;
+}
+
+.result-chart .chart-unit,
+.result-chart .box-split {
+  fill: var(--text-color);
+}
+
+.result-chart .chart-rule {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.result-chart .series-line,
+.result-chart .series-stem {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.result-chart .series-stem {
+  stroke-width: 1;
+}
+
+.result-chart .series-point {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.result-chart .series-point.hollow {
+  fill: var(--bg-color);
+}
+
+.result-chart .series-endpoint {
+  fill: currentColor;
+}
+
+.result-chart .chart-callout {
+  fill: var(--chart-purple);
+  pointer-events: none;
+}
+
+#edt-crossings .series-plot {
+  height: 22.5em;
+}
+
+.result-chart .chart-pair,
+.result-chart .dice-facets {
+  display: grid;
+  gap: 1.3em;
+}
+
+.result-chart .chart-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5em), 1fr));
+}
+
+.result-chart .dice-facets {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.result-chart .chart-pair > .chart-panel,
+.result-chart .dice-facets > .chart-panel {
+  min-width: 0;
+  margin: 0;
+}
+
+@container (min-width: 41em) {
+  .result-chart .chart-pair {
+    row-gap: 0;
+  }
+
+  .result-chart .chart-pair > div {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+  }
+
+  .result-chart .chart-pair .chart-key {
+    align-content: start;
+  }
+}
+
+.result-chart .dice-plot {
+  height: 7.3em;
+}
+
+#unet-dice .chart-unit {
+  margin-bottom: 0.75em;
+}
+
+#unet-dice > div {
+  position: relative;
+}
+
+.result-chart .box-tooltip {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  transform: translateY(-100%);
+  padding: 0.35em 0.55em;
+  border: 1px solid var(--chart-blue);
+  background: var(--bg-color);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-chart .dice-box:focus-visible {
+  outline: 2px solid var(--chart-blue);
+  outline-offset: -2px;
+}
+
+.result-chart .box-whiskers,
+.result-chart .box-median {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.result-chart .box-body {
+  fill: var(--bg-color);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.unet-diagram {
+  position: relative;
+  --unet-wire: var(--text-pale-color);
+}
+
+.unet-diagram .unet-plot {
+  display: block;
+  width: 100%;
+  height: 23em;
+}
+
+.unet-plot text {
+  fill: currentColor;
+}
+
+.unet-wire,
+.unet-symbol {
+  fill: none;
+  stroke: var(--unet-wire);
+  stroke-width: 1.5;
+}
+
+#unet-arrow path {
+  fill: var(--unet-wire);
+}
+
+.unet-skip .unet-wire {
+  stroke-dasharray: 4 4;
+}
+
+.unet-conv { color: var(--chart-blue); }
+.unet-pool { color: var(--chart-orange); }
+.unet-join { color: var(--chart-green); }
+.unet-head { color: var(--chart-purple); }
+
+.unet-face {
+  fill: color-mix(in srgb, currentColor 22%, var(--bg-color));
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.unet-symbol { stroke: currentColor; }
+.unet-join .unet-symbol { stroke-dasharray: 3 2; }
+.unet-head .unet-symbol { fill: currentColor; }
+.unet-hit-box { fill: transparent; }
+.unet-hit-line { fill: none; stroke: transparent; stroke-width: 24; }
+
+.unet-diagram [tabindex] {
+  cursor: help;
+}
+
+.unet-diagram .unet-active .unet-face,
+.unet-diagram .unet-active .unet-wire {
+  stroke: var(--text-color);
+  stroke-width: 2.5;
+}
+
+.unet-diagram [tabindex]:focus-visible {
+  outline: 2px solid var(--chart-blue);
+  outline-offset: 1px;
+}
+
+.unet-key,
+.unet-key > span {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.unet-key {
+  flex-wrap: wrap;
+  gap: 0.35em 1.15em;
+}
+
+.unet-swatch {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid currentColor;
+  background: color-mix(in srgb, currentColor 22%, var(--bg-color));
+  font-style: normal;
+  line-height: 1;
+}
+
+.unet-swatch.unet-join {
+  background: linear-gradient(90deg, transparent 44%, currentColor 45% 54%, transparent 55%),
+    color-mix(in srgb, currentColor 22%, var(--bg-color));
+}
+
+.unet-swatch:is(.unet-skip, .unet-up) {
+  border: 0;
+  background: none;
+}
+
+.unet-tooltip {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  width: min(21em, 100%);
+  padding: 0.5em 0.7em;
+  border: 1px solid var(--chart-blue);
+  background: var(--bg-color);
+  font: inherit;
+  line-height: 1.4;
+}
+
+.unet-tip-title {
+  color: var(--primary-color);
+}
+
+.unet-tip-size {
+  margin-block: 0.1em 0.35em;
+  font-variant-numeric: tabular-nums;
+}

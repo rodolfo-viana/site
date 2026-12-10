@@ -8,6 +8,8 @@ weight = 7
 tags=["aprendizado de máquina", "u-net", "redes neurais", "medicina"]
 
 [extra]
+d3 = true
+chart_script = "unet"
 math = true
 toc = true
 
@@ -21,7 +23,8 @@ Neste contexto, a ciência de dados, particularmente o aprendizado de máquina, 
 
 Neste cenário, U-Net se estabelece como o estado-da-arte para tal tarefa através de um esquema codificador-decodificador com *skip connections*[^6].
 
-<img src="./unet.png" style="width:75%; height:auto; max-width:75%; display:block; margin: 0 auto;">
+{{ result_chart(id="unet-architecture", image="unet.png", title="Arquitetura da U-Net",
+    alt="U-Net com cinco níveis de resolução. À esquerda, convoluções e max pooling reduzem a resolução até o gargalo. À direita, o upsampling e quatro skip connections recompõem os detalhes espaciais.") }}
 
 Suas limitações, porém, motivaram variantes que visam melhorar a fusão de representações e a seletividade de características. Este trabalho realiza comparações sistemáticas sob condições experimentais controladas, comparando cinco arquiteturas na segmentação de pólipos usando o conjunto Kvasir-SEG[^7].
 
@@ -132,7 +135,8 @@ Todas as arquiteturas mantiveram especificidade superior a 96,8\%, essencial par
 
 A análise do desempenho das arquiteturas nos três contextos distintos (treinamento, validação e teste) apresentada na figura abaixo revela padrões fundamentais sobre o comportamento de generalização dos modelos. Todas as arquiteturas apresentam clara hierarquia de desempenho, confirmando a progressiva dificuldade das tarefas e adequada metodologia.
 
-<img src="./graph.png" style="width:75%; height:auto; max-width:75%; display:block; margin: 0 auto;">
+{{ result_chart(id="unet-dice", image="graph.png", title="Distribuição do Dice por arquitetura e etapa",
+    alt="Boxplots do Dice de treinamento, validação e teste de cinco arquiteturas U-Net, calculados sobre três sementes.", data="unet-dice") }}
 
 A U-Net padrão demonstra excelente consistência entre validação e teste, com gap mínimo (\\(\sim\\)1,5 pp.), indicando robusta capacidade de generalização. Sua baixa variabilidade entre sementes, visível nos boxplots compactos, sugere treinamento estável e previsível &mdash; característica desejável para aplicações clínicas onde reprodutibilidade é crítica.
 

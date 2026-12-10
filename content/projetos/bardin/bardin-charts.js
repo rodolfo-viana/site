@@ -20,44 +20,42 @@
     const bars = chart === "temporal_distribution";
     const series = bars ? [[null, data[chart]]] : data[chart];
     const unit = bars ? words.theses : words.documents;
-    const toolbar = root.append("div").attr("class", "bardin-toolbar");
-    const yearLabel = toolbar.append("label").text(words.year);
-    const select = yearLabel.append("select");
-    select.selectAll("option").data(years).join("option").text(year => year);
-    const key = toolbar.append("div").attr("class", "bardin-key").selectAll("span.bardin-series")
-      .data(series).join("span").attr("class", "bardin-series");
-    if (!bars) {
-      key.append("svg").attr("viewBox", "-8 -8 16 16").attr("aria-hidden", "true")
-        .append("path").attr("d", (_, i) => shapes[i]).attr("fill", seriesColor);
-      key.append("span").text(([topic]) => topicName(topic));
-    }
-    const values = key.append("span").attr("class", "bardin-reading");
-    const svg = root.append("svg").attr("class", "bardin-time").attr("role", "img").attr("aria-label", title);
+    const svg = root.append("svg").attr("class", "bardin-time").attr("role", "group").attr("aria-label", title);
     const x = d3.scaleBand().domain(years).padding(0.2);
     const y = d3.scaleLinear().domain([0, d3.max(series, ([, counts]) => d3.max(counts))]).nice(5);
     const center = year => x(year) + x.bandwidth() / 2;
     const yAxis = svg.append("g").attr("class", "bardin-axis bardin-grid");
     const xAxis = svg.append("g").attr("class", "bardin-axis");
     svg.append("text").attr("class", "bardin-unit").attr("y", "1em").text(unit);
-    const cursor = svg.append("line").attr("class", "bardin-cursor");
     const marks = svg.selectAll("g.bardin-marks").data(series).join("g")
       .attr("class", "bardin-marks").style("color", seriesColor);
     let columns, lines, points;
     if (bars) {
-      columns = marks.selectAll("rect").data(([, counts]) => counts).join("rect").attr("fill", "currentColor");
+      columns = marks.selectAll("rect").data(([, counts]) => counts).join("rect")
+        .attr("fill", "currentColor").attr("role", "img");
+      columns.append("title").text((count, i) => years[i] + " · " + number(count) + " " + unit);
     } else {
+      const seriesId = ([topic]) => `bardin-${chart}-${topic}`;
+      marks.attr("id", seriesId).attr("role", "group").attr("aria-label", ([topic]) => topicName(topic));
+      const key = root.insert("div", "svg").attr("class", "bardin-key").attr("role", "group")
+        .attr("aria-label", english ? "Visible topics" : "Tópicos visíveis");
+      const empty = svg.append("text").attr("class", "bardin-empty").attr("text-anchor", "middle")
+        .attr("x", "50%").attr("y", "50%").attr("display", "none")
+        .text(english ? "Choose a topic to display." : "Selecione um tópico para exibir.");
+      const entries = key.selectAll("label").data(series).join("label").attr("class", "bardin-series");
+      entries.append("input").attr("type", "checkbox").attr("checked", "").attr("aria-controls", seriesId)
+        .on("change", (event, [topic]) => {
+          marks.filter(([id]) => id === topic).attr("display", event.currentTarget.checked ? null : "none");
+          empty.attr("display", key.node().querySelector("input:checked") ? "none" : null);
+        });
+      entries.append("svg").attr("viewBox", "-8 -8 16 16").attr("aria-hidden", "true")
+        .append("path").attr("d", (_, i) => shapes[i]).attr("fill", seriesColor);
+      entries.append("span").text(([topic]) => topicName(topic));
       lines = marks.append("path").attr("class", "bardin-line");
       points = marks.selectAll("path.bardin-point")
-        .data(([, counts], i) => counts.map((count, j) => ({ count, year: years[j], shape: shapes[i] })))
-        .join("path").attr("class", "bardin-point").attr("d", d => d.shape);
-    }
-
-    function selectYear(year) {
-      const index = years.indexOf(year);
-      select.property("value", year);
-      values.text(([, counts]) => bars ? `${number(counts[index])} ${unit}` : `(${number(counts[index])})`);
-      cursor.attr("x1", center(year)).attr("x2", center(year));
-      if (bars) columns.classed("bardin-selected", (_, i) => i === index);
+        .data(([topic, counts], i) => counts.map((count, j) => ({ topic, count, year: years[j], shape: shapes[i] })))
+        .join("path").attr("class", "bardin-point").attr("role", "img").attr("d", d => d.shape);
+      points.append("title").text(d => `${topicName(d.topic)} · ${d.year} · ${number(d.count)} ${unit}`);
     }
 
     function draw(width, height) {
@@ -84,16 +82,8 @@
         lines.attr("d", ([, counts]) => line(counts));
         points.attr("transform", d => `translate(${center(d.year)},${y(d.count)})`);
       }
-      cursor.attr("y1", top).attr("y2", bottom);
-      selectYear(Number(select.property("value")));
     }
 
-    select.property("value", years[years.length - 1]).on("change", () => selectYear(Number(select.property("value"))));
-    svg.on("pointerdown pointermove", event => {
-      const [px, py] = d3.pointer(event, svg.node());
-      if (px < x.range()[0] || px > x.range()[1] || py < y.range()[1] || py > y.range()[0]) return;
-      selectYear(d3.least(years, year => Math.abs(center(year) - px)));
-    });
     new ResizeObserver(([entry]) => draw(entry.contentRect.width, entry.contentRect.height)).observe(svg.node());
   }
 

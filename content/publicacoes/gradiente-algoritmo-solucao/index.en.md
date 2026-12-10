@@ -8,6 +8,8 @@ weight = 1
 tags=["machine learning", "optimization", "automatic differentiation", "linear algebra"]
 
 [extra]
+d3 = true
+chart_script = "convergence"
 math = true
 toc = true
 
@@ -481,7 +483,8 @@ The table shows the rounded results. The error and objective gap columns corresp
 
 In every row, \\(g\_\\star=-1\\). For the constant initialization at \\((1,1)\\), the solution error and objective gap are zero at the evaluation point.
 
-{{ figure(src="convergencia.en.svg", alt="Gradients converging to minus one from two constant initializations, with decreasing solution error and objective gap for the zero initialization", caption="Top: outer-loss derivatives at θ = η = 1, compared with the derivative through the solution map. Bottom: state error and inner objective gap for the zero initialization, on a logarithmic scale. Values computed from the recurrences in the example.") }}
+{{ result_chart(id="gradient-convergence", image="convergencia.en.svg", title="Convergence of gradients and solution error",
+    alt="Gradients converging to minus one from two constant initializations, with decreasing solution error and objective gap for the zero initialization") }}
 
 ## What finite differences check
 

@@ -8,6 +8,8 @@ weight = 1
 tags=["aprendizado de máquina", "otimização", "diferenciação automática", "álgebra linear"]
 
 [extra]
+d3 = true
+chart_script = "convergence"
 math = true
 toc = true
 
@@ -481,7 +483,8 @@ A tabela mostra os resultados arredondados. As colunas de erro e de diferença d
 
 Em todas as linhas, \\(g\_\\star=-1\\). Para a inicialização constante em \\((1,1)\\), o erro na solução e a diferença de objetivo são zero no ponto avaliado.
 
-{{ figure(src="convergencia.svg", alt="Convergência dos gradientes para menos um, partindo de duas inicializações constantes, e redução do erro na solução e da diferença de objetivo para a inicialização em zero", caption="Acima, derivadas da perda externa para θ = η = 1, comparadas à derivada da solução. Abaixo, erro de estado e diferença de objetivo interno para a inicialização em zero, em escala logarítmica. Valores calculados pelas recorrências do exemplo.") }}
+{{ result_chart(id="gradient-convergence", image="convergencia.svg", title="Convergência dos gradientes e do erro na solução",
+    alt="Convergência dos gradientes para menos um, partindo de duas inicializações constantes, e redução do erro na solução e da diferença de objetivo para a inicialização em zero") }}
 
 ## O que as diferenças finitas verificam
 

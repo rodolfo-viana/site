@@ -8,6 +8,8 @@ weight = 7
 tags=["machine learning", "u-net", "neural networks", "medicine"]
 
 [extra]
+d3 = true
+chart_script = "unet"
 math = true
 toc = true
 
@@ -21,7 +23,8 @@ In this context, data science, particularly machine learning, has much to offer.
 
 In this scenario, U-Net has established itself as the state-of-the-art for such tasks through an encoder-decoder scheme with skip connections[^6].
 
-<img src="./unet.png" style="width:75%; height:auto; max-width:75%; display:block; margin: 0 auto;">
+{{ result_chart(id="unet-architecture", image="unet.png", title="U-Net architecture",
+    alt="U-Net with five spatial resolutions. On the left, convolutions and max pooling lead to the bottleneck. On the right, upsampling and four skip connections restore spatial detail.") }}
 
 However, its limitations have motivated variants aimed at improving representation fusion and feature selectivity. This work performs systematic comparisons under controlled experimental conditions, comparing five architectures in polyp segmentation using the Kvasir-SEG dataset[^7].
 
@@ -132,7 +135,8 @@ All architectures maintained specificity above 96.8\%, essential for clinical ap
 
 Analysis of architecture performance in the three distinct contexts (training, validation, and test) presented in the figure below reveals fundamental patterns about model generalization behavior. All architectures present a clear performance hierarchy, confirming the progressive task difficulty and adequate methodology.
 
-<img src="./graph.png" style="width:75%; height:auto; max-width:75%; display:block; margin: 0 auto;">
+{{ result_chart(id="unet-dice", image="graph.png", title="Dice distribution by architecture and split",
+    alt="Boxplots of training, validation, and test Dice across three seeds for five U-Net architectures.", data="unet-dice") }}
 
 Standard U-Net demonstrates excellent consistency between validation and test, with minimal gap (\\(\sim\\)1.5 pp.), indicating robust generalization capability. Its low variability between seeds, visible in compact boxplots, suggests stable and predictable training — a desirable characteristic for clinical applications where reproducibility is critical.
 

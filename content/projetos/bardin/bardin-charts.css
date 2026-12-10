@@ -27,27 +27,24 @@ body.dark .bardin-chart {
   border-bottom: 1px solid var(--text-decoration-color);
 }
 
-.bardin-chart :is(svg, .bardin-axis, select, table, th) {
+.bardin-chart :is(svg, .bardin-axis, input, table, th) {
   font: inherit;
 }
 
-.bardin-chart :is(.bardin-count, .bardin-reading, .bardin-heat) {
+.bardin-chart :is(.bardin-count, .bardin-heat) {
   font-variant-numeric: tabular-nums;
 }
 
-.bardin-chart .bardin-toolbar,
 .bardin-chart .bardin-key,
 .bardin-chart .bardin-scale,
 .bardin-chart .bardin-ramp,
-.bardin-chart .bardin-series,
-.bardin-chart label {
+.bardin-chart .bardin-series {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4em;
 }
 
-.bardin-chart .bardin-toolbar,
 .bardin-chart .bardin-scale {
   gap: 0.5em 1.25em;
   margin-bottom: 0.65em;
@@ -55,10 +52,14 @@ body.dark .bardin-chart {
 
 .bardin-chart .bardin-key {
   gap: 0.15em 1em;
+  margin-bottom: 0.65em;
 }
 
 .bardin-chart .bardin-series {
   gap: 0.25em;
+  min-height: 2.25em;
+  flex-wrap: nowrap;
+  cursor: pointer;
 }
 
 .bardin-chart .bardin-series svg {
@@ -66,20 +67,12 @@ body.dark .bardin-chart {
   height: 1em;
 }
 
-.bardin-chart .bardin-reading {
-  padding-inline-start: 0.25em;
+.bardin-chart .bardin-key input {
+  margin: 0;
+  accent-color: var(--primary-color);
 }
 
-.bardin-chart select {
-  color: inherit;
-  background: var(--bg-color);
-  border: 1px solid var(--text-decoration-color);
-  border-radius: 0.2em;
-  min-height: 2.2em;
-  padding-inline: 0.4em;
-}
-
-.bardin-chart :is(select, .bardin-heat-scroll):focus-visible {
+.bardin-chart :is(input, .bardin-heat-scroll):focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }
@@ -88,10 +81,10 @@ body.dark .bardin-chart {
   display: block;
   width: 100%;
   height: 16em;
-  touch-action: pan-y;
 }
 
-.bardin-chart .bardin-unit {
+.bardin-chart .bardin-unit,
+.bardin-chart .bardin-empty {
   fill: currentColor;
 }
 
@@ -102,20 +95,6 @@ body.dark .bardin-chart {
 .bardin-chart .bardin-grid .tick line {
   stroke: var(--text-decoration-color);
   stroke-opacity: 0.45;
-}
-
-.bardin-chart .bardin-cursor {
-  stroke: currentColor;
-  stroke-dasharray: 3 4;
-  opacity: 0.65;
-}
-
-.bardin-chart .bardin-marks rect {
-  fill-opacity: 0.72;
-}
-
-.bardin-chart .bardin-marks .bardin-selected {
-  fill-opacity: 1;
 }
 
 .bardin-chart .bardin-line {
