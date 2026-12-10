@@ -107,6 +107,39 @@
     height: auto;
   }
 
+  .prose .katex-display,
+  .prose .table-scroll,
+  .prose table:not(.table-scroll > table) {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .prose .katex-display {
+    overflow-y: hidden;
+    padding-block: 0.2em;
+  }
+
+  /* Center short equations and keep both ends of longer ones reachable. */
+  .prose .katex-display > .katex {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .prose .table-scroll {
+    margin: 1.5em 0;
+  }
+
+  .prose .table-scroll > table {
+    margin: 0;
+  }
+
+  /* Tables also scroll when JavaScript is disabled. */
+  .prose table:not(.table-scroll > table) {
+    display: block;
+    width: max-content;
+  }
+
   .prose caption {
     caption-side: top;
     font-weight: 600;
