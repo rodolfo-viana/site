@@ -1,5 +1,5 @@
 +++
-title = "Résumé"
+title = ""
 template = "page.html"
 description = "Rodolfo Viana's experience in data engineering, artificial intelligence research, and teaching."
 
@@ -9,7 +9,8 @@ toc = true
 back_to_top = true
 +++
 
-# Rodolfo Viana
+# Personal Info
+Rodolfo Viana<br />
 São Paulo, Brazil<br />
 [Email](mailto:eu@rodolfoviana.com.br) / [LinkedIn](https://www.linkedin.com/in/rodolfoviana/) / [GitHub](https://github.com/rodolfo-viana) / [Lattes](https://lattes.cnpq.br/9571452574404221) / [ORCID](https://orcid.org/0009-0008-1356-5699)
 

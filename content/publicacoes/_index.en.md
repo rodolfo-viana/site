@@ -6,8 +6,8 @@ page_template = "post.html"
 
 [extra]
 lang = "en"
-title = "Posts"
-subtitle = "Studies, notes, and publications about data science and artificial intelligence"
+title = ""
+subtitle = ""
 date_format = "%m-%d-%Y"
 back_to_top = true
 toc = true

@@ -1,10 +1,10 @@
 +++
-title = "Papers"
+title = ""
 template = "papers.html"
 
 [extra]
 lang = "en"
-title = "Papers"
-subtitle = "Papers published in scientific journals"
+title = ""
+subtitle = ""
 date_format = "%m-%Y"
 +++

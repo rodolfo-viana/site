@@ -1,13 +1,13 @@
 +++
-title = "Projects"
+title = ""
 sort_by = "weight"
 template = "blog.html"
 page_template = "post.html"
 
 [extra]
 lang = "en"
-title = "Projects"
-subtitle = "Academic projects and machine-learning applications"
+title = ""
+subtitle = ""
 date_format = "%m-%d-%Y"
 back_to_top = true
 toc = true
