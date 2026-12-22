@@ -1,5 +1,5 @@
 +++
-title = ""
+title = "Projetos"
 sort_by = "weight"
 template = "blog.html"
 page_template = "post.html"

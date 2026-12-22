@@ -1,5 +1,5 @@
 +++
-title = ""
+title = "Articles"
 template = "papers.html"
 
 [extra]

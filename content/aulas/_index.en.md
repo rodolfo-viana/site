@@ -6,8 +6,8 @@ page_template = "post.html"
 
 [extra]
 lang = "en"
-title = "Classes"
-subtitle = "Class materials"
+title = ""
+subtitle = ""
 date_format = "%m-%d-%Y"
 back_to_top = true
 toc = true

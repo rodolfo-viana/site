@@ -6,7 +6,6 @@ template = "home.html"
 lang = "en"
 footer = true
 name = "Rodolfo Viana"
-id = "rodolfo-viana"
 bio = "Artificial intelligence and applied research"
 links = [
     { name = "GitHub", icon = "github", url = "https://github.com/rodolfo-viana" },
