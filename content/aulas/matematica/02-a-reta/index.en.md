@@ -1,5 +1,5 @@
 +++
-title = "The Straight Line"
+title = "The straight line"
 description = "Slope and intercept explained with a taxi, a phone battery and rent: how to find the line through two points, how to measure the error of a line and why this is already an ML model"
 date = "2026-12-22"
 weight = 2

@@ -1,5 +1,5 @@
 +++
-title = "Comparative Analysis of U-Net Architectures for Polyp Segmentation in Colonoscopy"
+title = "Comparative analysis of U-Net architectures for polyp segmentation in colonoscopy"
 description = "Edited version of a paper written for the Deep Learning course, taught by Prof. Denis Henrique Pinheiro Salvadeo, PhD., in the master's program of the Graduate Program in Computer Science at Unesp"
 date = "2025-11-13"
 weight = 7
@@ -28,7 +28,7 @@ In this scenario, U-Net has established itself as the state-of-the-art for such 
 
 However, its limitations have motivated variants aimed at improving representation fusion and feature selectivity. This work performs systematic comparisons under controlled experimental conditions, comparing five architectures in polyp segmentation using the Kvasir-SEG dataset[^7].
 
-# Related Work
+# Related work
 
 Automated polyp segmentation has evolved significantly from classical methods to specialized deep architectures. Initial approaches relied on manual features and traditional computer vision techniques. Bernal et al.[^3] proposed WM-DOVA maps combining intensity and shape information, while Tajbakhsh et al.[^5] employed shallow convolutional networks with contextual features for detection in colonoscopy videos.
 
@@ -44,13 +44,13 @@ More recent work investigates transformers for medical segmentation. Valanarasu 
 
 Despite advances, direct comparisons are hindered by methodological variations: different data partitions, augmentation strategies, loss functions, and hyperparameters. Many works report results on multiple datasets but lack rigorous statistical analysis. This study addresses these gaps through systematic comparison of five fundamental U-Net architectures under controlled experimental conditions, with multiple seeds for variance analysis, providing a reproducible benchmark for the domain.
 
-# Theoretical Foundations of U-Net Architectures
+# Theoretical foundations of U-Net architectures
 
 U-Net establishes the encoder-decoder paradigm with skip connections for biomedical segmentation[^6]. The encoder captures multi-scale semantic information through successive convolutions and pooling, while skip connections concatenate features from encoder to decoder, preserving spatial details.
 
 Let \\(x\in\mathbb{R}^{H\times W\times C}\\) be an input image and \\(y\in{\\{0,1\\}}^{H\times W}\\) its binary reference mask. The network implements a mapping \\(f:\mathbb{R}^{H\times W\times C}\rightarrow[0,1]^{H\times W}\\) whose threshold at 0.5 produces \\(\hat{y}\in{\\{0,1\\}}^{H\times W}\\). At each encoder level \\(l\\), the number of channels (width) follows \\(c\_l = c\_0\cdot 2^{l}\\).
 
-## U-Net++: Nested Dense Connections
+## U-Net++: nested dense connections
 
 U-Net++ addresses the semantic gap of U-Net through nested convolutional blocks[^9]. In U-Net, skip connections concatenate semantically distant features (low level in encoder, high level in decoder). U-Net++ resolves this by gradually connecting features through dense paths. Each node \\(\mathbf{X}^{i,j}\\) is
 
@@ -65,7 +65,7 @@ where \\(i\\) indexes resolution, \\(j\\) connection density, \\(\mathcal{H}(\cd
 
 In addition to U-Net++, we also adopt a version with deep supervision, which adds multi-scale supervision \\(\mathcal{L}\_{\text{total}} = \sum\_{j=1}^{J} \omega\_j \mathcal{L}(\mathbf{y}, \mathbf{\hat{y}}^{(j)})\\), mitigating vanishing gradients and accelerating convergence.
 
-## Attention U-Net: Spatial Attention Mechanisms
+## Attention U-Net: spatial attention mechanisms
 
 Attention U-Net incorporates attention gates that spatially weight features before concatenation[^10], suppressing irrelevant information transmitted by skip connections. Given \\(\mathbf{x}\\) from the encoder and gating signal \\(\mathbf{g}\\) from the decoder, attention coefficients are
 
@@ -75,7 +75,7 @@ Attention U-Net incorporates attention gates that spatially weight features befo
 
 where \\(\sigma\_1\\) and \\(\sigma\_2\\) are ReLU and sigmoid respectively, allowing suppression of irrelevant regions and emphasis of salient structures.
 
-## ResU-Net: Residual Connections for Deeper Networks
+## ResU-Net: residual connections for deeper networks
 
 ResU-Net integrates the U-Net architecture with residual blocks inspired by ResNet[^18], addressing the performance degradation that occurs when training very deep networks[^19]. While standard U-Net uses double convolution blocks, ResU-Net replaces these blocks with residual blocks that implement identity connections. A residual block learns a residual function \\(\mathcal{F}(\mathbf{x})\\) instead of the desired direct mapping \\(\mathcal{H}(\mathbf{x})\\), through the shortcut connection
 
@@ -87,17 +87,17 @@ where \\(\mathbf{x}\\) and \\(\mathbf{y}\\) are input and output vectors, and \\
 
 # Methodology
 
-## Dataset and Preprocessing
+## Dataset and preprocessing
 
 Kvasir-SEG[^7] contains 1,000 colonoscopy images with pixel-by-pixel segmentation masks and bounding boxes, covering wide diversity in polyp size and shape. Images have varying resolutions (from 332\\(\times\\)487 to 1920\\(\times\\)1072), and are resized to 256\\(\times\\)256 pixels and normalized with ImageNet statistics. The partition considers 80\% of images for training, 10\% for validation, 10\% for testing.
 
-## Implementation and Training
+## Implementation and training
 
 Our study examines five U-Net variants: standard U-Net (double 3\\(\times\\)3 convolution blocks, batch normalization, ReLU, five levels with \\(\\{64, 128, 256, 512, 512\\}\\) channels); U-Net++ (nested dense paths, with and without deep supervision); Attention U-Net (with attention gates); ResU-Net (residual blocks with identity connections, five levels with \\(\\{64, 128, 256, 512, 512\\}\\) channels).
 
 All models were trained for a maximum of 100 epochs, with batch size 8, using AdamW optimizer (initial learning rate \\(10^{-4}\\), weight decay \\(10^{-5}\\)). Learning rate scheduling used 5 warmup epochs followed by reduction on plateau (factor 0.5, patience 5, minimum rate \\(10^{-6}\\)). The combined loss function is \\(\mathcal{L} = 0{,}4 \mathcal{L}\_{\text{BCE}} + 0{,}6 \mathcal{L}\_{\text{Dice}}\\). Augmentation includes flips, rotation, affine transformations, color jitter, Gaussian blur. Training adopts early stopping monitoring validation Dice score with patience of 10 epochs, stopping when no improvement occurs. To ensure reproducibility, each architecture was trained with three random seeds (42, 123, 456).
 
-## Evaluation Metrics and Statistical Analysis
+## Evaluation metrics and statistical analysis
 
 Our evaluation framework employs five complementary metrics that capture different aspects of segmentation performance, providing a comprehensive appreciation of model capabilities in various clinical scenarios, using information from false negatives (FN), false positives (FP), true positives (TP), and true negatives (TN).
 
@@ -131,7 +131,7 @@ ResU-Net, incorporating residual connections, obtained Dice of 82.43\\(\pm\\)0.5
 
 All architectures maintained specificity above 96.8\%, essential for clinical applications where false positives reduce endoscopist confidence. Standard U-Net also achieved the best precision (84.76\\(\pm\\)0.27\%), confirming its robustness. Results reveal that simpler architectures can offer competitive performance with greater consistency, questioning the cost-benefit of complex architectural modifications for this specific domain.
 
-## Comparative Performance Analysis by Context
+## Comparative performance analysis by context
 
 Analysis of architecture performance in the three distinct contexts (training, validation, and test) presented in the figure below reveals fundamental patterns about model generalization behavior. All architectures present a clear performance hierarchy, confirming the progressive task difficulty and adequate methodology.
 
@@ -144,7 +144,7 @@ U-Net++ with deep supervision presents similar behavior, maintaining good consis
 
 Attention U-Net and standard U-Net++ show slightly larger gaps between validation and test, with Attention U-Net occasionally presenting lower specificity. This behavior questions the effectiveness of spatial attention mechanisms for this domain, suggesting that additional selectivity may not be necessary or may even be counterproductive when the object of interest presents great morphological variability.
 
-## Qualitative Analysis of Segmentation Results
+## Qualitative analysis of segmentation results
 
 Visual inspection of predictions, as shown in the figure below, reveals significant and clinically relevant differences between architectures, particularly in challenging cases. The analysis considers five representative cases that expose distinct performance characteristics of the architectures.
 
@@ -176,7 +176,7 @@ Standard U-Net++ and Attention U-Net presented similar but inferior performance 
 
 All architectures maintained specificity above 96.8\%, essential for clinical acceptance where false positives reduce endoscopist confidence. Primary differences manifest in sensitivity and edge delineation, critical metrics for precise endoscopic interventions. Results highlight the value of well-calibrated fundamental architectures and question the cost-benefit of complex architectural modifications for polyp segmentation.
 
-# Future Work
+# Future work
 
 This study establishes promising directions for future research in automated polyp segmentation. First, cross-validation on additional datasets (CVC-ClinicDB, ETIS-Larib, CVC-ColonDB) would strengthen the generalization of findings and reveal possible biases specific to Kvasir-SEG. Evaluation on data from multiple hospital centers, with different endoscopic equipment and acquisition protocols, is essential to verify clinical robustness.
 
@@ -188,7 +188,7 @@ Alternative training strategies merit systematic exploration. Investigation of d
 
 Finally, prospective clinical studies with endoscopists evaluating automatic systems in real scenarios are fundamental for translational validation. User-centered metrics, including procedure time, adenoma detection rate, and clinical acceptability, should complement purely technical metrics to guide development of clinically useful and safe systems.
 
-# Note on AI Use
+# Note on AI use
 
 The authors declare that no generative artificial intelligence tool was used for study conception, code creation, results analysis, illustration generation, or article writing, except for spelling and grammatical review, for which Claude Opus 4.1 was used.
 

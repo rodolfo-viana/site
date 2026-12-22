@@ -47,7 +47,7 @@ where \\(\boldsymbol{\phi} = \\{\mathbf{W}, \mathbf{b}, \boldsymbol{\theta}\_{GP
 
 This hybrid architecture combines the power of neural networks in extracting complex features with the precision of GPs in uncertainty quantification.
 
-## Exact Gaussian Processes
+## Exact Gaussian processes
 
 A GP is a family of random variables such that any finite subset follows a multivariate Gaussian distribution[^4] [^5]. This property guarantees exactness to Bayesian inference without the need to resort to numerical approximations &mdash; differs, for example, from Bayesian neural networks, which need Monte Carlo sampling or variational methods.
 
@@ -92,7 +92,7 @@ where \\(\boldsymbol{\theta}\\) are the kernel hyperparameters. This optimizatio
          loop="true",
          muted="true") }}
 
-## Stochastic Variational Gaussian Process
+## Stochastic variational Gaussian process
 
 An important limitation of exact GP is that it requires computational complexity of \\(\mathcal{O}(n^3)\\) for training and \\(\mathcal{O}(n^2)\\) for prediction, where \\(n\\) is the number of training points. Stochastic Variational Gaussian Process (SVGP) reduces these costs to \\(\mathcal{O}(nm^{2}+m^{3})\\) and \\(\mathcal{O}(m^{2})\\), respectively, by introducing a set of \\(m\\) inducing points at \\(\mathbf Z=\\{\mathbf z_{j}\\}_{j=1}^{m}\\), with \\(m\ll n\\)[^12] [^13] [^14] [^15]. These inducing points are latent variables that summarize information from the complete training set.
 
@@ -138,7 +138,7 @@ In this work, inspired by underfitting and numerical instability bottlenecks[^16
 
 These improvements allow SVGP to retain the probabilistic interpretation of the classical GP, scale to datasets with hundreds of thousands of samples, and produce prediction intervals that combine statistical validity and competitive width.
 
-## Conformal Prediction
+## Conformal prediction
 
 Given the probabilistic nature of GP-based models, prediction intervals can be derived directly from the posterior distribution. For a confidence level \\(1-\alpha\\), the prediction interval for a new point \\(\mathbf{x}\_\*\\) is:
 
@@ -165,7 +165,7 @@ An important theoretical property of conformal prediction is that, under the ass
          loop="true",
          muted="true") }}
 
-## Test Execution
+## Test execution
 
 We evaluated the models on three public datasets widely used in regression problems: _Combined Cycle Power Plant_[^19] (CCPP), which contains information from a combined cycle power plant, with the objective of predicting net electrical power; _Concrete Compressive Strength_[^20] (Concrete), which contains values for different concrete mixtures, with the objective of predicting compressive strength; and _Condition Based Maintenance of Naval Propulsion Plants_[^21] (Naval), which contains measurements from a naval propulsion plant, with the objective of predicting the compressor decay state coefficient.
 

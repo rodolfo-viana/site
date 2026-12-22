@@ -1,5 +1,5 @@
 +++
-title = "Many Numbers at Once"
+title = "Many numbers at once"
 description = "Indices, sums, products and the mean, with a grocery receipt, school grades and a bar with a millionaire: how to read a formula in a paper piece by piece"
 date = "2026-12-22"
 weight = 5

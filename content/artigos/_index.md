@@ -4,7 +4,7 @@ template = "papers.html"
 
 [extra]
 lang = "pt"
-title = ""
+title = "Artigos"
 subtitle = ""
 date_format = "%m-%Y"
 +++

@@ -1,5 +1,5 @@
 +++
-title = "The Slope of a Curve"
+title = "The slope of a curve"
 description = "What a speedometer measures, why a curve looks straight up close and how this becomes the derivative, worked out step by step from its definition"
 date = "2026-12-22"
 weight = 7

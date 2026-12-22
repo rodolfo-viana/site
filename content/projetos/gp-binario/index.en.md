@@ -24,9 +24,9 @@ However, exact inference in GPs for classification is computationally intractabl
 
 We present an implementation of Gaussian Processes with Variational Inference (GP-VI) for binary classification. The approach employs the Matérn kernel[^8] with \\(\nu=1{.}5\\) to capture complex structures in the data. We use all training points as inducing points (\\(M = N\\)), prioritizing model expressiveness over computational efficiency[^9]. Experiments conducted on the Wisconsin Breast Cancer dataset[^10] demonstrate not only high predictive accuracy but also the model's ability to provide uncertainty estimates.
 
-# Theoretical Foundation
+# Theoretical foundation
 
-## Gaussian Processes
+## Gaussian processes
 
 A GP is a collection of random variables, any finite number of which has a joint Gaussian distribution[^4]. Formally, a GP is specified by its mean function \\(m(\mathbf{x})\\) and covariance function \\(k(\mathbf{x}, \mathbf{x}^{\prime})\\), where
 
@@ -49,7 +49,7 @@ k\_{\text{Matérn}}(\mathbf{x}, \mathbf{x}^{\prime}) = \sigma^2 \left(1 + \frac{
 
 where \\(\ell > 0\\) is the length scale that controls the smoothness of the function, and \\(\sigma^2 > 0\\) is the scale variance that controls the amplitude of variations.
 
-## Classification with Gaussian Processes
+## Classification with Gaussian processes
 
 For binary classification, we model the latent function \\(f(\mathbf{x})\\) as a GP and connect this function to binary observations \\(y \in \\{0,1\\}\\) through a likelihood function. Using the Bernoulli likelihood[^5]:
 
@@ -59,7 +59,7 @@ p(y \mid \mathbf{x}) = \text{Bernoulli}(\sigma(f(\mathbf{x})))
 
 where \\(\sigma(\cdot)\\) is the logistic function. The objective is to compute the posterior distribution \\(p(f \mid \mathcal{D})\\) given the dataset \\(\mathcal{D} = \\{(\mathbf{x}\_i, y\_i)\\}\_{i=1}^N\\).
 
-## Variational Inference
+## Variational inference
 
 The exact posterior \\(p(f \mid \mathcal{D})\\) is intractable due to the non-conjugacy between the Gaussian prior and the Bernoulli likelihood. Variational Inference approximates the true posterior with a tractable variational distribution \\(q(f)\\), minimizing the Kullback-Leibler divergence[^11]:
 
@@ -69,7 +69,7 @@ The exact posterior \\(p(f \mid \mathcal{D})\\) is intractable due to the non-co
 
 Training minimizes \\(- \mathcal{L}\_{\text{ELBO}}\\), i.e., maximizes the ELBO.
 
-## Variational Parametrization
+## Variational parametrization
 
 Variational inference approximates the intractable posterior through a variational distribution \\(q(\mathbf{u})\\) over the function values at inducing points \\(\mathbf{u} = f(\mathbf{Z})\\), where \\(\mathbf{Z}\\) represents the set of inducing points[^6]. The variational distribution is parametrized as a Gaussian \\(q(\mathbf{u}) = \mathcal{N}(\mathbf{m}, \mathbf{S})\\), where \\(\mathbf{m}\\) is the mean vector and \\(\mathbf{S}\\) is the covariance matrix.
 
@@ -111,7 +111,7 @@ We use the Wisconsin Breast Cancer dataset[^10] [^12]. This dataset contains 569
 
 The data was split into 80% training and 20% testing using stratification to maintain class proportions. All features were standardized on the training set.
 
-## Evaluation Metrics
+## Evaluation metrics
 
 We evaluate the model using a comprehensive set of metrics. Classification metrics include accuracy,
 
@@ -129,9 +129,9 @@ Calibration metrics comprise the Brier score:
 
 log loss, and expected calibration error (ECE).
 
-# Experimental Results
+# Experimental results
 
-## Classification Performance
+## Classification performance
 
 The model achieved excellent predictive performance, with accuracy above 96% and AUC-ROC of 99.34%, indicating high discriminative capacity. The F1-Score of 97.22% demonstrates balance between precision and sensitivity. The AUPRC of 99.58% confirms robust performance even considering different decision thresholds.
 
@@ -166,7 +166,7 @@ The confusion matrix reveals only 4 incorrect predictions out of 114 test sample
 
 {{ gp_confusion_matrix(label="Confusion matrix", actual="Actual", predicted="Predicted", negative="Negative", positive="Positive", normalize="Show percentage within each actual class") }}
 
-## Probability Calibration
+## Probability calibration
 
 The Brier score of 0.0355 indicates excellent quality of predictive probabilities, with low discrepancy between predicted probabilities and real observations. The log loss of 0.1397 confirms that the model assigns high probability to the correct classes.
 
@@ -174,7 +174,7 @@ However, the ECE of 0.3771 reveals a significant calibration problem[^13]. ECE v
 
 The model's high precision (96.49% accuracy) combined with poor calibration suggests that the model is overly confident in its predictions, a common phenomenon in deep learning models and variational methods[^13]. Post-hoc recalibration techniques, such as temperature scaling or isotonic regression, could significantly improve ECE without compromising predictive accuracy.
 
-## Uncertainty Analysis
+## Uncertainty analysis
 
 The table below presents predictive uncertainty statistics, revealing an apparently counter-intuitive pattern: the average uncertainty of correct predictions (\\(1{.}024\pm0{.}156\\)) is slightly higher than that of incorrect predictions (\\(0{.}915\pm0{.}033\\)).
 
@@ -207,7 +207,7 @@ To assess the statistical significance of this difference, we performed an indep
 
 This result, although apparently counter-intuitive, can be explained by several factors. First, the reduced number of incorrect predictions (\\(n = 4\\)) limits the statistical power of the test. Second, incorrect predictions may occur in high-confidence regions due to outliers, label ambiguity, or noise in the data. Third, the model may exhibit high uncertainty in regions close to the decision boundary, where it still classifies correctly due to the 0.5 threshold. Finally, uncertainty in the latent space captures both epistemic uncertainty (lack of knowledge about the true function) and aleatoric uncertainty (intrinsic noise), making the relationship between uncertainty and prediction correctness inherently complex and not necessarily monotonic.
 
-## Training Convergence
+## Training convergence
 
 The ELBO loss converged smoothly from approximately 0.79 at epoch 10 to 0.202 at the final epoch, indicating stable optimization without significant oscillations. The total training time was 8.19 seconds, demonstrating the computational efficiency of the variational approach even when using all training points as inducers.
 

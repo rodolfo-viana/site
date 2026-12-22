@@ -6,7 +6,7 @@ page_template = "post.html"
 
 [extra]
 lang = "en"
-title = ""
+title = "Posts"
 subtitle = ""
 date_format = "%m-%d-%Y"
 back_to_top = true

@@ -1,5 +1,5 @@
 +++
-title = "Several Inputs"
+title = "Several inputs"
 description = "Partial derivatives and the gradient explained with a two-tap shower and a trail map, up to finding the best line for the rents without trial and error"
 date = "2026-12-22"
 weight = 11

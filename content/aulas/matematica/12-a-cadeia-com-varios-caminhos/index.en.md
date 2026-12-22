@@ -1,5 +1,5 @@
 +++
-title = "The Chain Rule with Several Paths"
+title = "The chain rule with several paths"
 description = "What to do when a variable affects the result along more than one path: the computational graph, backpropagation in a tiny network and the derivative of the softmax"
 date = "2026-12-22"
 weight = 12

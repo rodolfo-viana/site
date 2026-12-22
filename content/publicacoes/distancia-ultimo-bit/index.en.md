@@ -1,5 +1,5 @@
 +++
-title = "42 Voxels Hinge on One Bit"
+title = "42 voxels hinge on one bit"
 description = "A sandstone scan, paired retinal annotations and a floating-point proof show when the last bit of a Euclidean distance changes a boundary decision."
 date = "2026-12-01"
 weight = 1
@@ -350,7 +350,7 @@ Next time I compute a boundary metric, I want to keep something alongside the sc
 
 # References
 
-[^1]: VIANA, Rodolfo. [What Dice Misses](@/publicacoes/dice/index.en.md). 2026.
+[^1]: VIANA, Rodolfo. [What Dice misses](@/publicacoes/dice/index.en.md). 2026.
 
 [^2]: SciPy Developers. [Documentation for `scipy.ndimage.distance_transform_edt`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.distance_transform_edt.html). The `sampling` option specifies grid spacing and `return_indices` lets us inspect the selected background point.
 

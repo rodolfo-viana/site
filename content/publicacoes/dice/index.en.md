@@ -1,5 +1,5 @@
 +++
-title = "What Dice Misses"
+title = "What Dice misses"
 description = "A critical reading of the Dice coefficient and the metrics that expose boundary, distance, topology, object and volume errors in medical image segmentation"
 date = "2026-08-29"
 weight = 1

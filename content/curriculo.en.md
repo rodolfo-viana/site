@@ -9,7 +9,7 @@ toc = true
 back_to_top = true
 +++
 
-# Personal Info
+# Personal info
 Rodolfo Viana<br />
 São Paulo, Brazil<br />
 [Email](mailto:eu@rodolfoviana.com.br) / [LinkedIn](https://www.linkedin.com/in/rodolfoviana/) / [GitHub](https://github.com/rodolfo-viana) / [Lattes](https://lattes.cnpq.br/9571452574404221) / [ORCID](https://orcid.org/0009-0008-1356-5699)
@@ -20,7 +20,7 @@ Senior Data Engineer and M.Sc. student in Computer Science at UNESP, working in 
 
 His master's research investigates the reliability of glioma segmentation in magnetic resonance imaging. He develops risk-guided fusion methods and approaches to evaluating deep learning models, focusing on missing or degraded modalities and the interpretation of segmentation metrics. He also has teaching experience in artificial intelligence and programming at undergraduate and postgraduate levels.
 
-# Professional Experience
+# Professional experience
 
 ⟶ Senior Data Engineer @ [Farfetch](https://www.farfetch.com/) / [Stadium Goods](https://www.stadiumgoods.com/)<br />
 [August 2021 — present]
@@ -69,7 +69,7 @@ His master's research investigates the reliability of glioma segmentation in mag
 >
 > Advisor: Prof. Ana Julia Righetto, PhD
 
-# Technical Skills
+# Technical skills
 
 - **Programming:** Python, SQL, and shell scripting
 - **Data engineering and orchestration:** dbt, Databricks, Airflow, Spark, Google Cloud Functions, AWS Lambda, Apache NiFi, and Pentaho

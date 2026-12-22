@@ -1,5 +1,5 @@
 +++
-title = "Differentiation Rules"
+title = "Differentiation rules"
 description = "The few rules that spare you the limit calculation: power, sum, product, quotient, exponential and logarithm, each with its reason and an everyday example"
 date = "2026-12-22"
 weight = 8

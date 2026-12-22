@@ -1,5 +1,5 @@
 +++
-title = "What Is a Function"
+title = "What is a function"
 description = "Functions explained with a bakery scale: input and output, the f(x) notation, table, graph, chained functions and what all of this has to do with an ML model"
 date = "2026-12-22"
 weight = 1

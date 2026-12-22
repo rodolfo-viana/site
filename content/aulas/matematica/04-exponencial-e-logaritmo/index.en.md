@@ -1,5 +1,5 @@
 +++
-title = "Exponentials and Logarithms"
+title = "Exponentials and logarithms"
 description = "Growing by multiplying and undoing it, with a safe that doubles, caffeine and interest: the number e, the logarithm as a counter of multiplications, the loss −ln p and the sigmoid"
 date = "2026-12-22"
 weight = 4

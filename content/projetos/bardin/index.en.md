@@ -1,5 +1,5 @@
 +++
-title = "Automated Bardin Content Analysis Applied to Unesp's Academic Production"
+title = "Automated Bardin content analysis applied to Unesp's academic production"
 description = "Edited version of an article co-authored with Júlia Canedo for the Deep Learning course, taught by Prof. Dr. Denis Henrique Pinheiro Salvadeo, in the master's program of the Graduate Program in Computer Science at Unesp"
 date = "2025-11-22"
 weight = 2
@@ -27,9 +27,9 @@ The main objective of this work is to develop and validate the system applied to
 
 Specifically, the authors seek to (a) computationally implement the three phases of Bardin's methodology through NLP and machine learning techniques, (b) identify and characterize the main research topics present in the TCCs through automatic topic modeling, (c) analyze the temporal evolution of identified topics, detecting emerging and declining trends, and (d) map the geographic and disciplinary distribution of topics among different campuses and courses.
 
-# Literature Review
+# Literature review
 
-## Bardin's Content Analysis
+## Bardin's content analysis
 
 Content Analysis, as systematized by Laurence Bardin[^1], is defined as "a set of communication analysis techniques aimed at obtaining, through systematic and objective procedures for describing message content, indicators (quantitative or not) that allow the inference of knowledge related to the production/reception conditions (inferred variables) of these messages."
 
@@ -41,7 +41,7 @@ The methodology is structured in three fundamental phases:
 
 3. Treatment of results and interpretation: Raw results are processed to be meaningful and valid. Simple or complex statistical operations allow the establishment of result tables, diagrams, figures, and models.
 
-## Topic Modeling and BERTopic
+## Topic modeling and BERTopic
 
 Topic modeling refers to a family of unsupervised machine learning algorithms designed to discover latent thematic structures in large document collections[^2]. Traditionally, methods such as Latent Dirichlet Allocation (LDA) dominate the field, modeling documents as probabilistic mixtures of topics.
 
@@ -55,13 +55,13 @@ BERTopic, introduced by Grootendorst[^3], represents a significant evolution in 
 
 4. Topic Representation: Extraction of representative words through class-based TF-IDF (c-TF-IDF), a variation of traditional TF-IDF[^6] adapted for clustering contexts[^3].
 
-## Natural Language Processing in Portuguese
+## Natural language processing in Portuguese
 
 Processing texts in Portuguese presents specific challenges related to the language's rich morphology[^7], including complex verbal conjugations, gender and number agreement, and extensive use of clitics. For this work, the spaCy `pt_core_news_lg` model was used, specifically trained for Brazilian Portuguese, offering tokenization, lemmatization, morphosyntactic analysis, and named entity recognition capabilities[^8].
 
-# Mathematical Foundations of Algorithms
+# Mathematical foundations of algorithms
 
-## Linguistic Processing with spaCy
+## Linguistic processing with spaCy
 
 spaCy implements a linguistic processing pipeline based on convolutional neural networks (CNN). The main operations performed are:
 
@@ -71,7 +71,7 @@ spaCy implements a linguistic processing pipeline based on convolutional neural 
 
 - **Part-of-Speech (POS) Tagging:** spaCy uses a convolutional neural network to classify each token into grammatical categories. The probability of a token \\(t\_i\\) belonging to POS class \\(c\_j\\) is calculated through \\(P(c\_j \mid t\_i) = \text{softmax}(\mathbf{W} \cdot \text{CNN}(t\_i) + \mathbf{b})\_j\\), where \\(\mathbf{W}\\) are the classification layer weights, \\(\text{CNN}(t\_i)\\) is the token's vector representation, and \\(\mathbf{b}\\) is the bias vector.
 
-## Term Frequency-Inverse Document Frequency (TF-IDF)
+## Term frequency-inverse document frequency (TF-IDF)
 
 TF-IDF is a statistical measure that evaluates the importance of a term in a document within a corpus. It is calculated as the product of two components:
 
@@ -93,7 +93,7 @@ where \\(N\\) is the total number of documents and \\(\mid\\{d \in D : t \in d\\
 
 The final TF-IDF is therefore obtained with \\(\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)\\). This metric penalizes very frequent terms (like stopwords) and values distinctive terms of specific documents.
 
-## Semantic Embeddings (Sentence-Transformers)
+## Semantic embeddings (Sentence-Transformers)
 
 The `paraphrase-multilingual-mpnet-base-v2` model uses a transformer architecture[^9] with mean pooling to generate dense vector representations of sentences. For an input sequence \\(\mathbf{X} = [\mathbf{x}_1, ..., \mathbf{x}\_n]\\), the multi-head attention mechanism calculates:
 
@@ -111,7 +111,7 @@ The final document representation is obtained by averaging all token representat
 
 where \\(\mathbf{h}\_i\\) is the contextualized representation of token \\(i\\) in the transformer's last layer, and \\(\mathbf{e}\_d \in \mathbb{R}^{384}\\) is the document's final embedding.
 
-## Uniform Manifold Approximation and Projection (UMAP)
+## Uniform manifold approximation and projection (UMAP)
 
 UMAP reduces embedding dimensionality while preserving local and global topological structures. The algorithm is based on Riemannian manifold theory and algebraic topology[^4]. For each point \\(x\_i\\), a normalized distance to the \\(k\\) nearest neighbors is defined,
 
@@ -178,7 +178,7 @@ This approach allows extraction of terms that are distinctive of each cluster, g
 
 # Methodology
 
-## System Architecture
+## System architecture
 
 The developed system implements a modular pipeline-based architecture, organized into five distinct stages corresponding to Bardin's methodology phases adapted to the computational context:
 
@@ -305,7 +305,7 @@ stateDiagram-v2
     Interpretation --> [*]
 {% end %}
 
-## Data Collection
+## Data collection
 
 Data collection was performed through Unesp's institutional repository API, implementing an HTTP client with error handling and automatic retry. We exclusively used work abstracts. Search parameters included:
 
@@ -319,7 +319,7 @@ Data collection was performed through Unesp's institutional repository API, impl
 
 The process resulted in the collection of 13,213 documents, stored in a SQLite database with a normalized schema to ensure referential integrity. Of these, 13,112 have abstracts and titles in Portuguese and could be used in this study.
 
-## Implementation of Bardin's Phases
+## Implementation of Bardin's phases
 
 ### Pre-Analysis
 
@@ -329,7 +329,7 @@ Computational pre-analysis included:
 - **Exploratory Analysis:** Visualizations of temporal, geographic, and disciplinary distributions
 - **Word Cloud:** Visual representation of the most frequent words in the corpus
 
-### Material Exploration
+### Material exploration
 
 Topic modeling was performed through BERTopic with the following hyperparameters:
 
@@ -351,7 +351,7 @@ Topic modeling was performed through BERTopic with the following hyperparameters
 - `metric` = 'euclidean'
 - `cluster_selection_method` = 'eom'
 
-### Treatment and Interpretation
+### Treatment and interpretation
 
 Result interpretation involved three main analyses:
 
@@ -373,9 +373,9 @@ where \\(O\_{ij}\\) is the observed frequency and \\(E\_{ij}\\) is the expected 
 
 3. Course Analysis: Identification of predominant topics in each undergraduate program through relative frequency analysis.
 
-# Results and Discussion
+# Results and discussion
 
-## General Corpus Statistics
+## General corpus statistics
 
 Corpus analysis revealed the following characteristics:
 
@@ -415,7 +415,7 @@ The courses with the highest production were:
 {{ bardin_chart(chart="course_distribution", title="Undergraduate theses in the 20 most productive degree programs",
     description="Biological Sciences accounted for 1,249 theses and Dentistry for 1,208. Physical Education followed with 701.") }}
 
-## Topic Identification and Characterization
+## Topic identification and characterization
 
 The BERTopic model identified 188 distinct topics, covering 66.1% of the corpus (8,661 documents). The remaining documents (33.9%) were classified as outliers (topic -1), indicating very specific or interdisciplinary content that does not cluster clearly.
 
@@ -630,7 +630,7 @@ The 10 most prevalent topics were:
 
 {% end %}
 
-## Temporal Topic Analysis
+## Temporal topic analysis
 
 Temporal analysis revealed significant patterns in topic evolution throughout the studied period:
 
@@ -659,7 +659,7 @@ Among topics with a declining trend, suggesting changes in research priorities, 
 {{ bardin_chart(chart="declining_topics", title="The five fastest-declining topics",
     description="Topics 100 and 83 each peaked at 11 documents in 2017. Neither had any documents from 2020 through 2024.") }}
 
-## Geographic Analysis
+## Geographic analysis
 
 The chi-square test implemented in the system evaluates independence between campus and topic distribution, allowing identification of regional specializations:
 
@@ -711,7 +711,7 @@ Some of the identified specialization patterns are:
 {{ bardin_chart(chart="campus_topic_distribution", title="Ten most frequent topics at each of the five leading campuses",
     description="Topic 10 led at the Institute of Biosciences with 88 documents. At the Faculty of Engineering, topic 3 was the most frequent with 124.") }}
 
-## Identified Limitations
+## Identified limitations
 
 We observed three relevant limitations. The first is the high outlier rate of 33.9%. This suggests the need for hyperparameter fine-tuning or a hierarchical approach. The second concerns temporal bias: the concentration of documents in recent years may distort trends; finally, granularity may impact results, as some topics are very specific, others too broad.
 

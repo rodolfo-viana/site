@@ -1,5 +1,5 @@
 +++
-title = "Going Downhill"
+title = "Going downhill"
 description = "How to find the lowest point of a function by following the derivative: gradient descent, the size of the step, false valleys and the rent model trained step by step"
 date = "2026-12-22"
 weight = 10

@@ -1,5 +1,5 @@
 +++
-title = "The Chain Rule"
+title = "The chain rule"
 description = "How to differentiate chained functions, with gears, gas and a neuron: rates in sequence multiply, and that is how the error travels back through the layers of a network"
 date = "2026-12-22"
 weight = 9

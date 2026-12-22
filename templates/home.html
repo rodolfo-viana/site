@@ -14,6 +14,7 @@
 {% block page_content %}
 <div id="wrapper">
   <main>
+    {% if section.extra.bio %}<p class="site-bio">{{ section.extra.bio }}</p>{% endif %}
     <section id="brief" class="prose">{{ section.content | trim | safe }}</section>
     {% if section.extra.recent %}
     {% set recent_section = get_section(path=section.extra.recent_section) %}
