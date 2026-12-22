@@ -21,6 +21,8 @@ export function format(value, digits = 2, minimum = 0) {
     .format(rounded).replace("-", "−");
 }
 
+// "=" when the rounded text shows the exact value, "≈" otherwise.
+export const equals = (value, digits = 2) => Math.abs(value - Number(value.toFixed(digits))) < 1e-9 ? "=" : "≈";
 export const money = value => t("R$ ", "$") + format(value, 2, Number.isInteger(value) ? 0 : 2);
 // A negative number needs parentheses after a multiplication sign.
 export const wrap = (value, digits) => value < 0 ? `(${format(value, digits)})` : format(value, digits);
@@ -97,8 +99,8 @@ export function layer(svg, name) {
 }
 
 // Axes, grid and zero lines. Returns the two scales.
-export function plane(svg, width, height, { x, y, xLabel, yLabel, xTicks, yTicks, xFormat, yFormat, left = 48 }) {
-  const top = 30, right = width - 14, bottom = height - 44;
+export function plane(svg, width, height, { x, y, xLabel, yLabel, xTicks, yTicks, xFormat, yFormat, left = 48, margin = 14 }) {
+  const top = 30, right = width - margin, bottom = height - 44;
   const scaleX = d3.scaleLinear().domain(x).range([left, right]);
   const scaleY = d3.scaleLinear().domain(y).range([bottom, top]);
   const show = value => format(value, 2);

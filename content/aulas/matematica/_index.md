@@ -36,12 +36,12 @@ lessons = [
 title = "Derivadas"
 summary = "Como medir o efeito de um empurrãozinho. É a base de todo treino por gradiente."
 lessons = [
-    { title = "A inclinação de uma curva", summary = "velocidade, reta tangente, a derivada pela definição" },
-    { title = "Regras de derivação", summary = "potência, soma, produto, quociente, exponencial e logaritmo" },
-    { title = "A regra da cadeia", summary = "derivada de funções encadeadas, com engrenagens e com números" },
-    { title = "Descer o morro", summary = "mínimos, passo de aprendizado, gradient descent com uma variável" },
-    { title = "Várias entradas", summary = "derivada parcial, gradiente, curvas de nível e a melhor reta dos aluguéis sem tentativa e erro" },
-    { title = "A cadeia com vários caminhos", summary = "grafo de contas, somar os efeitos de cada caminho, a derivada da softmax" },
+    { title = "A inclinação de uma curva", dir = "07-a-inclinacao-de-uma-curva", summary = "velocidade, reta tangente, a derivada pela definição" },
+    { title = "Regras de derivação", dir = "08-regras-de-derivacao", summary = "potência, soma, produto, quociente, exponencial e logaritmo" },
+    { title = "A regra da cadeia", dir = "09-a-regra-da-cadeia", summary = "derivada de funções encadeadas, com engrenagens e com números" },
+    { title = "Descer o morro", dir = "10-descer-o-morro", summary = "mínimos, passo de aprendizado, gradient descent com uma variável" },
+    { title = "Várias entradas", dir = "11-varias-entradas", summary = "derivada parcial, gradiente, curvas de nível e a melhor reta dos aluguéis sem tentativa e erro" },
+    { title = "A cadeia com vários caminhos", dir = "12-a-cadeia-com-varios-caminhos", summary = "grafo de contas, somar os efeitos de cada caminho, a derivada da softmax" },
 ]
 
 [[extra.modules]]

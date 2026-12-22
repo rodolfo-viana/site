@@ -36,12 +36,12 @@ lessons = [
 title = "Derivatives"
 summary = "How to measure the effect of a tiny nudge. All gradient-based training rests on this."
 lessons = [
-    { title = "The Slope of a Curve", summary = "speed, tangent line, the derivative from its definition" },
-    { title = "Differentiation Rules", summary = "power, sum, product, quotient, exponential and logarithm" },
-    { title = "The Chain Rule", summary = "the derivative of chained functions, with gears and with numbers" },
-    { title = "Going Downhill", summary = "minima, learning rate, gradient descent with one variable" },
-    { title = "Several Inputs", summary = "partial derivatives, gradient, contour lines and the best line for the rents without trial and error" },
-    { title = "The Chain Rule with Several Paths", summary = "computational graphs, adding up the effect of each path, the derivative of softmax" },
+    { title = "The Slope of a Curve", dir = "07-a-inclinacao-de-uma-curva", summary = "speed, tangent line, the derivative from its definition" },
+    { title = "Differentiation Rules", dir = "08-regras-de-derivacao", summary = "power, sum, product, quotient, exponential and logarithm" },
+    { title = "The Chain Rule", dir = "09-a-regra-da-cadeia", summary = "the derivative of chained functions, with gears and with numbers" },
+    { title = "Going Downhill", dir = "10-descer-o-morro", summary = "minima, learning rate, gradient descent with one variable" },
+    { title = "Several Inputs", dir = "11-varias-entradas", summary = "partial derivatives, gradient, contour lines and the best line for the rents without trial and error" },
+    { title = "The Chain Rule with Several Paths", dir = "12-a-cadeia-com-varios-caminhos", summary = "computational graphs, adding up the effect of each path, the derivative of softmax" },
 ]
 
 [[extra.modules]]
