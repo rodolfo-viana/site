@@ -1,0 +1,9 @@
+{# Two renders of the same Manim scene, one per color scheme, stored in the lesson's bundle. #}
+<figure class="lesson-video">
+  {% for theme in ["light", "dark"] %}
+  <video class="{{ theme }}-only" poster="{{ page.permalink ~ name ~ '-' ~ theme }}.webp" aria-label="{{ title }}" controls muted playsinline preload="none">
+    <source src="{{ page.permalink ~ name ~ '-' ~ theme }}.mp4" type="video/mp4">
+  </video>
+  {% endfor %}
+  <figcaption>{{ caption }}</figcaption>
+</figure>

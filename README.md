@@ -45,12 +45,31 @@ Portuguese is the default language; English translations use Zola's `.en.md` nam
 - `content/artigos/`: journal-paper metadata shared by the Portuguese and English indexes
 - `content/projetos/`: project reports and associated images
 - `content/curriculo*.md`: résumé pages
-- `content/aulas/`: class-material section
+- `content/aulas/`: courses, one subfolder per course and one page bundle per lesson
 - `static/assets/`: shared video files
 
 New posts and projects inherit Serene's `post.html` presentation from their section. Use `[extra] math = true`, `mermaid = true`, or `d3 = true` only on pages that need those libraries.
 
 Journal papers are records in `content/artigos/papers.toml`, not content pages. Each record supplies the title, journal, ISO publication date, authors, volume, issue, pages, DOI, journal-page URL, and official PDF endpoint. The `papers.html` template sorts records newest-first and generates the BibTeX citation and citation key from those fields, so no separate BibTeX string should be maintained.
+
+## Courses
+
+Each course is a section under `content/aulas/` rendered by `course.html`, and each lesson is a page bundle rendered by `lesson.html`. The course's `_index.md` holds the syllabus in `[[extra.modules]]`. A syllabus entry without `dir` is listed as planned.
+
+To publish a lesson:
+
+1. Create `content/aulas/<course>/NN-<slug>/index.md` with a `slug` that leaves out the number, so reordering lessons keeps the URLs.
+2. Set `weight` to the lesson's position in the course; it orders the previous and next links.
+3. Add `dir = "NN-<slug>"` to the lesson's entry in the syllabus.
+4. For the English version, repeat the steps with `index.en.md` and `_index.en.md`, keeping the `slug`, the `weight` and the `dir`.
+
+Lessons use these shortcodes:
+
+- `result_chart(id, title, description)`: an interactive D3 figure. The page's `chart_script` names the module in `static/js/charts/` that draws it. Lesson modules build on `lesson-kit.js`, and `t(pt, en)` picks the text for the page's language.
+- `lesson_video(name, title, caption)`: a muted video in the page bundle, stored as `NAME-light` and `NAME-dark` in both `.mp4` and `.webp` (poster). English renders are named `NAME-en`.
+- `solution()`: a collapsible exercise solution, with the text as its body.
+
+The videos are rendered with Manim Community from the local `animations/` folder, which is not versioned. Run `animations/render.sh` to render every scene in both languages and copy the results to the bundles, or pass `pt`, `en` or scene names (`animations/render.sh en SoftmaxSteps`) to render only those.
 
 ## Theme maintenance
 

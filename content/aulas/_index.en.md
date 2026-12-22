@@ -1,7 +1,7 @@
 +++
 title = "Classes"
 sort_by = "weight"
-template = "blog.html"
+template = "courses.html"
 page_template = "post.html"
 
 [extra]

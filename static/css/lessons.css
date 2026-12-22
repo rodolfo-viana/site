@@ -1,0 +1,290 @@
+/* Course index, syllabus and lesson pages. */
+
+.course-list,
+.course {
+  padding: 0 15px;
+}
+
+.course-card {
+  display: grid;
+  gap: 0.35em;
+  margin: 1em 0;
+  padding: 1em 1.25em;
+  border: 1.5px solid var(--primary-color);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.course-card:hover {
+  background: var(--primary-decoration-color);
+}
+
+.course-card-title {
+  color: var(--primary-color);
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.course-meta,
+.course-summary,
+.course-planned,
+.lesson-place {
+  color: var(--text-pale-color);
+}
+
+.course-meta,
+.course-summary,
+.lesson-place {
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.course-module {
+  margin: 2.5em 0;
+}
+
+.course-module h2 {
+  margin: 0 0 0.35em;
+  font-size: 1.1em;
+}
+
+.course-module p {
+  margin: 0;
+}
+
+.course-module ol {
+  margin: 1em 0 0;
+  padding-left: 2em;
+}
+
+.course-module li {
+  margin: 0.6em 0;
+}
+
+.course-module li::marker {
+  color: var(--primary-color);
+}
+
+.course-module li a {
+  border-bottom: 1.5px solid var(--primary-color);
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.course-summary {
+  display: block;
+}
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 1.5px solid var(--primary-color);
+}
+
+.prose .lesson-nav a {
+  border: 0;
+}
+
+.lesson-nav a[rel="next"] {
+  margin-left: auto;
+  text-align: right;
+}
+
+.lesson-nav small {
+  display: block;
+  color: var(--text-pale-color);
+}
+
+/* Videos rendered once per color scheme. */
+.prose .lesson-video {
+  margin: 1.75em 0;
+}
+
+.prose .lesson-video figcaption {
+  margin: 0.75em 0 0;
+  text-align: left;
+}
+
+body.dark .light-only,
+body:not(.dark) .dark-only {
+  display: none !important;
+}
+
+/* Interactive figures. Colors come from the author's palette in both schemes. */
+.prose .result-chart {
+  --lesson-main: #5f187f;
+  --lesson-accent: #d3436e;
+  --chart-blue: var(--lesson-main);
+  padding: 1em 1.1em;
+  border: 1.5px solid var(--primary-color);
+}
+
+body.dark .prose .result-chart {
+  --lesson-main: #feba80;
+}
+
+.lesson-hint {
+  color: var(--text-pale-color);
+}
+
+.prose .lesson-hint,
+.prose .lesson-reading {
+  margin: 0 0 0.75em;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.prose .lesson-reading {
+  margin: 0.75em 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-reading strong {
+  white-space: nowrap;
+}
+
+.lesson-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.lesson-slider {
+  display: flex;
+  flex: 1 1 15em;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75em;
+}
+
+.lesson-slider input {
+  flex: 1 1 6em;
+  min-width: 0;
+  height: 2em;
+  margin: 0;
+  accent-color: var(--lesson-main);
+}
+
+.lesson-slider output {
+  min-width: 4.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lesson-choices button,
+.lesson-button {
+  padding: 0.3em 0.75em;
+  border: 1.5px solid var(--primary-color);
+  color: var(--primary-color);
+  background: transparent;
+  font: inherit;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+
+.lesson-choices button[aria-pressed="true"] {
+  color: var(--bg-color);
+  background: var(--primary-color);
+}
+
+.lesson-plot {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.result-chart .lesson-plot text {
+  fill: var(--text-color);
+}
+
+.lesson-plot .muted {
+  fill: var(--text-pale-color);
+}
+
+.lesson-plot .strong {
+  font-weight: 700;
+}
+
+.lesson-plot .main {
+  color: var(--lesson-main);
+}
+
+.lesson-plot .accent {
+  color: var(--lesson-accent);
+}
+
+.lesson-plot .zero-line {
+  stroke: var(--text-pale-color);
+  stroke-width: 1.5;
+}
+
+.lesson-plot .curve,
+.lesson-plot .segment,
+.lesson-plot .guide {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.lesson-plot .guide {
+  stroke-dasharray: 5 4;
+  stroke-width: 2;
+}
+
+/* A concrete stroke color, because arrowheads copy it and cannot copy currentColor. */
+.lesson-plot .segment.main {
+  stroke: var(--lesson-main);
+}
+
+.lesson-plot .guide.accent {
+  stroke: var(--lesson-accent);
+}
+
+.lesson-plot .dot {
+  fill: currentColor;
+  stroke: var(--bg-color);
+  stroke-width: 2;
+}
+
+.lesson-plot .box {
+  fill: color-mix(in srgb, currentColor 12%, var(--bg-color));
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.lesson-plot .handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.lesson-plot .handle:focus-visible {
+  outline: 2px solid var(--lesson-accent);
+  outline-offset: 2px;
+}
+
+.lesson-plot .hit {
+  fill: transparent;
+}
+
+/* Wide tables scroll inside the page instead of being cut on phones. */
+@media (max-width: 600px) {
+  .prose table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

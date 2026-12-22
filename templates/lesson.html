@@ -1,0 +1,34 @@
+{% extends "post.html" %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ get_url(path='css/lessons.css') }}">
+{% endblock head %}
+
+{% block article_info %}
+{# The course syllabus gives the lesson its number and module, matched by the lesson folder. #}
+{% set_global counted = 0 %}
+{% set_global number = 0 %}
+{% set_global module_label = "" %}
+{% for module in parent.extra.modules %}
+  {% for lesson in module.lessons %}
+    {% set_global counted = counted + 1 %}
+    {% if lesson.dir and page.relative_path is containing(lesson.dir) %}
+      {% set_global number = counted %}
+      {% set_global module_label = module.title %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+<p class="lesson-place">
+  {{ trans(key="course_lesson", lang=page.lang) }} {{ number }} {{ trans(key="course_of", lang=page.lang) }} {{ counted }}
+  · <a href="{{ parent.permalink }}">{{ parent.title }}</a>
+  · {{ module_label }}
+</p>
+{% endblock article_info %}
+
+{% block article_end %}
+<nav class="lesson-nav" aria-label="{{ trans(key='course_navigation', lang=page.lang) }}">
+  {% if page.lower %}<a rel="prev" class="instant" href="{{ page.lower.permalink }}"><small>{{ trans(key="prev", lang=page.lang) }}</small>{{ page.lower.title }}</a>{% endif %}
+  {% if page.higher %}<a rel="next" class="instant" href="{{ page.higher.permalink }}"><small>{{ trans(key="next", lang=page.lang) }}</small>{{ page.higher.title }}</a>{% endif %}
+</nav>
+{% endblock article_end %}

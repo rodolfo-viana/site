@@ -1,0 +1,39 @@
+{% extends "blog.html" %}
+
+{% block head %}<link rel="stylesheet" href="{{ get_url(path='css/lessons.css') }}">{% endblock head %}
+{% block script %}<script src="{{ get_url(path='js/lightense.min.js') }}"></script>{% endblock script %}
+
+{% block page_content %}
+{% set parent = get_section(path=section.ancestors | last, metadata_only=true) %}
+<div id="wrapper">
+  <a id="back-link" href="{{ parent.permalink }}">← {{ trans(key="back", lang=section.lang) }}</a>
+  {% include "_section_title.html" %}
+  <main class="layout-list course">
+    <div class="prose course-intro">{{ section.content | safe }}</div>
+    {% set_global number = 0 %}
+    {% for module in section.extra.modules %}
+    <section class="course-module">
+      <h2>{{ trans(key="course_module", lang=section.lang) }} {{ loop.index }}: {{ module.title }}</h2>
+      <p class="course-meta">{{ module.summary }}</p>
+      <ol start="{{ number + 1 }}">
+        {% for lesson in module.lessons %}
+        {% set_global number = number + 1 %}
+        <li>
+          {% if lesson.dir %}
+          {# _index.md leads to <dir>/index.md, and _index.en.md to <dir>/index.en.md. #}
+          {% set bundle = lesson.dir ~ "/index" %}
+          {% set entry = get_page(path=section.relative_path | replace(from="_index", to=bundle)) %}
+          <a class="instant" href="{{ entry.permalink }}">{{ lesson.title }}</a>
+          {% else %}
+          <span class="course-planned">{{ lesson.title }} <small>({{ trans(key="course_planned", lang=section.lang) }})</small></span>
+          {% endif %}
+          <span class="course-summary">{{ lesson.summary }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+  </main>
+  {% include "_footer.html" %}
+</div>
+{% endblock page_content %}

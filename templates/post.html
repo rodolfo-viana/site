@@ -39,6 +39,7 @@
       {% if allow_copy %}{% set copy_icon = load_data(path="icon/copy.svg") %}{% set check_icon = load_data(path="icon/check.svg") %}<div id="copy-cfg" style="display:none" data-copy-icon="{{ copy_icon }}" data-check-icon="{{ check_icon }}"></div>{% endif %}
       <article class="prose">
         <h1>{{ page.title }}</h1>
+        {% block article_info %}
         <div id="post-info">
           <div id="date">
             <span id="publish">{{ page.date | date(format=parent.extra.date_format) }}</span>
@@ -46,7 +47,9 @@
           </div>
           {% if page.taxonomies.tags is defined %}<div id="tags">{% for tag in page.taxonomies.tags %}<a class="instant" href="{{ get_taxonomy_url(kind='tags', name=tag, lang=page.lang) }}"><span>#</span>{{ tag }}</a>{% endfor %}</div>{% endif %}
         </div>
+        {% endblock article_info %}
         {{ page.content | safe }}
+        {% block article_end %}{% endblock article_end %}
       </article>
     </div>
     {% include "_footer.html" %}

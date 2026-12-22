@@ -1,0 +1,24 @@
+{% extends "blog.html" %}
+
+{% block head %}<link rel="stylesheet" href="{{ get_url(path='css/lessons.css') }}">{% endblock head %}
+
+{% block page_content %}
+<div id="wrapper">
+  <a id="back-link" href="{{ get_url(path='/', lang=section.lang) }}">← {{ trans(key="back", lang=section.lang) }}</a>
+  {% include "_section_title.html" %}
+  <main class="layout-list course-list">
+    {{ section.content | safe }}
+    {% for path in section.subsections %}
+    {% set course = get_section(path=path) %}
+    {% set_global planned = 0 %}
+    {% for module in course.extra.modules %}{% set size = module.lessons | length %}{% set_global planned = planned + size %}{% endfor %}
+    <a class="course-card instant" href="{{ course.permalink }}">
+      <span class="course-card-title">{{ course.title }}</span>
+      <span>{{ course.description }}</span>
+      <span class="course-meta">{{ course.pages | length }} {{ trans(key="course_of", lang=section.lang) }} {{ planned }} {{ trans(key="course_ready", lang=section.lang) }}</span>
+    </a>
+    {% endfor %}
+  </main>
+  {% include "_footer.html" %}
+</div>
+{% endblock page_content %}

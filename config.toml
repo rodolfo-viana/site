@@ -28,6 +28,13 @@ post_count_one = "post"
 post_count_many = "posts"
 prev = "← Anterior"
 next = "Próxima →"
+course_module = "Módulo"
+course_lesson = "Aula"
+course_of = "de"
+course_planned = "em breve"
+course_ready = "aulas publicadas"
+course_navigation = "Navegação entre aulas"
+course_solution = "Ver a solução"
 made_with = "Feito com"
 not_found = "Página não encontrada"
 not_found_recover = "voltar ao início"
@@ -69,6 +76,13 @@ post_count_one = "post"
 post_count_many = "posts"
 prev = "← Prev"
 next = "Next →"
+course_module = "Module"
+course_lesson = "Lesson"
+course_of = "of"
+course_planned = "coming soon"
+course_ready = "lessons published"
+course_navigation = "Lesson navigation"
+course_solution = "Show the solution"
 made_with = "Made with"
 not_found = "Page not found"
 not_found_recover = "« back to home »"
@@ -115,6 +129,7 @@ sections = [
     { key = "menu_posts", path = "publicacoes", is_external = false },
     { key = "menu_projects", path = "projetos", is_external = false },
     # { key = "menu_papers", path = "artigos", is_external = false },
+    { key = "menu_classes", path = "aulas", is_external = false },
     { key = "menu_cv", path = "curriculo", is_external = false },
     { key = "menu_tags", path = "tags", is_external = false },
 ]
