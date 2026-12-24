@@ -70,7 +70,7 @@ Confira com \\(t = 10\\): o expoente é \\(10/5 = 2\\), e \\(100 \\cdot 0{,}5^2 
 
 A queda é rápida no começo e lenta no fim, porque metade de um número pequeno é menor ainda. A curva chega cada vez mais perto do zero, mas nunca encosta, já que metade de algo positivo continua positivo.
 
-Um fator menor que 1 repetido muitas vezes some depressa. Multiplicar por 0,9 parece quase nada, mas \\(0{,}9^{50} \\approx 0{,}005\\). Guarde esse número: quando chegarmos ao backpropagation, ele vai explicar por que era tão difícil treinar redes profundas.
+Um fator menor que 1 repetido muitas vezes some depressa. Multiplicar por 0,9 parece quase nada, mas \\(0{,}9^{50} \\approx 0{,}005\\). Guarde esse número: quando chegarmos à regra da cadeia, na aula 9, ele vai explicar por que era tão difícil treinar redes profundas.
 
 # O número e
 
@@ -180,7 +180,7 @@ Isso muda a leitura de muita figura de paper. Se só o eixo vertical é logarít
 
 A probabilidade de várias coisas independentes acontecerem juntas é o produto das probabilidades. Independentes quer dizer que o resultado de uma não muda as chances da outra, assunto do módulo de probabilidade. Duas moedas dão cara as duas com probabilidade \\(0{,}5 \\cdot 0{,}5 = 0{,}25\\).
 
-Um modelo de linguagem dá uma probabilidade a cada palavra, levando em conta as anteriores, e a do texto inteiro é o produto delas. Com 400 palavras, cada uma com probabilidade 0,1, o produto é \\(0{,}1^{400} = 10^{-400}\\). O `float` do Python, que é um `float64`, não consegue guardar um número tão perto de zero. O menor valor positivo que ele aceita é da ordem de \\(10^{-324}\\). A conta devolve 0, e a informação se perde.
+Um modelo de linguagem dá uma probabilidade a cada palavra, levando em conta as anteriores, e a do texto inteiro é o produto delas. As palavras de um texto não são independentes, mas o produto continua valendo, porque cada probabilidade já considera o que veio antes. A aula 24 mostra por quê. Com 400 palavras, cada uma com probabilidade 0,1, o produto é \\(0{,}1^{400} = 10^{-400}\\). O `float` do Python, que é um `float64`, não consegue guardar um número tão perto de zero. O menor valor positivo que ele aceita é da ordem de \\(10^{-324}\\). A conta devolve 0, e a informação se perde.
 
 Com o logaritmo, o produto vira soma:
 
@@ -204,7 +204,7 @@ O logaritmo de um número entre 0 e 1 é negativo ou zero, e o menos na frente d
 
 | Probabilidade na resposta certa | 0,99 | 0,9 | 0,5 | 0,1 | 0,01 |
 |---|---|---|---|---|---|
-| Loss | 0,01 | 0,105 | 0,693 | 2,303 | 4,605 |
+| Loss | 0,010 | 0,105 | 0,693 | 2,303 | 4,605 |
 
 Passar de 0,9 para 0,99 quase não muda a loss. Cair de 0,1 para 0,01 custa mais 2,3 pontos. O modelo que diz "tenho 99% de certeza de que não é gato", e é gato, paga caro. Essa loss se chama **cross-entropy**, e na próxima aula você vai ler a fórmula completa.
 

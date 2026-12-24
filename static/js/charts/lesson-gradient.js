@@ -1,5 +1,6 @@
 import {
-  arrowHead, canvas, choices, clip, controls, curve, figure, format, hint, layer, plane, reading, segment, slider, t
+  arrowHead, canvas, choices, clip, controls, curve, figure, format, hint, layer, plane, reading, segment, slider,
+  t, draggable
 } from "./lesson-kit.js";
 
 figure("chuveiro", root => {
@@ -73,8 +74,8 @@ figure("mapa", root => {
       point.y = clamp(y, 3);
       update();
     };
-    handle.call(d3.drag().container(svg.node()).subject(() => ({ x: axes.x(point.x), y: axes.y(point.y) }))
-      .on("drag", event => move(axes.x.invert(event.x), axes.y.invert(event.y))));
+    draggable(svg, handle, () => ({ x: axes.x(point.x), y: axes.y(point.y) }),
+      (x, y) => move(axes.x.invert(x), axes.y.invert(y)));
     handle.on("keydown", event => {
       const by = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[event.key];
       if (!by) return;

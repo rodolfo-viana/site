@@ -48,30 +48,33 @@ lessons = [
 title = "Vectors and matrices"
 summary = "How to do many calculations at once, and what those calculations draw in space."
 lessons = [
-    { title = "Vectors", summary = "lists of numbers, arrows, addition and length" },
-    { title = "Angles, sine and cosine", summary = "going around the circle, waves and positional encoding" },
-    { title = "The dot product", summary = "weighted sums, angle, cosine similarity" },
-    { title = "Matrix times vector", summary = "one recipe per row, the dense layer" },
-    { title = "Matrix times matrix", summary = "where the row-by-column rule comes from, shapes, transpose, batches and broadcasting" },
-    { title = "The chain rule with matrices", summary = "the Jacobian, the gradient of a weight matrix and backpropagation" },
-    { title = "The attention formula", summary = "dot product, matrices and softmax in a single calculation" },
-    { title = "Matrices that move space", summary = "rotating, stretching, flattening, determinant, inverse and rank" },
-    { title = "Eigenvalues and SVD", summary = "directions that do not turn, decomposition, compression" },
+    { title = "Vectors", dir = "13-vetores", summary = "lists of numbers, arrows, sums, length and norms" },
+    { title = "Angles, sine and cosine", dir = "14-angulos-seno-e-cosseno", summary = "going around the circle, waves and positional encoding" },
+    { title = "The dot product", dir = "15-produto-interno", summary = "weighted sums, angle, cosine similarity and why the gradient points uphill" },
+    { title = "Matrix times vector", dir = "16-matriz-vezes-vetor", summary = "one recipe per row, mixing columns, the dense layer" },
+    { title = "Matrix times matrix", dir = "17-matriz-vezes-matriz", summary = "where the row-by-column rule comes from, shapes, transpose, batches, broadcasting and the cost of the calculation" },
+    { title = "The chain rule with matrices", dir = "18-a-regra-da-cadeia-com-matrizes", summary = "the Jacobian, the gradient of a weight matrix and backpropagation" },
+    { title = "The attention formula", dir = "19-a-formula-da-atencao", summary = "queries, keys and values, the division by √d, masks and multiple heads" },
+    { title = "Matrices that move space", dir = "20-matrizes-que-movem-o-espaco", summary = "rotating, stretching, flattening, determinant, inverse and rank" },
+    { title = "Eigenvalues and eigenvectors", dir = "21-autovalores-e-autovetores", summary = "directions that do not turn, applying the same matrix many times, the Hessian and the ravine" },
+    { title = "SVD and PCA", dir = "22-svd-e-pca", summary = "every matrix rotates, stretches and rotates; compression, principal components and LoRA" },
 ]
 
 [[extra.modules]]
 title = "Probability and information"
 summary = "How to calculate with what you do not know for sure, and where loss functions come from."
 lessons = [
-    { title = "Counting chances", summary = "events, random variables, distributions, independence" },
-    { title = "When information changes the odds", summary = "joint and conditional probability, and Bayes' theorem" },
-    { title = "Mean and spread", summary = "expected value, variance, standard deviation, covariance" },
-    { title = "Probability as area", summary = "density and integrals, adding up thinner and thinner slices" },
-    { title = "The bell curve", summary = "the normal distribution and why it shows up so often" },
-    { title = "Adding noise", summary = "Gaussians in several dimensions, reparameterization and the steps of a diffusion model" },
-    { title = "Likelihood", summary = "choosing the parameters that best explain the data" },
-    { title = "Samples and uncertainty", summary = "standard error, intervals, bootstrap, Monte Carlo" },
-    { title = "Entropy and cross-entropy", summary = "surprise, entropy, KL divergence, the classification loss" },
+    { title = "Counting chances", dir = "23-contar-chances", summary = "events, random variables, distributions, independence" },
+    { title = "When information changes the odds", dir = "24-quando-uma-informacao-muda-a-conta", summary = "joint and conditional probability, Bayes' theorem and how a language model scores a sentence" },
+    { title = "Mean and spread", dir = "25-media-e-dispersao", summary = "expected value, variance, standard deviation, covariance and correlation" },
+    { title = "Probability as area", dir = "26-probabilidade-como-area", summary = "density and integrals, adding up thinner and thinner slices" },
+    { title = "The bell curve", dir = "27-a-curva-do-sino", summary = "the normal distribution and why it shows up so often" },
+    { title = "Adding noise", dir = "28-somar-ruido", summary = "Gaussians in several dimensions, reparameterization and the steps of a diffusion model" },
+    { title = "Likelihood", dir = "29-verossimilhanca", summary = "choosing the parameters that best explain the data, and where MSE and weight decay come from" },
+    { title = "Samples and uncertainty", dir = "30-amostras-e-incerteza", summary = "standard error, intervals, bootstrap, Monte Carlo" },
+    { title = "Was it luck?", dir = "31-foi-sorte", summary = "comparing two models, p-values, permutation tests and the danger of testing twenty things" },
+    { title = "Entropy and cross-entropy", dir = "32-entropia-e-cross-entropy", summary = "surprise, entropy, KL divergence, perplexity and the classification loss" },
+    { title = "What you can't see", dir = "33-o-que-nao-se-ve", summary = "latent variables, Jensen's inequality, the ELBO and the gradient of an expected value" },
 ]
 +++
 

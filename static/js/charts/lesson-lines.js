@@ -1,5 +1,6 @@
 import {
-  button, canvas, controls, figure, format, halo, hint, layer, money, plane, plus, reading, segment, slider, t, wrap
+  button, canvas, controls, figure, format, halo, hint, layer, money, plane, plus, reading, segment, slider, t,
+  wrap, draggable
 } from "./lesson-kit.js";
 
 figure("taxi", root => {
@@ -104,12 +105,11 @@ figure("inclinacao", root => {
       .attr("aria-label", d => `${t("Ponto", "Point")} ${d.name}`).attr("aria-valuenow", d => d.x)
       .attr("aria-valuemin", 0).attr("aria-valuemax", 10).attr("aria-valuetext", d => `x ${d.x}, y ${d.y}`);
     // Points hold data values, so give the drag their position in pixels.
-    const inPixels = (_, d) => ({ x: px(d), y: py(d) });
-    handles.call(d3.drag().container(svg.node()).subject(inPixels).on("drag", (event, d) => {
-      d.x = clamp(axes.x.invert(event.x));
-      d.y = clamp(axes.y.invert(event.y));
+    draggable(svg, handles, d => ({ x: px(d), y: py(d) }), (x, y, d) => {
+      d.x = clamp(axes.x.invert(x));
+      d.y = clamp(axes.y.invert(y));
       update();
-    }));
+    });
     handles.on("keydown", (event, d) => {
       const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
       if (!move) return;

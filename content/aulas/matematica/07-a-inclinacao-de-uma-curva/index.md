@@ -303,14 +303,14 @@ A derivada em 4 é \\(2 \\cdot 4 = 8\\). Um passo de 0,1 muda a saída em cerca 
 O valor exato é 16,81. A diferença, 0,01, é o \\(h^2\\) que a tangente ignora.
 {% end %}
 
-**7.** A área de uma pizza de raio \\(r\\) é \\(A(r) = \\pi r^2\\). Calcule \\(A^{\\prime}(r)\\) pela definição. Você reconhece o resultado?
+**7.** A área de uma pizza de raio \\(r\\) é \\(A(r) = \\pi r^2\\). Calcule \\(A^{\\prime}(r)\\) pela definição. O que o resultado mede na pizza?
 
 {% solution() %}
 \\[
 \\frac{\\pi(r + h)^2 - \\pi r^2}{h} = \\frac{2 \\pi r h + \\pi h^2}{h} = 2 \\pi r + \\pi h
 \\]
 
-No limite, \\(A^{\\prime}(r) = 2 \\pi r\\), a fórmula do comprimento de uma circunferência de raio \\(r\\), ou seja, o comprimento da borda. Faz sentido: aumentar o raio um pouquinho acrescenta uma tira fina que dá a volta na pizza inteira. A área da tira é o comprimento da borda vezes a largura.
+No limite, \\(A^{\\prime}(r) = 2 \\pi r\\), que é o comprimento da borda: a volta completa em um círculo de raio \\(r\\) mede \\(2 \\pi r\\). Faz sentido: aumentar o raio um pouquinho acrescenta uma tira fina que dá a volta na pizza inteira. A área da tira é o comprimento da borda vezes a largura.
 {% end %}
 
 **8.** Em um treino, a derivada da loss em relação a um parâmetro \\(w\\) é 0,8. Para diminuir a loss, você aumenta ou diminui \\(w\\)? Se você mudar \\(w\\) em −0,01, quanto a loss deve mudar, mais ou menos?

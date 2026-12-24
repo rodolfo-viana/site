@@ -74,19 +74,22 @@ export function choices(root, label, options, onChange, selected = 0) {
 export const button = (root, label, onClick) =>
   root.append("button").attr("type", "button").attr("class", "lesson-button").text(label).on("click", onClick);
 
+const NARROWEST = 292;
 // Responsive SVG: draw(svg, width, height) runs again whenever the width changes.
 export function canvas(root, label, height, draw) {
   const svg = root.append("svg").attr("class", "lesson-plot").attr("role", "group").attr("aria-label", label);
-  let width = 0;
+  let width = 0, shown = 0;
   const redraw = () => {
     if (!width) return;
     const tall = typeof height === "function" ? height(width) : height;
-    svg.attr("height", tall).attr("viewBox", `0 0 ${width} ${tall}`);
+    svg.attr("height", tall * shown / width).attr("viewBox", `0 0 ${width} ${tall}`);
     draw(svg, width, tall);
   };
   new ResizeObserver(([entry]) => {
-    if (Math.abs(entry.contentRect.width - width) < 0.5) return;
-    width = entry.contentRect.width;
+    if (Math.abs(entry.contentRect.width - shown) < 0.5) return;
+    shown = entry.contentRect.width;
+    // On the smallest phones, the figure is drawn at the narrowest width and shrunk, so nothing gets cut.
+    width = Math.max(NARROWEST, shown);
     redraw();
   }).observe(svg.node());
   return redraw;
@@ -96,6 +99,21 @@ export function canvas(root, label, height, draw) {
 export function layer(svg, name) {
   const found = svg.select(`:scope > g[data-layer="${name}"]`);
   return found.empty() ? svg.append("g").attr("data-layer", name) : found;
+}
+
+// Drag handles. subject(datum) gives the position of a handle in pixels and move(x, y, datum) receives the new one.
+// Figures call this on every redraw, but the listeners are attached once: a touch drag lives in the listeners of the
+// handle, so replacing them in the middle of a gesture would end it and the page would scroll instead.
+const drags = new WeakMap();
+export function draggable(svg, handles, subject, move) {
+  handles.each(function () {
+    const attached = drags.has(this);
+    drags.set(this, { subject, move });
+    if (attached) return;
+    d3.select(this).call(d3.drag().container(svg.node())
+      .subject((_, d) => drags.get(this).subject(d))
+      .on("drag", (event, d) => drags.get(this).move(event.x, event.y, d)));
+  });
 }
 
 // Axes, grid and zero lines. Returns the two scales.
@@ -130,7 +148,35 @@ export function halo(selection) {
     .attr("stroke-width", 5).attr("stroke-linejoin", "round");
 }
 
+// Arrowheads take the color of their line. Safari has no context-stroke, so there each color gets its own arrowhead.
+const copiesStroke = CSS.supports("fill", "context-stroke");
+const withArrows = new Set();
+function paintArrows(svg) {
+  svg.selectAll("[marker-start], [marker-end]").each(function () {
+    const color = getComputedStyle(this).stroke;
+    if (color === "none") return;
+    for (const side of ["marker-start", "marker-end"]) {
+      const id = this.getAttribute(side)?.match(/#(.+?)(?:--.*)?\)$/)?.[1];
+      if (!id) continue;
+      const own = `${id}--${color.replace(/\W+/g, "-")}`;
+      if (svg.select(`[id="${own}"]`).empty()) {
+        svg.select(`#${id}`).clone(true).attr("id", own).select("path").attr("fill", color);
+      }
+      this.setAttribute(side, `url(#${own})`);
+    }
+  });
+}
+// The colors change with the light and dark themes.
+if (!copiesStroke) {
+  new MutationObserver(() => withArrows.forEach(paintArrows)).observe(document.body, { attributeFilter: ["class"] });
+}
+
 export function arrowHead(svg, id) {
+  // Figures call this before drawing the lines, so wait until the current drawing ends.
+  if (!copiesStroke) {
+    withArrows.add(svg);
+    queueMicrotask(() => paintArrows(svg));
+  }
   if (!svg.select(`#${id}`).empty()) return;
   svg.append("defs").append("marker").attr("id", id).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5)
     .attr("markerWidth", 6).attr("markerHeight", 6).attr("orient", "auto-start-reverse")

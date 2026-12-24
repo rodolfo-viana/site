@@ -50,7 +50,7 @@ O 2 é a **base** e o 5 é o **expoente**, que conta quantas vezes a base aparec
 
 Escolha o expoente e veja a forma de cada curva:
 
-{{ result_chart(id="potencias", title="Curvas das potências de x", description="Figura interativa com a curva de x elevado a n, para n de 1 a 4. Com expoente par, a curva fica acima do eixo dos dois lados. Com expoente ímpar, o lado negativo desce.") }}
+{{ result_chart(id="curvas-das-potencias", title="Curvas das potências de x", description="Figura interativa com a curva de x elevado a n, para n de 1 a 4. Com expoente par, a curva fica acima do eixo dos dois lados. Com expoente ímpar, o lado negativo desce.") }}
 
 Duas coisas para observar. A primeira é o lado esquerdo. Com expoente par, os sinais de menos se cancelam aos pares e a saída é positiva: \\((-2)^4 = 16\\). Com expoente ímpar, sobra um: \\((-2)^3 = -8\\).
 
@@ -86,7 +86,7 @@ Para o padrão continuar, \\(2^0\\) tem de ser 1, e os expoentes negativos têm 
 x^0 = 1 \\qquad\\qquad x^{-n} = \\frac{1}{x^n}
 \\]
 
-O sinal de menos no expoente não deixa o número negativo. Ele manda dividir em vez de multiplicar. É assim que se lê uma learning rate de \\(10^{-3}\\): \\(1/10^3 = 1/1000 = 0{,}001\\).
+O sinal de menos no expoente não deixa o número negativo. Ele manda dividir em vez de multiplicar. É assim que se lê uma learning rate (o tamanho do passo do treino, assunto da aula 10) de \\(10^{-3}\\): \\(1/10^3 = 1/1000 = 0{,}001\\).
 
 # A raiz desfaz o quadrado
 

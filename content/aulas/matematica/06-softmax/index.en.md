@@ -137,7 +137,7 @@ p\_i = \\frac{e^{z\_i / T}}{\\sum\_j e^{z\_j / T}}
 | \\(T = 2\\) | 0.547 | 0.331 | 0.122 |
 | \\(T = 5\\) | 0.422 | 0.346 | 0.232 |
 
-With \\(T\\) below 1, the distances stretch, and first place takes almost everything. With \\(T\\) above 1, the distances shrink, and the probabilities get closer to one another. With an enormous \\(T\\), all the divided scores are close to zero, and the result approaches a tie, 1/3 for each.
+With \\(T\\) below 1, the distances stretch, and first place takes a larger share. With \\(T\\) close to zero, it takes almost everything. With \\(T\\) above 1, the distances shrink, and the probabilities get closer to one another. With an enormous \\(T\\), all the divided scores are close to zero, and the result approaches a tie, 1/3 for each.
 
 The order never changes. Cat stays in first place at any positive temperature.
 
@@ -186,7 +186,7 @@ If it was a dog, \\(-\\ln(0.259) \\approx 1.35\\). If it was a duck, \\(-\\ln(0.
 
 The exponential of the softmax and the logarithm of the loss partly cancel, and the score of the correct class is left. The second term is the same whichever class is correct: here, \\(\\ln(10.475) \\approx 2.349\\). Check with the cat: \\(-2 + 2.349 = 0.349\\).
 
-To lower this loss, the correct score has to go up and the others have to go down. Training does both at the same time.
+To lower this loss, the correct score has to pull away from the others: either it goes up or they go down. Training does both at the same time.
 
 This form is also safer on the computer, which is why PyTorch's `CrossEntropyLoss` asks for the logits and does the softmax internally. If you apply a softmax before calling it, it will be applied twice. The code runs, the loss even goes down, and the model learns worse without a single error message.
 

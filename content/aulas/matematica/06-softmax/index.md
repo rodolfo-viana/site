@@ -137,7 +137,7 @@ p\_i = \\frac{e^{z\_i / T}}{\\sum\_j e^{z\_j / T}}
 | \\(T = 2\\) | 0,547 | 0,331 | 0,122 |
 | \\(T = 5\\) | 0,422 | 0,346 | 0,232 |
 
-Com \\(T\\) menor que 1, as distâncias esticam, e o primeiro colocado fica com quase tudo. Com \\(T\\) maior que 1, as distâncias encolhem, e as probabilidades se aproximam umas das outras. Com \\(T\\) enorme, todas as notas divididas ficam perto de zero, e o resultado se aproxima do empate, 1/3 para cada.
+Com \\(T\\) menor que 1, as distâncias esticam, e o primeiro colocado fica com uma fatia maior. Com \\(T\\) perto de zero, ele leva quase tudo. Com \\(T\\) maior que 1, as distâncias encolhem, e as probabilidades se aproximam umas das outras. Com \\(T\\) enorme, todas as notas divididas ficam perto de zero, e o resultado se aproxima do empate, 1/3 para cada.
 
 A ordem nunca muda. Gato continua em primeiro em qualquer temperatura positiva.
 
@@ -186,7 +186,7 @@ Se era um cachorro, \\(-\\ln(0{,}259) \\approx 1{,}35\\). Se era um pato, \\(-\\
 
 A exponencial da softmax e o logaritmo da loss se cancelam em parte, e sobra a nota da classe certa. O segundo termo é o mesmo para qualquer classe certa: aqui, \\(\\ln(10{,}475) \\approx 2{,}349\\). Confira com o gato: \\(-2 + 2{,}349 = 0{,}349\\).
 
-Para diminuir essa loss, a nota certa precisa subir e as outras precisam descer. O treino faz as duas coisas ao mesmo tempo.
+Para diminuir essa loss, a nota certa precisa se afastar das outras: ou ela sobe, ou as outras descem. O treino faz as duas coisas ao mesmo tempo.
 
 Essa forma também é mais segura no computador, e por isso a `CrossEntropyLoss` do PyTorch pede os logits e faz a softmax por dentro. Se você aplicar uma softmax antes de chamá-la, ela será aplicada duas vezes. O código roda, a loss até cai, e o modelo aprende pior sem nenhuma mensagem de erro.
 

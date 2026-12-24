@@ -70,7 +70,7 @@ Check it with \\(t = 10\\): the exponent is \\(10/5 = 2\\), and \\(100 \\cdot 0.
 
 The drop is fast at the beginning and slow at the end, because half of a small number is smaller still. The curve gets closer and closer to zero but never touches it, since half of something positive is still positive.
 
-A factor below 1 repeated many times vanishes quickly. Multiplying by 0.9 seems like almost nothing, but \\(0.9^{50} \\approx 0.005\\). Keep this number in mind: when we get to backpropagation, it will explain why deep networks were so hard to train.
+A factor below 1 repeated many times vanishes quickly. Multiplying by 0.9 seems like almost nothing, but \\(0.9^{50} \\approx 0.005\\). Keep this number in mind: when we get to the chain rule, in lesson 9, it will explain why deep networks were so hard to train.
 
 # The number e
 
@@ -180,7 +180,7 @@ This changes how you read many figures in papers. If only the vertical axis is l
 
 The probability of several independent things happening together is the product of the probabilities. Independent means that the outcome of one doesn't change the chances of the other, a topic for the probability module. Two coins both come up heads with probability \\(0.5 \\cdot 0.5 = 0.25\\).
 
-A language model gives a probability to each word, taking the previous ones into account, and the probability of the whole text is their product. With 400 words, each with probability 0.1, the product is \\(0.1^{400} = 10^{-400}\\). Python's `float`, which is a `float64`, can't store a number this close to zero. The smallest positive value it accepts is around \\(10^{-324}\\). The calculation returns 0, and the information is lost.
+A language model gives a probability to each word, taking the previous ones into account, and the probability of the whole text is their product. The words of a text are not independent, but the product still holds, because each probability already considers what came before. Lesson 24 shows why. With 400 words, each with probability 0.1, the product is \\(0.1^{400} = 10^{-400}\\). Python's `float`, which is a `float64`, can't store a number this close to zero. The smallest positive value it accepts is around \\(10^{-324}\\). The calculation returns 0, and the information is lost.
 
 With the logarithm, the product becomes a sum:
 
@@ -204,7 +204,7 @@ The logarithm of a number between 0 and 1 is negative or zero, and the minus in 
 
 | Probability of the correct answer | 0.99 | 0.9 | 0.5 | 0.1 | 0.01 |
 |---|---|---|---|---|---|
-| Loss | 0.01 | 0.105 | 0.693 | 2.303 | 4.605 |
+| Loss | 0.010 | 0.105 | 0.693 | 2.303 | 4.605 |
 
 Going from 0.9 to 0.99 barely changes the loss. Dropping from 0.1 to 0.01 costs another 2.3 points. The model that says "I'm 99% sure this is not a cat", when it is a cat, pays dearly. This loss is called **cross-entropy**, and in the next lesson you will read the full formula.
 

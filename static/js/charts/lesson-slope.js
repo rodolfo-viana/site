@@ -65,6 +65,8 @@ figure("lupa", root => {
       x: [3 - dx, 3 + dx], y: [9 - dy, 9 + dy], xLabel: "t", yLabel: "d", xTicks: ticks(3, dx), yTicks: ticks(9, dy),
       xFormat: v => format(v, digits), yFormat: v => format(v, digits), left: 52, margin: 24
     });
+    // The first number of t starts at the axis, clear of the lowest number of d.
+    layer(svg, "x-axis").select(".tick text").attr("text-anchor", "start");
     const inside = clip(svg, axes, "recorte-lupa");
     curve(layer(svg, "curve").attr("class", "main").attr("clip-path", inside), axes, x => x ** 2);
     lineThrough(layer(svg, "tangent").attr("class", "accent").attr("clip-path", inside), axes, 3, 9, 6).attr("class", "guide");

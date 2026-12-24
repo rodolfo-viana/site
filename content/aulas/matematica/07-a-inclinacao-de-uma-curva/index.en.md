@@ -303,14 +303,14 @@ The derivative at 4 is \\(2 \\cdot 4 = 8\\). A step of 0.1 changes the output by
 The exact value is 16.81. The difference, 0.01, is the \\(h^2\\) that the tangent ignores.
 {% end %}
 
-**7.** The area of a pizza of radius \\(r\\) is \\(A(r) = \\pi r^2\\). Calculate \\(A^{\\prime}(r)\\) from the definition. Do you recognize the result?
+**7.** The area of a pizza of radius \\(r\\) is \\(A(r) = \\pi r^2\\). Calculate \\(A^{\\prime}(r)\\) from the definition. What does the result measure on the pizza?
 
 {% solution() %}
 \\[
 \\frac{\\pi(r + h)^2 - \\pi r^2}{h} = \\frac{2 \\pi r h + \\pi h^2}{h} = 2 \\pi r + \\pi h
 \\]
 
-In the limit, \\(A^{\\prime}(r) = 2 \\pi r\\), the formula for the circumference of a circle of radius \\(r\\), that is, the length of the crust. It makes sense: increasing the radius a little adds a thin strip that goes all the way around the pizza. The area of the strip is the length of the crust times its width.
+In the limit, \\(A^{\\prime}(r) = 2 \\pi r\\), which is the length of the crust: one full lap around a circle of radius \\(r\\) measures \\(2 \\pi r\\). It makes sense: increasing the radius a little adds a thin strip that goes all the way around the pizza. The area of the strip is the length of the crust times its width.
 {% end %}
 
 **8.** During training, the derivative of the loss with respect to a parameter \\(w\\) is 0.8. To reduce the loss, do you increase or decrease \\(w\\)? If you change \\(w\\) by −0.01, by how much should the loss change, roughly?

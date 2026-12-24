@@ -90,7 +90,7 @@ The gradient is a list of two numbers, and you can draw it on the map as an arro
 
 The solid arrow is the gradient, and the dashed one points the opposite way. You probably noticed two things. The arrow crosses the lines at a right angle. And it is long where the lines are tightly packed.
 
-**The gradient points to where the function climbs fastest.** You can check this with numbers. Suppose that, at some point, the gradient is \\((3, 4)\\), and you are going to take a step of length 1. The step is \\((\\Delta x, \\Delta y)\\), and its length comes from the Pythagorean theorem: \\(\\Delta x^2 + \\Delta y^2\\) has to be 1. Compare a few directions:
+**The gradient points to where the function climbs fastest.** You can check this with numbers. Suppose that, at some point, the gradient is \\((3, 4)\\), and you are going to take a step of length 1. The step is \\((\\Delta x, \\Delta y)\\): some amount sideways and some amount up. Those two stretches and the step itself form a triangle with a square corner, and the Pythagorean theorem says that the square of the long side is the sum of the squares of the other two (lesson 13 shows why). For the step to have length 1, \\(\\Delta x^2 + \\Delta y^2\\) has to be 1, as in \\(0.6^2 + 0.8^2 = 0.36 + 0.64 = 1\\). Compare a few directions:
 
 | Step of length 1 | Predicted climb |
 |---|---|
@@ -141,7 +141,7 @@ The partial derivatives come from the chain rule. You already calculated the one
 \\frac{\\partial L}{\\partial b} = \\frac{2}{n} \\sum\_{i=1}^{n} (w x\_i + b - y\_i)
 \\]
 
-At the bottom of the valley, the ground is flat in both directions, and both are zero. In the last lesson you saw that flat ground is not always the bottom of a valley. Here it is: the loss is a sum of squares, a bowl with no hills, and its only flat place is the bottom.
+At the bottom of the valley, the ground is flat in both directions, and both are zero. In the last lesson you saw that flat ground is not always the bottom of a valley. Here it is. Each error, \\(w x\_i + b - y\_i\\), is a straight line in \\(w\\) and in \\(b\\), and a sum of squares of lines like these is a bowl with no hills, where the only flat place is the bottom. A neural network loses this: its loss also adds up squares, but the errors are no longer straight lines in the weights.
 
 Start with the second. It says that the sum of the errors is zero, and so is their average. Split the average into pieces:
 

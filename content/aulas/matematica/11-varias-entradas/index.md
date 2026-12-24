@@ -68,7 +68,7 @@ Junte as derivadas parciais em uma lista, na ordem das entradas. Essa lista é o
 \\nabla g = \\left( \\frac{\\partial g}{\\partial x}, \\; \\frac{\\partial g}{\\partial y} \\right)
 \\]
 
-Para \\(g(x, y) = x^2 y + 3y\\) no ponto \\((2, 1)\\), é \\((2 \\cdot 2 \\cdot 1, \\; 2^2 + 3) = (4, 7)\\).
+Para \\(g(x, y) = x^2 y + 3y\\) no ponto \\((2; 1)\\), é \\((2 \\cdot 2 \\cdot 1; \\; 2^2 + 3) = (4; \\; 7)\\).
 
 O gradiente tem um item para cada entrada. Quando um modelo tem 7 bilhões de parâmetros, o gradiente da loss tem 7 bilhões de números, um para cada um deles. É por isso que ele ocupa tanta memória quanto o próprio modelo.
 
@@ -78,7 +78,7 @@ Mexendo pouco nas duas entradas ao mesmo tempo, os efeitos se somam:
 \\Delta g \\approx \\frac{\\partial g}{\\partial x} \\cdot \\Delta x + \\frac{\\partial g}{\\partial y} \\cdot \\Delta y
 \\]
 
-É o empurrãozinho da aula 7, um para cada entrada. Partindo de \\((2, 1)\\), aumente \\(x\\) em 0,01 e \\(y\\) em 0,02. A previsão é \\(4 \\cdot 0{,}01 + 7 \\cdot 0{,}02 = 0{,}18\\). A conta exata dá 0,1809.
+É o empurrãozinho da aula 7, um para cada entrada. Partindo de \\((2; 1)\\), aumente \\(x\\) em 0,01 e \\(y\\) em 0,02. A previsão é \\(4 \\cdot 0{,}01 + 7 \\cdot 0{,}02 = 0{,}18\\). A conta exata dá 0,1809.
 
 ## Para onde ele aponta
 
@@ -86,23 +86,23 @@ Um mapa de trilha mostra o relevo com **curvas de nível**. Cada linha liga pont
 
 O gradiente é uma lista de dois números, e dá para desenhá-lo no mapa como uma flecha: tanto para o lado, tanto para cima. Arraste o ponto:
 
-{{ result_chart(id="mapa", title="Curvas de nível e o gradiente", description="Figura interativa: curvas de nível da função x ao quadrado mais 3 y ao quadrado, com um ponto que pode ser arrastado. A flecha do gradiente cruza as curvas de nível em ângulo reto. No ponto (2, 1), o gradiente é (4, 6).") }}
+{{ result_chart(id="mapa", title="Curvas de nível e o gradiente", description="Figura interativa: curvas de nível da função x ao quadrado mais 3 y ao quadrado, com um ponto que pode ser arrastado. A flecha do gradiente cruza as curvas de nível em ângulo reto. No ponto (2; 1), o gradiente é (4; 6).") }}
 
 A flecha cheia é o gradiente, e a tracejada aponta para o lado contrário. Você deve ter percebido duas coisas. A flecha cruza as linhas em ângulo reto. E ela é comprida onde as linhas estão apertadas.
 
-**O gradiente aponta para onde a função sobe mais depressa.** Dá para conferir com números. Suponha que, em um ponto, o gradiente seja \\((3, 4)\\), e que você vá dar um passo de comprimento 1. O passo é \\((\\Delta x, \\Delta y)\\), e o comprimento dele vem do teorema de Pitágoras: \\(\\Delta x^2 + \\Delta y^2\\) tem de dar 1. Compare algumas direções:
+**O gradiente aponta para onde a função sobe mais depressa.** Dá para conferir com números. Suponha que, em um ponto, o gradiente seja \\((3; 4)\\), e que você vá dar um passo de comprimento 1. O passo é \\((\\Delta x, \\Delta y)\\): um tanto para o lado e um tanto para cima. Esses dois trechos e o próprio passo formam um triângulo com um canto reto, e o teorema de Pitágoras diz que o quadrado do lado comprido é a soma dos quadrados dos outros dois (a aula 13 mostra por quê). Para o passo ter comprimento 1, \\(\\Delta x^2 + \\Delta y^2\\) tem de dar 1, como em \\(0{,}6^2 + 0{,}8^2 = 0{,}36 + 0{,}64 = 1\\). Compare algumas direções:
 
 | Passo de comprimento 1 | Subida prevista |
 |---|---|
-| \\((1, 0)\\), só para a direita | \\(3 \\cdot 1 + 4 \\cdot 0 = 3\\) |
-| \\((0, 1)\\), só para cima | \\(3 \\cdot 0 + 4 \\cdot 1 = 4\\) |
+| \\((1; 0)\\), só para a direita | \\(3 \\cdot 1 + 4 \\cdot 0 = 3\\) |
+| \\((0; 1)\\), só para cima | \\(3 \\cdot 0 + 4 \\cdot 1 = 4\\) |
 | \\((0{,}8; \\; 0{,}6)\\) | \\(2{,}4 + 2{,}4 = 4{,}8\\) |
 | \\((0{,}6; \\; 0{,}8)\\), na direção do gradiente | \\(1{,}8 + 3{,}2 = 5\\) |
 | \\((0{,}8; \\; -0{,}6)\\), em ângulo reto com ele: a linha de cima com os números trocados e um sinal invertido | \\(2{,}4 - 2{,}4 = 0\\) |
 
 A soma dos efeitos vale para mexidas pequenas, e um passo de comprimento 1 pode não ser pequeno. Pense em todos os passos da tabela encolhidos cem vezes: as subidas encolhem junto, e a comparação entre as direções não muda.
 
-A quarta linha ganha. O passo \\((0{,}6; \\; 0{,}8)\\) é o próprio \\((3, 4)\\) dividido por 5, então aponta para o mesmo lado. A última linha é a curva de nível: andar em ângulo reto com o gradiente não muda a altura. A demonstração para qualquer direção usa o produto interno, que é assunto do próximo módulo.
+A quarta linha ganha. O passo \\((0{,}6; \\; 0{,}8)\\) é o próprio \\((3; 4)\\) dividido por 5, então aponta para o mesmo lado. A última linha é a curva de nível: andar em ângulo reto com o gradiente não muda a altura. A demonstração para qualquer direção usa o produto interno, que é assunto do próximo módulo.
 
 # Descer com dois parâmetros
 
@@ -141,7 +141,7 @@ As derivadas parciais saem da regra da cadeia. A de \\(w\\) você já calculou, 
 \\frac{\\partial L}{\\partial b} = \\frac{2}{n} \\sum\_{i=1}^{n} (w x\_i + b - y\_i)
 \\]
 
-No fundo do vale, o chão é plano nas duas direções, e as duas valem zero. Na aula passada você viu que chão plano nem sempre é fundo de vale. Aqui é: a loss é uma soma de quadrados, uma tigela sem morros, e o único lugar plano dela é o fundo.
+No fundo do vale, o chão é plano nas duas direções, e as duas valem zero. Na aula passada você viu que chão plano nem sempre é fundo de vale. Aqui é. Cada erro, \\(w x\_i + b - y\_i\\), é uma reta em \\(w\\) e em \\(b\\), e a soma dos quadrados de retas assim é uma tigela sem morros, em que o único lugar plano é o fundo. Em uma rede neural isso se perde: a loss também soma quadrados, mas os erros deixam de ser retas nos pesos.
 
 Comece pela segunda. Ela diz que a soma dos erros é zero, e a média também. Separe a média em pedaços:
 
@@ -243,11 +243,11 @@ Em relação às entradas, 25 reais por metro quadrado e 300 reais por quarto. S
 Em relação a \\(w\_1\\), o termo que importa é \\(w\_1 x\_1\\), e a derivada é \\(x\_1 = 60\\). Aumentar o peso em 1 aumenta a previsão desse apartamento em 60 reais.
 {% end %}
 
-**3.** Para \\(f(x, y) = x^2 + 3y^2\\), calcule o gradiente em \\((2, 1)\\) e dê um passo de gradient descent com \\(\\eta = 0{,}1\\). A função diminuiu?
+**3.** Para \\(f(x, y) = x^2 + 3y^2\\), calcule o gradiente em \\((2; 1)\\) e dê um passo de gradient descent com \\(\\eta = 0{,}1\\). A função diminuiu?
 
 {% solution() %}
 \\[
-\\nabla f = (2x, \\; 6y) = (4, 6)
+\\nabla f = (2x, \\; 6y) = (4; 6)
 \\]
 
 O novo ponto é \\((2 - 0{,}4; \\; 1 - 0{,}6) = (1{,}6; \\; 0{,}4)\\). A função valia \\(4 + 3 = 7\\) e passou a \\(2{,}56 + 0{,}48 = 3{,}04\\). Diminuiu.
@@ -271,10 +271,10 @@ O novo ponto é \\((2 - 0{,}4; \\; 1 - 0{,}6) = (1{,}6; \\; 0{,}4)\\). A funçã
 \\end{aligned}
 \\]
 
-O ponto é \\((2, -1)\\), com \\(f = 4 + 1 - 8 - 2 = -5\\). É um mínimo, porque a função é uma parábola aberta para cima em cada uma das duas entradas, sem termo que misture as duas.
+O ponto é \\((2; -1)\\), com \\(f = 4 + 1 - 8 - 2 = -5\\). É um mínimo, porque a função é uma parábola aberta para cima em cada uma das duas entradas, sem termo que misture as duas.
 {% end %}
 
-**6.** Ache a melhor reta para os pontos \\((1, 2)\\), \\((2, 3)\\) e \\((3, 7)\\) com as fórmulas dos mínimos quadrados.
+**6.** Ache a melhor reta para os pontos \\((1; 2)\\), \\((2; 3)\\) e \\((3; 7)\\) com as fórmulas dos mínimos quadrados.
 
 {% solution() %}
 As médias são \\(\\bar{x} = 2\\) e \\(\\bar{y} = 4\\). As distâncias são \\((-1, 0, 1)\\) em \\(x\\) e \\((-2, -1, 3)\\) em \\(y\\).
@@ -288,10 +288,10 @@ b = 4 - 2{,}5 \\cdot 2 = -1
 A reta é \\(\\hat{y} = 2{,}5x - 1\\).
 {% end %}
 
-**7.** Para \\(f(x, y) = x^2 - y^2\\), mostre que o gradiente é zero em \\((0, 0)\\). É um mínimo?
+**7.** Para \\(f(x, y) = x^2 - y^2\\), mostre que o gradiente é zero em \\((0; 0)\\). É um mínimo?
 
 {% solution() %}
-O gradiente é \\((2x, \\; -2y)\\), que em \\((0, 0)\\) é \\((0, 0)\\).
+O gradiente é \\((2x, \\; -2y)\\), que em \\((0; 0)\\) é \\((0; 0)\\).
 
 Não é um mínimo. Andando só em \\(x\\), a função sobe: \\(f(0{,}1; \\; 0) = 0{,}01\\). Andando só em \\(y\\), ela desce: \\(f(0; \\; 0{,}1) = -0{,}01\\). É um ponto de sela.
 {% end %}

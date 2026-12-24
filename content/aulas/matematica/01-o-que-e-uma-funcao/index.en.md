@@ -212,7 +212,7 @@ A "deep" neural network is a composition. Each layer is a function, and the outp
 \\text{network}(x) = f\_3(f\_2(f\_1(x)))
 \\]
 
-The small numbers below only name the layers: first, second, third. Depth is the number of machines in line. Backpropagation, which you will see in the module on vectors and matrices, uses this chain, going through it from back to front.
+The small numbers below only name the layers: first, second, third. Depth is the number of machines in line. Backpropagation, which you will see in lesson 12 and, written with matrices, in lesson 18, uses this chain, going through it from back to front.
 
 ## The knobs on the machine
 
@@ -247,7 +247,7 @@ The most common stumble is reading \\(f(x)\\) as a multiplication. When in doubt
 
 The second is replacing only one of the \\(x\\)'s. In \\(f(x) = x^2 - 3x + 1\\), \\(x\\) appears twice, and the number goes in both places.
 
-The third is thinking that \\(f(a + b)\\) equals \\(f(a) + f(b)\\). It almost never does. With \\(f(x) = x^2\\), we have \\(f(1 + 2) = f(3) = 9\\), while \\(f(1) + f(2) = 1 + 4 = 5\\). Work out what is inside the parentheses and only then apply the function.
+The third is thinking that \\(f(a + b)\\) equals \\(f(a) + f(b)\\). It only does when the function just multiplies the input by a number, like the one on the bakery scale. For the others, it doesn't. With \\(f(x) = x^2\\), we have \\(f(1 + 2) = f(3) = 9\\), while \\(f(1) + f(2) = 1 + 4 = 5\\). Work out what is inside the parentheses and only then apply the function.
 
 # Summary
 

@@ -261,14 +261,25 @@ body.dark .prose .result-chart {
 }
 
 .lesson-plot .box {
-  fill: color-mix(in srgb, currentColor 12%, var(--bg-color));
+  fill: var(--bg-color);
   stroke: currentColor;
   stroke-width: 1.5;
 }
 
+/* Phones from before 2023 have no color-mix, and an invalid fill would turn the box black. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lesson-plot .box {
+    fill: color-mix(in srgb, currentColor 12%, var(--bg-color));
+  }
+}
+
+/* Browsers ignore touch-action on inline boxes, and an SVG group is inline by default. */
 .lesson-plot .handle {
+  display: block;
   cursor: grab;
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .lesson-plot .handle:focus-visible {
@@ -278,6 +289,26 @@ body.dark .prose .result-chart {
 
 .lesson-plot .hit {
   fill: transparent;
+}
+
+/* On a touch screen, sliders take the whole width and controls are big enough for a finger. */
+@media (max-width: 600px), (pointer: coarse) {
+  .lesson-slider input {
+    flex-basis: 100%;
+    order: 1;
+    height: 2.75em;
+    touch-action: pan-y;
+  }
+
+  .lesson-slider output {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .lesson-choices button,
+  .lesson-button {
+    min-height: 2.75em;
+  }
 }
 
 /* Wide tables scroll inside the page instead of being cut on phones. */

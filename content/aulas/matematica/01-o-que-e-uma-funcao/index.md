@@ -115,7 +115,7 @@ Foram dois sinais traiçoeiros. O \\((-2)^2\\) é \\((-2) \\cdot (-2) = 4\\), po
 
 ## Mais de uma entrada
 
-Uma máquina pode ter duas bocas. A área de um cômodo depende da largura e do comprimento:
+Uma máquina pode ter duas bocas. A área de um cômodo retangular depende da largura e do comprimento:
 
 \\[
 A(l, c) = l \\cdot c
@@ -135,7 +135,7 @@ Pegue \\(f(x) = x^2\\) e calcule alguns valores:
 
 Cada par da tabela vira um ponto. A entrada diz quanto andar na horizontal: para a direita se for positiva, para a esquerda se for negativa. A saída diz quanto subir, ou descer, se for negativa. O par da entrada 2 manda andar 2 para a direita e subir 4.
 
-Esse ponto se escreve \\((2, 4)\\), primeiro a entrada e depois a saída. Como a saída costuma receber o nome \\(y\\), você vai ver muito a forma \\((x, y)\\). Cuidado com a vírgula: em \\((2, 4)\\) há um espaço depois dela, e são dois números. Em \\(2{,}4\\) não há, e é um número só.
+Esse ponto se escreve \\((2, 4)\\), primeiro a entrada e depois a saída. Como a saída costuma receber o nome \\(y\\), você vai ver muito a forma \\((x, y)\\). Cuidado com a vírgula: em \\((2, 4)\\) há um espaço depois dela, e são dois números. Em \\(2{,}4\\) não há, e é um número só. Também não confunda o ponto com uma função de duas entradas, como \\(A(3, 4)\\): na frente de \\((2, 4)\\) não há nome de função.
 
 Se você calcular entradas cada vez mais próximas umas das outras, os pontos se juntam e aparece a curva.
 
@@ -212,7 +212,7 @@ Uma rede neural "profunda" é uma composição. Cada camada é uma função, e a
 \\text{rede}(x) = f\_3(f\_2(f\_1(x)))
 \\]
 
-Os números pequenos embaixo só dão nome às camadas: primeira, segunda, terceira. A profundidade é a quantidade de máquinas em fila. O backpropagation, que você verá no módulo de vetores e matrizes, usa essa estrutura de fila, percorrida de trás para a frente.
+Os números pequenos embaixo só dão nome às camadas: primeira, segunda, terceira. A profundidade é a quantidade de máquinas em fila. O backpropagation, que você verá na aula 12 e, escrito com matrizes, na aula 18, usa essa estrutura de fila, percorrida de trás para a frente.
 
 ## Os botões da máquina
 
@@ -247,7 +247,7 @@ O tropeço mais comum é ler \\(f(x)\\) como uma multiplicação. Se bater a dú
 
 O segundo é trocar só um dos \\(x\\). Em \\(f(x) = x^2 - 3x + 1\\), o \\(x\\) aparece duas vezes, e o número entra nos dois lugares.
 
-O terceiro é achar que \\(f(a + b)\\) é igual a \\(f(a) + f(b)\\). Quase nunca é. Com \\(f(x) = x^2\\), temos \\(f(1 + 2) = f(3) = 9\\), enquanto \\(f(1) + f(2) = 1 + 4 = 5\\). Resolva o que está dentro dos parênteses e só então aplique a função.
+O terceiro é achar que \\(f(a + b)\\) é igual a \\(f(a) + f(b)\\). Só é quando a função apenas multiplica a entrada por um número, como a da balança. Nas outras, não. Com \\(f(x) = x^2\\), temos \\(f(1 + 2) = f(3) = 9\\), enquanto \\(f(1) + f(2) = 1 + 4 = 5\\). Resolva o que está dentro dos parênteses e só então aplique a função.
 
 # Resumo
 

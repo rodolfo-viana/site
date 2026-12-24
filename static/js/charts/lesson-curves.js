@@ -34,7 +34,7 @@ figure("pizza", root => {
   update();
 });
 
-figure("potencias", root => {
+figure("curvas-das-potencias", root => {
   const powers = [["x", 1], ["x²", 2], ["x³", 3], ["x⁴", 4]].map(([label, n]) => ({ label, n }));
   let current = powers[1];
   hint(root, t("Escolha o expoente e mova o ponto. Olhe o lado negativo e o trecho entre 0 e 1.",

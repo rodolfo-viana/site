@@ -50,7 +50,7 @@ The 2 is the **base** and the 5 is the **exponent**, which counts how many times
 
 Choose the exponent and see the shape of each curve:
 
-{{ result_chart(id="potencias", title="Curves of the powers of x", description="Interactive figure with the curve of x raised to n, for n from 1 to 4. With an even exponent, the curve stays above the axis on both sides. With an odd exponent, the negative side goes down.") }}
+{{ result_chart(id="curvas-das-potencias", title="Curves of the powers of x", description="Interactive figure with the curve of x raised to n, for n from 1 to 4. With an even exponent, the curve stays above the axis on both sides. With an odd exponent, the negative side goes down.") }}
 
 There are two things to notice. The first is the left side. With an even exponent, the minus signs cancel in pairs and the output is positive: \\((-2)^4 = 16\\). With an odd exponent, one is left over: \\((-2)^3 = -8\\).
 
@@ -86,7 +86,7 @@ For the pattern to continue, \\(2^0\\) has to be 1, and negative exponents have 
 x^0 = 1 \\qquad\\qquad x^{-n} = \\frac{1}{x^n}
 \\]
 
-The minus sign in the exponent doesn't make the number negative. It tells you to divide instead of multiply. That is how you read a learning rate of \\(10^{-3}\\): \\(1/10^3 = 1/1000 = 0.001\\).
+The minus sign in the exponent doesn't make the number negative. It tells you to divide instead of multiply. That is how you read a learning rate (the size of a training step, which lesson 10 covers) of \\(10^{-3}\\): \\(1/10^3 = 1/1000 = 0.001\\).
 
 # The root undoes the square
 
