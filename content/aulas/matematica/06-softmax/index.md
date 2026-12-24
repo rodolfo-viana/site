@@ -155,7 +155,7 @@ A fórmula não aceita \\(T = 0\\), porque não há divisão por zero. Quando um
 
 # A sigmoid estava aí o tempo todo
 
-Com duas classes, a softmax tem dois termos embaixo. Divida o que está em cima e o que está embaixo por \\(e^{z\_1}\\), o que não altera a fração:
+Com duas classes, a softmax tem dois termos embaixo. Divida o que está em cima e o que está embaixo por \\(e^{z\_1}\\), o que não altera a fração. O \\(e^{z\_1}\\) dividido por ele mesmo dá 1, em cima e embaixo. O \\(e^{z\_2}\\) dividido por \\(e^{z\_1}\\) dá \\(e^{z\_2 - z\_1}\\), porque dividir potências da mesma base subtrai os expoentes:
 
 \\[
 p\_1 = \\frac{e^{z\_1}}{e^{z\_1} + e^{z\_2}} = \\frac{1}{1 + e^{z\_2 - z\_1}} = \\frac{1}{1 + e^{-(z\_1 - z\_2)}} = \\sigma(z\_1 - z\_2)

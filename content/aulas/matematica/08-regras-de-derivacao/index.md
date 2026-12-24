@@ -17,7 +17,7 @@ toc = true
 
 # O jardim que cresce
 
-Na aula passada, cada derivada custou uma conta com \\(h\\). Dá certo sempre, mas ninguém trabalha assim. Como na tabuada, algumas contas são feitas uma vez e o resultado fica guardado. Você precisa de umas poucas regras, e com elas, mais a regra da cadeia da próxima aula, deriva qualquer fórmula que aparecer neste curso.
+Na aula passada, cada derivada custou uma conta com \\(h\\). Dá certo sempre, mas ninguém trabalha assim. Como na tabuada, algumas contas são feitas uma vez e o resultado fica guardado. Você precisa de umas poucas regras, e com elas, mais a regra da cadeia da próxima aula, deriva quase toda fórmula que aparecer neste curso. O seno e o cosseno ficam para a aula 14.
 
 Comece com um jardim quadrado de lado \\(x\\). A área é \\(x^2\\). Você empurra a cerca e aumenta o lado em \\(h\\). Quanto terreno ganhou?
 
@@ -168,7 +168,7 @@ Entre 2 e 3 deve haver uma base em que esse número é exatamente 1. Chegue o ma
 
 {{ result_chart(id="base", title="A base em que a função é igual à derivada", description="Figura interativa: a curva de a elevado a x e a derivada dela, com a base a ajustável. Com base 2, a derivada fica abaixo da função. Com base 3, fica acima. Com base próxima de 2,718, as duas coincidem.") }}
 
-É o \\(e\\) da aula 4. E fica explicada a preferência por ele:
+É o \\(e\\) da aula 4, o dos juros em parcelas. Se \\(\\frac{a^h - 1}{h}\\) fica perto de 1, então \\(a^h\\) fica perto de \\(1 + h\\). Com \\(h = 1/n\\), isso é \\(a^{1/n} \\approx 1 + 1/n\\), e elevar os dois lados a \\(n\\) dá \\(a \\approx (1 + 1/n)^n\\), a conta das \\(n\\) parcelas. E fica explicada a preferência por ele:
 
 \\[
 \\frac{d}{dx} e^x = e^x

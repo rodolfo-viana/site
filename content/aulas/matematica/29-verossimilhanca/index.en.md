@@ -33,7 +33,7 @@ Three candidates:
 | \\(p = 0.7\\) | \\(0.7^7 \\cdot 0.3^3\\) | 0.00222 |
 | \\(p = 0.9\\) | \\(0.9^7 \\cdot 0.1^3\\) | 0.00048 |
 
-All three numbers are tiny, and that is normal. Ten tosses have \\(2^{10} = 1{,}024\\) possible sequences, and any single one of them is unlikely. What matters is the comparison: the 0.7 coin makes your data 2.3 times more probable than the fair coin does, and 4.6 times more probable than the 0.9 coin does.
+All three numbers are tiny, and that is normal. Ten tosses have \\(2^{10} = 1{,}024\\) possible sequences, the total probability of 1 is split among all of them, and almost all get a tiny slice. What matters is the comparison: the 0.7 coin makes your data 2.3 times more probable than the fair coin does, and 4.6 times more probable than the 0.9 coin does.
 
 {{ result_chart(id="moeda", title="Which coin explains the tosses best", description="Interactive figure: a row of ten tosses, 7 heads and 3 tails, and the curve that gives the probability of that sequence for each value of p. With p equal to 0.5, the probability is about 0.00098. The maximum is at p equal to 0.7, with about 0.0022.") }}
 

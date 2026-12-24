@@ -30,7 +30,7 @@ Qual é a chance de esperar exatamente 4 minutos? Depende do relógio.
 
 A cada relógio melhor, a chance de um valor exato encolhe. Um relógio perfeito teria casas decimais sem fim, e a chance de "exatamente 4" ficaria abaixo de qualquer número positivo que você escolhesse. Só sobra o zero.
 
-Parece que nada pode acontecer, mas a pergunta é que estava malfeita. Faça esta outra: qual é a chance de esperar entre 4 e 6 minutos? No relógio de minutos, são 2 casos em 10, chance de 0,2. No de segundos, 120 casos em 600, chance de 0,2. A resposta não depende do relógio. O trecho de 4 a 6 ocupa 2 dos 10 minutos, e a chance é essa fração.
+Parece que nada pode acontecer, mas a pergunta é que estava malfeita. Faça esta outra: qual é a chance de esperar entre 4 e 6 minutos? O relógio de minutos marca 5 desde os 5 minutos até quase 6, então servem as leituras 4 e 5: 2 casos em 10, chance de 0,2. No de segundos, servem as leituras de 4:00 a 5:59: 120 casos em 600, chance de 0,2. A resposta não depende do relógio. O trecho de 4 a 6 ocupa 2 dos 10 minutos, e a chance é essa fração.
 
 Nas aulas 23 a 25, a variável aleatória tinha uma lista de valores e uma chance para cada um, como as faces de um dado. A espera do ônibus é uma **variável aleatória contínua**: pode cair em qualquer ponto de um intervalo. A tabela de chances deixa de servir, porque teria zero em todas as linhas. O que dá para perguntar é a chance de um trecho.
 

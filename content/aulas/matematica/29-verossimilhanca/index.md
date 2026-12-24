@@ -33,7 +33,7 @@ Três candidatas:
 | \\(p = 0{,}7\\) | \\(0{,}7^7 \\cdot 0{,}3^3\\) | 0,00222 |
 | \\(p = 0{,}9\\) | \\(0{,}9^7 \\cdot 0{,}1^3\\) | 0,00048 |
 
-Os três números são minúsculos, e isso é normal. Dez lançamentos têm \\(2^{10} = 1.024\\) sequências possíveis, e qualquer uma delas, tomada sozinha, é improvável. O que interessa é a comparação: a moeda de 0,7 torna os seus dados 2,3 vezes mais prováveis do que a honesta, e 4,6 vezes mais prováveis do que a de 0,9.
+Os três números são minúsculos, e isso é normal. Dez lançamentos têm \\(2^{10} = 1.024\\) sequências possíveis, a probabilidade total de 1 se reparte entre todas, e quase todas ficam com uma fatia minúscula. O que interessa é a comparação: a moeda de 0,7 torna os seus dados 2,3 vezes mais prováveis do que a honesta, e 4,6 vezes mais prováveis do que a de 0,9.
 
 {{ result_chart(id="moeda", title="Qual moeda explica melhor os lançamentos", description="Figura interativa: uma fileira de dez lançamentos, com 7 caras e 3 coroas, e a curva que dá a probabilidade dessa sequência para cada valor de p. Com p igual a 0,5, a probabilidade é cerca de 0,00098. O máximo fica em p igual a 0,7, com cerca de 0,0022.") }}
 

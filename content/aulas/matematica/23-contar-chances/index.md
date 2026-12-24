@@ -247,7 +247,7 @@ O erro mais comum é contar casos que não têm a mesma chance. A soma de dois d
 
 O segundo é somar probabilidades no "ou" sem descontar a sobreposição. Um teste rápido: se a soma passou de 1, alguma coisa foi contada duas vezes.
 
-O terceiro é multiplicar sem independência. \\(P(A) \\cdot P(B)\\) deu 1/36 para "dados iguais e soma pelo menos 10", e a resposta certa era 2/36. Eventos que nunca acontecem juntos também não são independentes: para "soma 7" e "soma 12", o produto dá \\(6/36 \\cdot 1/36\\), e a chance de os dois saírem é zero.
+O terceiro é multiplicar sem independência. \\(P(A) \\cdot P(B)\\) deu 1/36 para "dados iguais e soma pelo menos 10", e a resposta certa era 2/36. Dois eventos possíveis que nunca acontecem juntos também não são independentes: para "soma 7" e "soma 12", o produto dá \\(6/36 \\cdot 1/36\\), e a chance de os dois saírem é zero.
 
 O último é achar que a moeda tem memória. Depois de 5 caras seguidas, muita gente sente que a sexta jogada "deve" uma coroa. As sequências CCCCCC e CCCCCK têm a mesma probabilidade, \\(0{,}5^6 = 1/64\\), e a sexta jogada continua meio a meio. É a falácia do apostador. O longo prazo se cumpre por diluição, sem compensar nada: se as 1.000 jogadas seguintes derem 500 caras, o total fica em 505 em 1.005, frequência 0,5025. As 5 caras de vantagem continuam lá, pequenas perto do resto.
 

@@ -139,13 +139,13 @@ Write the powers of 2 in a row, with the logarithms below:
 
 {{ lesson_video(name="log-steps-en", title="Animation: multiplying 8 by 32 in the row of powers matches adding 3 and 5 in the row of exponents", caption="On top, each step multiplies by 2. Below, each step adds 1. Multiplying on top matches adding below.") }}
 
-To calculate \\(8 \\cdot 32\\), add the exponents, \\(3 + 5 = 8\\), and read what is above the 8: it is 256. This is the rule \\(2^3 \\cdot 2^5 = 2^{3+5}\\) from the previous lesson, seen from the exponent's side. As a formula, for positive \\(x\\) and \\(y\\):
+To calculate \\(8 \\cdot 32\\), add the exponents, \\(3 + 5 = 8\\), and read what is above the 8: it is 256. This is the rule \\(2^3 \\cdot 2^5 = 2^{3+5}\\) from the previous lesson, seen from the exponent's side. It holds for any base, because multiplying powers of the same base always adds the exponents. With base \\(e\\), for positive \\(x\\) and \\(y\\):
 
 \\[
 \\ln(x \\cdot y) = \\ln(x) + \\ln(y)
 \\]
 
-The other two rules come from the same reasoning. Division becomes subtraction, and a power becomes multiplication:
+The other two rules come from the same reasoning. Division undoes multiplication, so it becomes subtraction. And a power becomes multiplication: since \\(x = e^{\\ln(x)}\\), raising it to \\(n\\) gives \\((e^{\\ln(x)})^n = e^{n \\cdot \\ln(x)}\\), the power of a power from lesson 3, and the exponent is \\(n \\cdot \\ln(x)\\). As formulas:
 
 \\[
 \\ln\\left(\\frac{x}{y}\\right) = \\ln(x) - \\ln(y) \\qquad\\qquad \\ln(x^n) = n \\cdot \\ln(x)
@@ -178,7 +178,7 @@ This changes how you read many figures in papers. If only the vertical axis is l
 
 ## Products that vanish
 
-The probability of several independent things happening together is the product of the probabilities. Independent means that the outcome of one doesn't change the chances of the other, a topic for the probability module. Two coins both come up heads with probability \\(0.5 \\cdot 0.5 = 0.25\\).
+A probability is a number from 0 to 1 that measures the chance of something happening: 0 is impossible, 1 is certain, and a coin comes up heads with probability 0.5. The probability of several independent things happening together is the product of the probabilities. Independent means that the outcome of one doesn't change the chances of the other, a topic for the probability module. Two coins both come up heads with probability \\(0.5 \\cdot 0.5 = 0.25\\).
 
 A language model gives a probability to each word, taking the previous ones into account, and the probability of the whole text is their product. The words of a text are not independent, but the product still holds, because each probability already considers what came before. Lesson 24 shows why. With 400 words, each with probability 0.1, the product is \\(0.1^{400} = 10^{-400}\\). Python's `float`, which is a `float64`, can't store a number this close to zero. The smallest positive value it accepts is around \\(10^{-324}\\). The calculation returns 0, and the information is lost.
 
@@ -375,7 +375,8 @@ The sum is 1, and this holds for any number: \\(\\sigma(-x) = 1 - \\sigma(x)\\).
 \\begin{aligned}
 p \\cdot (1 + e^{-x}) &= 1 && \\text{multiplied each side by } 1 + e^{-x} \\\\
 1 + e^{-x} &= \\frac{1}{p} && \\text{divided each side by } p \\\\
-e^{-x} &= \\frac{1}{p} - 1 = \\frac{1 - p}{p} && \\text{subtracted 1} \\\\
+e^{-x} &= \\frac{1}{p} - 1 && \\text{subtracted 1} \\\\
+e^{-x} &= \\frac{1}{p} - \\frac{p}{p} = \\frac{1 - p}{p} && \\text{wrote the 1 as } p/p \\\\
 -x &= \\ln\\left(\\frac{1 - p}{p}\\right) && \\text{applied ln} \\\\
 x &= \\ln\\left(\\frac{p}{1 - p}\\right) && \\text{the minus flips the fraction}
 \\end{aligned}

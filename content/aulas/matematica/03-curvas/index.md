@@ -147,17 +147,18 @@ A pipoca, nessa forma, é \\(R(p) = -10(p - 5)^2 + 250\\). O \\(a\\) é negativo
 
 ## O quadrado de uma soma
 
-Para conferir que as duas fórmulas da pipoca são a mesma, é preciso abrir \\((p - 5)^2\\), e muita gente erra nessa hora. Um quadrado é uma multiplicação, e cada pedaço do primeiro parêntese multiplica cada pedaço do segundo:
+Para conferir que as duas fórmulas da pipoca são a mesma, é preciso abrir \\((p - 5)^2\\), e muita gente erra nessa hora. Um quadrado é uma multiplicação, aqui \\(p - 5\\) vezes o número \\(p - 5\\). Ter \\(p - 5\\) cópias de um número é ter \\(p\\) cópias e tirar 5. Então separe em duas contas e depois abra cada uma:
 
 \\[
 \\begin{aligned}
 (p - 5)^2 &= (p - 5) \\cdot (p - 5) \\\\
+          &= p \\cdot (p - 5) - 5 \\cdot (p - 5) \\\\
           &= p \\cdot p - 5 \\cdot p - 5 \\cdot p + 25 \\\\
           &= p^2 - 10p + 25
 \\end{aligned}
 \\]
 
-O termo do meio, \\(-10p\\), é o que costuma ser esquecido. Agora multiplique por −10 e some 250:
+O \\(+25\\) veio de \\(-5 \\cdot (-5)\\), em que menos vezes menos dá mais. O termo do meio, \\(-10p\\), é o que costuma ser esquecido. Agora multiplique por −10 e some 250:
 
 \\[
 -10 \\cdot (p^2 - 10p + 25) + 250 = -10p^2 + 100p - 250 + 250 = 100p - 10p^2
@@ -189,7 +190,7 @@ Para escrever isso como função, é preciso separar dois casos:
 |x| = \\begin{cases} x & \\text{se } x \\geq 0 \\\\ -x & \\text{se } x < 0 \\end{cases}
 \\]
 
-A chave quer dizer "use a linha cuja condição for verdadeira", como um `if` e um `else`. A segunda linha assusta, já que \\(-x\\) parece negativo. Mas ela só é usada quando \\(x\\) já é negativo, e o menos de um negativo é positivo: \\(-(-7) = 7\\).
+O sinal \\(\\geq\\) lê-se "maior ou igual a", e o \\(\\leq\\), que vem logo adiante, "menor ou igual a". A chave quer dizer "use a linha cuja condição for verdadeira", como um `if` e um `else`. A segunda linha assusta, já que \\(-x\\) parece negativo. Mas ela só é usada quando \\(x\\) já é negativo, e o menos de um negativo é positivo: \\(-(-7) = 7\\).
 
 O gráfico é um V. São dois pedaços de reta que se encontram no zero em uma quina.
 

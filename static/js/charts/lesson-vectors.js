@@ -73,7 +73,15 @@ const dragHint = (pt, en) => [
 
 figure("seta", root => {
   const tail = { x: 0, y: 0 }, tip = { x: 3, y: 4 }, x = [-2, 7], y = [-2, 6], box = { x, y };
-  hint(root, t(...dragHint("Arraste o começo (ponto cheio) e a ponta (anel) da seta.", "Drag the tail (solid dot) and the tip (ring) of the arrow.")));
+  // Moving the tail carries the whole arrow, so the vector stays the same. It stops where the tip would leave the box.
+  const carry = (px, py) => {
+    const dx = tip.x - tail.x, dy = tip.y - tail.y;
+    const next = [clamp(px, x[0] - Math.min(0, dx), x[1] - Math.max(0, dx)), clamp(py, y[0] - Math.min(0, dy), y[1] - Math.max(0, dy))];
+    [tip.x, tip.y] = [next[0] + dx, next[1] + dy];
+    return next;
+  };
+  hint(root, t(...dragHint("Arraste o começo (ponto cheio) para levar a seta inteira, ou a ponta (anel) para mudar o vetor.",
+    "Drag the tail (solid dot) to carry the whole arrow, or the tip (ring) to change the vector.")));
   const redraw = canvas(root, t("Uma seta com as duas componentes", "An arrow and its two components"), squareHeight(x, y), (svg, width, height) => {
     arrowHead(svg, "ponta-seta");
     const axes = squarePlane(svg, width, height, x, y), dx = tip.x - tail.x, dy = tip.y - tail.y;
@@ -85,7 +93,7 @@ figure("seta", root => {
     if (dx !== 0) names.push([axes.x(tail.x + dx / 2), axes.y(tail.y) + (dy >= 0 ? 15 : -15), format(dx)]);
     if (dy !== 0) names.push([axes.x(tip.x) + (dx >= 0 ? 10 : -10), axes.y(tail.y + dy / 2), format(dy), dx >= 0 ? "start" : "end"]);
     labels(layer(svg, "names"), names);
-    grip(svg, axes, { name: "tail", point: tail, label: t("Começo da seta", "Tail of the arrow"), box, ring: false, tone: "main", onMove: update });
+    grip(svg, axes, { name: "tail", point: tail, label: t("Começo da seta", "Tail of the arrow"), box, ring: false, tone: "main", fit: carry, onMove: update });
     grip(svg, axes, { name: "tip", point: tip, label: t("Ponta da seta", "Tip of the arrow"), box, onMove: update });
   });
   const result = reading(root);

@@ -234,7 +234,7 @@ The mean of the last column (add everything and divide by how many there are) su
 \\frac{0 + 10{,}000 + 2{,}500 + 10{,}000 + 2{,}500 + 40{,}000}{6} = \\frac{65{,}000}{6} \\approx 10{,}833
 \\]
 
-This number is called the **mean squared error**, or MSE. The smaller it is, the better the line. The unit is odd, dollars squared. The square root, a topic of the next lesson, undoes the square and gives a typical error of about $104.
+The sign \\(\\approx\\) means "approximately equal to". This number is called the **mean squared error**, or MSE. The smaller it is, the better the line. The unit is odd, dollars squared. The square root, a topic of the next lesson, undoes the square and gives a typical error of about $104.
 
 Now it is your turn to try to beat 10,833:
 

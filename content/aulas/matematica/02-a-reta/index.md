@@ -234,7 +234,7 @@ A média da última coluna (some tudo e divida pela quantidade) resume o desempe
 \\frac{0 + 10.000 + 2.500 + 10.000 + 2.500 + 40.000}{6} = \\frac{65.000}{6} \\approx 10.833
 \\]
 
-Esse número se chama **erro quadrático médio**, ou MSE (de _mean squared error_). Quanto menor, melhor a reta. A unidade é esquisita, reais ao quadrado. A raiz quadrada, assunto da próxima aula, desfaz o quadrado e dá um erro típico de uns R$ 104.
+O sinal \\(\\approx\\) quer dizer "aproximadamente igual a". Esse número se chama **erro quadrático médio**, ou MSE (de _mean squared error_). Quanto menor, melhor a reta. A unidade é esquisita, reais ao quadrado. A raiz quadrada, assunto da próxima aula, desfaz o quadrado e dá um erro típico de uns R$ 104.
 
 Agora é sua vez de tentar bater os 10.833:
 

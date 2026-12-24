@@ -157,11 +157,25 @@ Now replace \\(b\\) with \\(\\bar{y} - w\\bar{x}\\) in the error of each apartme
 w x\_i + \\bar{y} - w \\bar{x} - y\_i = w(x\_i - \\bar{x}) - (y\_i - \\bar{y})
 \\]
 
-Only the distances to the average remain. You can also replace the \\(x\_i\\) that multiplies with \\(x\_i - \\bar{x}\\), because the difference between the two is \\(\\bar{x}\\) times the sum of the errors, which is zero. The first equation becomes
+Only the distances to the average remain. The \\(x\_i\\) that multiplies the error in the first equation still needs the same treatment. Without the \\(2/n\\), which doesn't change where they are zero, the two equations say
+
+\\[
+\\sum\_i \\text{error}\_i \\, x\_i = 0 \\qquad\\qquad \\sum\_i \\text{error}\_i = 0
+\\]
+
+Multiply the second by \\(\\bar{x}\\), which is the same number in every term. It is still zero, and taking zero away from the first doesn't change it:
+
+\\[
+\\sum\_i \\text{error}\_i \\, x\_i - \\sum\_i \\text{error}\_i \\, \\bar{x} = \\sum\_i \\text{error}\_i \\, (x\_i - \\bar{x}) = 0
+\\]
+
+Now write the error out in full. In the second line, I expanded the parenthesis, split it into two sums and took the \\(w\\) out of the sum, because it is the same in every term:
 
 \\[
 \\begin{aligned}
 \\sum\_i \\bigl( w(x\_i - \\bar{x}) - (y\_i - \\bar{y}) \\bigr) (x\_i - \\bar{x}) &= 0 \\\\
+w \\sum\_i (x\_i - \\bar{x})^2 - \\sum\_i (x\_i - \\bar{x})(y\_i - \\bar{y}) &= 0 \\\\
+w \\sum\_i (x\_i - \\bar{x})^2 &= \\sum\_i (x\_i - \\bar{x})(y\_i - \\bar{y}) \\\\
 w &= \\frac{\\sum\_i (x\_i - \\bar{x})(y\_i - \\bar{y})}{\\sum\_i (x\_i - \\bar{x})^2}
 \\end{aligned}
 \\]

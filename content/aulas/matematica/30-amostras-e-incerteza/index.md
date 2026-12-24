@@ -293,7 +293,7 @@ O último é a dupla `np.std` sem `ddof=1` e 1,96 com poucos seeds. Nos cinco se
 | \\(s^2\\), \\(s\\) | variância e desvio padrão amostrais, com divisão por \\(n - 1\\), os graus de liberdade |
 | t de Student | de onde sai o multiplicador para amostras pequenas; 2,78 com 5 valores |
 | bootstrap | reamostrar a própria amostra, com reposição, para estimar erro padrão e intervalo |
-| viés | erro que não diminui quando \\(n\\) cresce |
+| viés | distância entre o que a estimativa dá em média e o valor que interessa; o de uma população trocada não diminui quando \\(n\\) cresce |
 
 # Exercícios
 

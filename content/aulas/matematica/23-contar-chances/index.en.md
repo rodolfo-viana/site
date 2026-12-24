@@ -247,7 +247,7 @@ The most common mistake is counting cases that are not equally likely. The sum o
 
 The second is adding probabilities in an "or" without taking out the overlap. A quick test: if the sum went past 1, something was counted twice.
 
-The third is multiplying without independence. \\(P(A) \\cdot P(B)\\) gave 1/36 for "doubles and sum at least 10," and the right answer was 2/36. Events that never happen together are not independent either: for "sum 7" and "sum 12," the product is \\(6/36 \\cdot 1/36\\), and the chance of both coming up is zero.
+The third is multiplying without independence. \\(P(A) \\cdot P(B)\\) gave 1/36 for "doubles and sum at least 10," and the right answer was 2/36. Two possible events that never happen together are not independent either: for "sum 7" and "sum 12," the product is \\(6/36 \\cdot 1/36\\), and the chance of both coming up is zero.
 
 The last one is thinking the coin has a memory. After 5 heads in a row, many people feel that the sixth toss "owes" a tails. The sequences HHHHHH and HHHHHT have the same probability, \\(0.5^6 = 1/64\\), and the sixth toss is still fifty-fifty. This is the gambler's fallacy. The long run comes true by dilution, without making up for anything: if the next 1,000 tosses give 500 heads, the total stands at 505 out of 1,005, a frequency of 0.5025. The 5 extra heads are still there, small next to the rest.
 

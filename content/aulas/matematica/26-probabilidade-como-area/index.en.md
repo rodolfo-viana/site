@@ -30,7 +30,7 @@ What is the chance of waiting exactly 4 minutes? It depends on the clock.
 
 With every better clock, the chance of one exact value shrinks. A perfect clock would have decimal places without end, and the chance of "exactly 4" would fall below any positive number you care to pick. Only zero is left.
 
-That sounds as if nothing could ever happen, but the trouble was in the question. Try this one: what is the chance of waiting between 4 and 6 minutes? On the clock that counts minutes, that is 2 cases out of 10, a chance of 0.2. On the one that counts seconds, 120 cases out of 600, a chance of 0.2. The answer does not depend on the clock. The stretch from 4 to 6 takes up 2 of the 10 minutes, and the chance is that fraction.
+That sounds as if nothing could ever happen, but the trouble was in the question. Try this one: what is the chance of waiting between 4 and 6 minutes? The clock that counts minutes shows 5 from minute 5 until almost 6, so the readings that qualify are 4 and 5: 2 cases out of 10, a chance of 0.2. On the one that counts seconds, they are the readings from 4:00 to 5:59: 120 cases out of 600, a chance of 0.2. The answer does not depend on the clock. The stretch from 4 to 6 takes up 2 of the 10 minutes, and the chance is that fraction.
 
 In lessons 23 to 25, a random variable had a list of values and a chance for each one, like the faces of a die. The wait for the bus is a **continuous random variable**: it can land on any point of an interval. The table of chances stops being useful, because it would have a zero on every row. What you can ask for is the chance of a stretch.
 

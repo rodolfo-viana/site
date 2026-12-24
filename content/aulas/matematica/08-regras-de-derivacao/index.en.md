@@ -17,7 +17,7 @@ toc = true
 
 # The growing garden
 
-In the last lesson, each derivative cost you a calculation with \\(h\\). It always works, but nobody does it that way. As with the multiplication table, some calculations are done once and the result is kept. You need just a few rules, and with them, plus the chain rule from the next lesson, you can differentiate any formula that shows up in this course.
+In the last lesson, each derivative cost you a calculation with \\(h\\). It always works, but nobody does it that way. As with the multiplication table, some calculations are done once and the result is kept. You need just a few rules, and with them, plus the chain rule from the next lesson, you can differentiate almost any formula that shows up in this course. Sine and cosine wait for lesson 14.
 
 Start with a square garden of side \\(x\\). The area is \\(x^2\\). You push the fence and increase the side by \\(h\\). How much land did you gain?
 
@@ -168,7 +168,7 @@ Somewhere between 2 and 3 there should be a base for which this number is exactl
 
 {{ result_chart(id="base", title="The base that makes the function equal to its derivative", description="Interactive figure: the curve of a to the power x and its derivative, with an adjustable base a. With base 2, the derivative is below the function. With base 3, it is above. With a base close to 2.718, the two coincide.") }}
 
-It is the \\(e\\) from lesson 4. And that explains why everyone prefers it:
+It is the \\(e\\) from lesson 4, the one from interest paid in installments. If \\(\\frac{a^h - 1}{h}\\) is close to 1, then \\(a^h\\) is close to \\(1 + h\\). With \\(h = 1/n\\), that is \\(a^{1/n} \\approx 1 + 1/n\\), and raising both sides to \\(n\\) gives \\(a \\approx (1 + 1/n)^n\\), the calculation with \\(n\\) installments. And that explains why everyone prefers it:
 
 \\[
 \\frac{d}{dx} e^x = e^x

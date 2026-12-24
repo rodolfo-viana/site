@@ -155,7 +155,7 @@ The formula doesn't accept \\(T = 0\\), because division by zero is not defined.
 
 # The sigmoid was there all along
 
-With two classes, the softmax has two terms below. Divide the top and the bottom by \\(e^{z\_1}\\), which doesn't change the fraction:
+With two classes, the softmax has two terms below. Divide the top and the bottom by \\(e^{z\_1}\\), which doesn't change the fraction. The \\(e^{z\_1}\\) divided by itself gives 1, on the top and on the bottom. The \\(e^{z\_2}\\) divided by \\(e^{z\_1}\\) gives \\(e^{z\_2 - z\_1}\\), because dividing powers of the same base subtracts the exponents:
 
 \\[
 p\_1 = \\frac{e^{z\_1}}{e^{z\_1} + e^{z\_2}} = \\frac{1}{1 + e^{z\_2 - z\_1}} = \\frac{1}{1 + e^{-(z\_1 - z\_2)}} = \\sigma(z\_1 - z\_2)

@@ -139,13 +139,13 @@ Escreva as potências de 2 em uma fila, com os logaritmos embaixo:
 
 {{ lesson_video(name="log-steps", title="Animação: multiplicar 8 por 32 na fila das potências equivale a somar 3 e 5 na fila dos expoentes", caption="Em cima, cada passo multiplica por 2. Embaixo, cada passo soma 1. Multiplicar em cima equivale a somar embaixo.") }}
 
-Para calcular \\(8 \\cdot 32\\), some os expoentes, \\(3 + 5 = 8\\), e leia o que está em cima do 8: é 256. É a regra \\(2^3 \\cdot 2^5 = 2^{3+5}\\) da aula passada, vista pelo lado do expoente. Em forma de fórmula, para \\(x\\) e \\(y\\) positivos:
+Para calcular \\(8 \\cdot 32\\), some os expoentes, \\(3 + 5 = 8\\), e leia o que está em cima do 8: é 256. É a regra \\(2^3 \\cdot 2^5 = 2^{3+5}\\) da aula passada, vista pelo lado do expoente. Ela vale para qualquer base, porque potências da mesma base sempre somam os expoentes ao se multiplicar. Com a base \\(e\\), para \\(x\\) e \\(y\\) positivos:
 
 \\[
 \\ln(x \\cdot y) = \\ln(x) + \\ln(y)
 \\]
 
-As outras duas regras saem do mesmo raciocínio. Dividir vira subtrair, e potência vira multiplicação:
+As outras duas regras saem do mesmo raciocínio. Dividir desfaz a multiplicação, então vira subtrair. E potência vira multiplicação: como \\(x = e^{\\ln(x)}\\), elevar a \\(n\\) dá \\((e^{\\ln(x)})^n = e^{n \\cdot \\ln(x)}\\), a potência de potência da aula 3, e o expoente é \\(n \\cdot \\ln(x)\\). Em fórmulas:
 
 \\[
 \\ln\\left(\\frac{x}{y}\\right) = \\ln(x) - \\ln(y) \\qquad\\qquad \\ln(x^n) = n \\cdot \\ln(x)
@@ -178,7 +178,7 @@ Isso muda a leitura de muita figura de paper. Se só o eixo vertical é logarít
 
 ## Produtos que somem
 
-A probabilidade de várias coisas independentes acontecerem juntas é o produto das probabilidades. Independentes quer dizer que o resultado de uma não muda as chances da outra, assunto do módulo de probabilidade. Duas moedas dão cara as duas com probabilidade \\(0{,}5 \\cdot 0{,}5 = 0{,}25\\).
+Uma probabilidade é um número de 0 a 1 que mede a chance de algo acontecer: 0 é impossível, 1 é certeza, e uma moeda dá cara com probabilidade 0,5. A probabilidade de várias coisas independentes acontecerem juntas é o produto das probabilidades. Independentes quer dizer que o resultado de uma não muda as chances da outra, assunto do módulo de probabilidade. Duas moedas dão cara as duas com probabilidade \\(0{,}5 \\cdot 0{,}5 = 0{,}25\\).
 
 Um modelo de linguagem dá uma probabilidade a cada palavra, levando em conta as anteriores, e a do texto inteiro é o produto delas. As palavras de um texto não são independentes, mas o produto continua valendo, porque cada probabilidade já considera o que veio antes. A aula 24 mostra por quê. Com 400 palavras, cada uma com probabilidade 0,1, o produto é \\(0{,}1^{400} = 10^{-400}\\). O `float` do Python, que é um `float64`, não consegue guardar um número tão perto de zero. O menor valor positivo que ele aceita é da ordem de \\(10^{-324}\\). A conta devolve 0, e a informação se perde.
 
@@ -375,7 +375,8 @@ A soma é 1, e isso vale para qualquer número: \\(\\sigma(-x) = 1 - \\sigma(x)\
 \\begin{aligned}
 p \\cdot (1 + e^{-x}) &= 1 && \\text{multipliquei cada lado por } 1 + e^{-x} \\\\
 1 + e^{-x} &= \\frac{1}{p} && \\text{dividi cada lado por } p \\\\
-e^{-x} &= \\frac{1}{p} - 1 = \\frac{1 - p}{p} && \\text{subtraí 1} \\\\
+e^{-x} &= \\frac{1}{p} - 1 && \\text{subtraí 1} \\\\
+e^{-x} &= \\frac{1}{p} - \\frac{p}{p} = \\frac{1 - p}{p} && \\text{escrevi o 1 como } p/p \\\\
 -x &= \\ln\\left(\\frac{1 - p}{p}\\right) && \\text{apliquei ln} \\\\
 x &= \\ln\\left(\\frac{p}{1 - p}\\right) && \\text{o menos inverte a fração}
 \\end{aligned}

@@ -164,7 +164,7 @@ Uma imagem de 64 por 64 pixels, com três cores, tem 12.288 números. O ruído \
 
 O quadrado da norma é a soma dos quadrados dos componentes (aula 13). Cada \\(\\varepsilon\_i^2\\) tem média 1: pelo atalho da aula 25, a média do quadrado é a variância mais o quadrado da média, \\(1 + 0\\). Com \\(d\\) componentes, a soma dos quadrados tem média \\(d\\), e o comprimento fica perto de \\(\\sqrt{d}\\).
 
-Em duas dimensões os comprimentos variam muito, de quase 0 a mais de 3. Em 1.000 dimensões, \\(\\sqrt{1000} \\approx 31{,}6\\), e em 10.000 sorteios 99% dos comprimentos ficaram entre 29,7 e 33,4. Em alta dimensão a nuvem é uma casca fina. O centro continua sendo o ponto de maior densidade, e quase nenhum sorteio cai perto dele, porque há muito mais espaço longe do centro do que perto. É a mesma raiz de \\(d\\) das aulas 19 e 25, pelo mesmo motivo: uma soma de \\(d\\) parcelas independentes.
+Em duas dimensões os comprimentos variam muito, de quase 0 a mais de 3. Em 1.000 dimensões, \\(\\sqrt{1000} \\approx 31{,}6\\), e em 10.000 sorteios 99% dos comprimentos ficaram entre 29,7 e 33,4. Em alta dimensão a nuvem é uma casca fina. O centro continua sendo o ponto de maior densidade, e quase nenhum sorteio cai perto dele, porque há muito mais espaço longe do centro do que perto. A raiz de \\(d\\) das aulas 19 e 25 reaparece, por outro caminho. Lá ela media o quanto uma soma de \\(d\\) parcelas independentes oscila em torno de zero. Aqui as parcelas são quadrados de média 1, a soma fica perto de \\(d\\), e a norma tira a raiz. A independência das parcelas é o que deixa a casca fina.
 
 # Um passo de difusão
 

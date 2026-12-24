@@ -132,6 +132,8 @@ figure("intervalos", root => {
     "Each stroke is the 95% interval of one sample. Highlighted, the ones that do not contain the true value, 85."));
   choices(controls(root), t("Tipo de amostra e multiplicador", "Kind of sample and multiplier"), modes, option => {
     mode = option;
+    // Back to the first round: the lesson quotes its numbers, and the two modes with seeds must show the same samples.
+    round = 0;
     total = 0;
     caught = 0;
     sample();

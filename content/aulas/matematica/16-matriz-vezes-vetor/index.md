@@ -175,7 +175,7 @@ W = \\begin{bmatrix} 1 & 2 \\\\ 3 & -1 \\end{bmatrix} \\qquad\\qquad \\mathbf{b}
 W\\mathbf{x} + \\mathbf{b} = \\begin{bmatrix} 1 \\cdot 1 + 2 \\cdot 2 \\\\ 3 \\cdot 1 + (-1) \\cdot 2 \\end{bmatrix} + \\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 1 \\end{bmatrix} + \\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix}
 \\]
 
-Falta a segunda metade do neurônio, a função de ativação. Ela é aplicada a cada item do vetor separadamente, o que se chama **elemento a elemento**:
+Falta a segunda metade do neurônio, a **função de ativação**. É o nome da função que vem depois da soma com pesos e que não é uma reta, como a ReLU das aulas 3 e 12. Ela é aplicada a cada item do vetor separadamente, o que se chama **elemento a elemento**:
 
 \\[
 \\mathbf{h} = \\text{ReLU}(W\\mathbf{x} + \\mathbf{b}) = \\begin{bmatrix} \\text{ReLU}(4) \\\\ \\text{ReLU}(1) \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix}

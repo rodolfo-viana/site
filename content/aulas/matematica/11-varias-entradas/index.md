@@ -65,8 +65,10 @@ Com uma entrada, o gráfico é uma curva. Com duas, é uma superfície, um relev
 Junte as derivadas parciais em uma lista, na ordem das entradas. Essa lista é o **gradiente**, e o símbolo é um triângulo de ponta-cabeça, chamado nabla:
 
 \\[
-\\nabla g = \\left( \\frac{\\partial g}{\\partial x}, \\; \\frac{\\partial g}{\\partial y} \\right)
+\\nabla g = \\left( \\frac{\\partial g}{\\partial x}; \\; \\frac{\\partial g}{\\partial y} \\right)
 \\]
+
+Até aqui, um ponto se escrevia com vírgula, como \\((2, 4)\\). As listas desta aula em diante terão números com casas decimais, e a vírgula confundiria. Por isso passo a separar os itens com ponto e vírgula: \\((2; 4)\\) é o mesmo ponto. Os parênteses de uma função, como \\(g(x, y)\\), continuam com vírgula.
 
 Para \\(g(x, y) = x^2 y + 3y\\) no ponto \\((2; 1)\\), é \\((2 \\cdot 2 \\cdot 1; \\; 2^2 + 3) = (4; \\; 7)\\).
 
@@ -90,7 +92,7 @@ O gradiente é uma lista de dois números, e dá para desenhá-lo no mapa como u
 
 A flecha cheia é o gradiente, e a tracejada aponta para o lado contrário. Você deve ter percebido duas coisas. A flecha cruza as linhas em ângulo reto. E ela é comprida onde as linhas estão apertadas.
 
-**O gradiente aponta para onde a função sobe mais depressa.** Dá para conferir com números. Suponha que, em um ponto, o gradiente seja \\((3; 4)\\), e que você vá dar um passo de comprimento 1. O passo é \\((\\Delta x, \\Delta y)\\): um tanto para o lado e um tanto para cima. Esses dois trechos e o próprio passo formam um triângulo com um canto reto, e o teorema de Pitágoras diz que o quadrado do lado comprido é a soma dos quadrados dos outros dois (a aula 13 mostra por quê). Para o passo ter comprimento 1, \\(\\Delta x^2 + \\Delta y^2\\) tem de dar 1, como em \\(0{,}6^2 + 0{,}8^2 = 0{,}36 + 0{,}64 = 1\\). Compare algumas direções:
+**O gradiente aponta para onde a função sobe mais depressa.** Dá para conferir com números. Suponha que, em um ponto, o gradiente seja \\((3; 4)\\), e que você vá dar um passo de comprimento 1. O passo é \\((\\Delta x; \\; \\Delta y)\\): um tanto para o lado e um tanto para cima. Esses dois trechos e o próprio passo formam um triângulo com um canto reto, e o teorema de Pitágoras diz que o quadrado do lado comprido é a soma dos quadrados dos outros dois (a aula 13 mostra por quê). Para o passo ter comprimento 1, \\(\\Delta x^2 + \\Delta y^2\\) tem de dar 1, como em \\(0{,}6^2 + 0{,}8^2 = 0{,}36 + 0{,}64 = 1\\). Compare algumas direções:
 
 | Passo de comprimento 1 | Subida prevista |
 |---|---|
@@ -149,7 +151,7 @@ Comece pela segunda. Ela diz que a soma dos erros é zero, e a média também. S
 w \\bar{x} + b - \\bar{y} = 0 \\quad \\Rightarrow \\quad b = \\bar{y} - w \\bar{x}
 \\]
 
-A melhor reta passa pelo ponto médio dos dados, \\((\\bar{x}, \\bar{y})\\). Aqui, a área média é 55 e o aluguel médio é 2.000.
+A melhor reta passa pelo ponto médio dos dados, \\((\\bar{x}; \\; \\bar{y})\\). Aqui, a área média é 55 e o aluguel médio é 2.000.
 
 Agora troque \\(b\\) por \\(\\bar{y} - w\\bar{x}\\) no erro de cada apartamento. Ele vira
 
@@ -157,11 +159,25 @@ Agora troque \\(b\\) por \\(\\bar{y} - w\\bar{x}\\) no erro de cada apartamento.
 w x\_i + \\bar{y} - w \\bar{x} - y\_i = w(x\_i - \\bar{x}) - (y\_i - \\bar{y})
 \\]
 
-Só entram as distâncias até a média. Dá também para trocar o \\(x\_i\\) que multiplica por \\(x\_i - \\bar{x}\\), porque a diferença entre os dois é \\(\\bar{x}\\) vezes a soma dos erros, que é zero. A primeira equação fica
+Só entram as distâncias até a média. Falta fazer o mesmo com o \\(x\_i\\) que multiplica o erro na primeira equação. As duas equações, sem o \\(2/n\\), que não muda onde dá zero, dizem
+
+\\[
+\\sum\_i \\text{erro}\_i \\, x\_i = 0 \\qquad\\qquad \\sum\_i \\text{erro}\_i = 0
+\\]
+
+Multiplique a segunda por \\(\\bar{x}\\), que é o mesmo número em todas as parcelas. Ela continua valendo zero, e tirar zero da primeira não a altera:
+
+\\[
+\\sum\_i \\text{erro}\_i \\, x\_i - \\sum\_i \\text{erro}\_i \\, \\bar{x} = \\sum\_i \\text{erro}\_i \\, (x\_i - \\bar{x}) = 0
+\\]
+
+Agora escreva o erro por extenso. Na segunda linha, abri o parêntese, separei em duas somas e tirei o \\(w\\) da soma, porque ele é igual em todas as parcelas:
 
 \\[
 \\begin{aligned}
 \\sum\_i \\bigl( w(x\_i - \\bar{x}) - (y\_i - \\bar{y}) \\bigr) (x\_i - \\bar{x}) &= 0 \\\\
+w \\sum\_i (x\_i - \\bar{x})^2 - \\sum\_i (x\_i - \\bar{x})(y\_i - \\bar{y}) &= 0 \\\\
+w \\sum\_i (x\_i - \\bar{x})^2 &= \\sum\_i (x\_i - \\bar{x})(y\_i - \\bar{y}) \\\\
 w &= \\frac{\\sum\_i (x\_i - \\bar{x})(y\_i - \\bar{y})}{\\sum\_i (x\_i - \\bar{x})^2}
 \\end{aligned}
 \\]
@@ -247,7 +263,7 @@ Em relação a \\(w\_1\\), o termo que importa é \\(w\_1 x\_1\\), e a derivada 
 
 {% solution() %}
 \\[
-\\nabla f = (2x, \\; 6y) = (4; 6)
+\\nabla f = (2x; \\; 6y) = (4; \\; 6)
 \\]
 
 O novo ponto é \\((2 - 0{,}4; \\; 1 - 0{,}6) = (1{,}6; \\; 0{,}4)\\). A função valia \\(4 + 3 = 7\\) e passou a \\(2{,}56 + 0{,}48 = 3{,}04\\). Diminuiu.
@@ -277,7 +293,7 @@ O ponto é \\((2; -1)\\), com \\(f = 4 + 1 - 8 - 2 = -5\\). É um mínimo, porqu
 **6.** Ache a melhor reta para os pontos \\((1; 2)\\), \\((2; 3)\\) e \\((3; 7)\\) com as fórmulas dos mínimos quadrados.
 
 {% solution() %}
-As médias são \\(\\bar{x} = 2\\) e \\(\\bar{y} = 4\\). As distâncias são \\((-1, 0, 1)\\) em \\(x\\) e \\((-2, -1, 3)\\) em \\(y\\).
+As médias são \\(\\bar{x} = 2\\) e \\(\\bar{y} = 4\\). As distâncias são \\((-1; 0; 1)\\) em \\(x\\) e \\((-2; -1; 3)\\) em \\(y\\).
 
 \\[
 w = \\frac{(-1)(-2) + 0 \\cdot (-1) + 1 \\cdot 3}{1 + 0 + 1} = \\frac{5}{2} = 2{,}5
@@ -291,7 +307,7 @@ A reta é \\(\\hat{y} = 2{,}5x - 1\\).
 **7.** Para \\(f(x, y) = x^2 - y^2\\), mostre que o gradiente é zero em \\((0; 0)\\). É um mínimo?
 
 {% solution() %}
-O gradiente é \\((2x, \\; -2y)\\), que em \\((0; 0)\\) é \\((0; 0)\\).
+O gradiente é \\((2x; \\; -2y)\\), que em \\((0; 0)\\) é \\((0; 0)\\).
 
 Não é um mínimo. Andando só em \\(x\\), a função sobe: \\(f(0{,}1; \\; 0) = 0{,}01\\). Andando só em \\(y\\), ela desce: \\(f(0; \\; 0{,}1) = -0{,}01\\). É um ponto de sela.
 {% end %}

@@ -293,7 +293,7 @@ The last is the pair `np.std` without `ddof=1` and 1.96 with few seeds. For the 
 | \\(s^2\\), \\(s\\) | sample variance and standard deviation, dividing by \\(n - 1\\), the degrees of freedom |
 | Student's t | where the multiplier for small samples comes from; 2.78 with 5 values |
 | bootstrap | resampling the sample itself, with replacement, to estimate a standard error and an interval |
-| bias | error that does not shrink as \\(n\\) grows |
+| bias | gap between what the estimate gives on average and the value you care about; the one from sampling the wrong population does not shrink as \\(n\\) grows |
 
 # Exercises
 

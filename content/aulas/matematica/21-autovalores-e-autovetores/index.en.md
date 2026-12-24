@@ -225,7 +225,7 @@ H = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}
 
 The number in row 1, column 2 is written \\(\\frac{\\partial^2 L}{\\partial x \\, \\partial y}\\), read "the second derivative of L with respect to x and y". In smooth functions like this one, the order of the derivatives does not change the result, and the Hessian is symmetric. This one is the matrix \\(A\\), on purpose.
 
-The eigenvalues are curvatures. Leaving the bottom, at \\((0, \\; 0)\\), in the direction \\((1, \\; 1)\\), the loss at the point \\((s, \\; s)\\) is \\(s^2 + s \\cdot s + s^2 = 3s^2\\). In the direction \\((1, \\; -1)\\), at the point \\((s, \\; -s)\\), it is \\(s^2 - s^2 + s^2 = s^2\\). The same distance costs three times more in one direction than in the other, and the contour lines are ellipses with their axes on the eigenvectors.
+The eigenvalues are curvatures. Leaving the bottom, at \\((0, \\; 0)\\), in the direction \\((1, \\; 1)\\), the loss at the point \\((s, \\; s)\\) is \\(s^2 + s \\cdot s + s^2 = 3s^2\\). In the direction \\((1, \\; -1)\\), at the point \\((s, \\; -s)\\), it is \\(s^2 - s^2 + s^2 = s^2\\). These coefficients are not the curvatures yet, because \\(s\\) is not the distance covered. By Pythagoras, both points are at \\(t = s\\sqrt{2}\\) from the bottom, and \\(s^2 = t^2/2\\). In terms of \\(t\\), the loss is \\(1.5t^2\\) in the first direction and \\(0.5t^2\\) in the second, and the second derivatives are 3 and 1, the eigenvalues. The same distance costs three times more in one direction than in the other, and the contour lines are ellipses with their axes on the eigenvectors.
 
 The gradient of this loss is \\(H\\mathbf{w}\\), with \\(\\mathbf{w} = (x, \\; y)\\), and a step of gradient descent replaces \\(\\mathbf{w}\\) with \\(\\mathbf{w} - \\eta H \\mathbf{w}\\). It is the same matrix at every step, as with the bikes. On an eigenvector of \\(H\\), the step gives
 
@@ -243,7 +243,7 @@ This is the \\(2 / f^{\\prime\\prime}\\) from lesson 10, with the largest curvat
 
 {{ result_chart(id="ravina-eixos", title="The axes of the ravine", description="Interactive figure: contour lines of L = x² + c·xy + y², the eigenvectors of the Hessian as axes and 30 steps of gradient descent starting from (−3, 1). With c = 1 the curvatures are 3 and 1, and the limit of the learning rate is 0.67. With learning rate 0.5, the factors per step are −0.5 and 0.5. Above the limit, the path escapes along the steep axis.") }}
 
-Raise the learning rate past the limit and see along which axis the path escapes. Then increase \\(c\\): the bowl turns into a ravine, and progress along the floor gets slow.
+Raise the learning rate past the limit and see along which axis the path escapes. Then set the learning rate back to 0.3 and increase \\(c\\): the bowl turns into a ravine, and progress along the floor gets slow.
 
 ## The condition number
 

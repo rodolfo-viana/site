@@ -147,17 +147,18 @@ In this form, the popcorn is \\(R(p) = -10(p - 5)^2 + 250\\). The \\(a\\) is neg
 
 ## The square of a sum
 
-To check that the two popcorn formulas are the same, you need to expand \\((p - 5)^2\\), and many people slip at this point. A square is a multiplication, and each piece of the first parenthesis multiplies each piece of the second:
+To check that the two popcorn formulas are the same, you need to expand \\((p - 5)^2\\), and many people slip at this point. A square is a multiplication, here \\(p - 5\\) times the number \\(p - 5\\). Having \\(p - 5\\) copies of a number is having \\(p\\) copies and taking 5 away. So split it into two calculations, and then expand each one:
 
 \\[
 \\begin{aligned}
 (p - 5)^2 &= (p - 5) \\cdot (p - 5) \\\\
+          &= p \\cdot (p - 5) - 5 \\cdot (p - 5) \\\\
           &= p \\cdot p - 5 \\cdot p - 5 \\cdot p + 25 \\\\
           &= p^2 - 10p + 25
 \\end{aligned}
 \\]
 
-The middle term, \\(-10p\\), is the one people tend to forget. Now multiply by −10 and add 250:
+The \\(+25\\) came from \\(-5 \\cdot (-5)\\), where minus times minus is plus. The middle term, \\(-10p\\), is the one people tend to forget. Now multiply by −10 and add 250:
 
 \\[
 -10 \\cdot (p^2 - 10p + 25) + 250 = -10p^2 + 100p - 250 + 250 = 100p - 10p^2
@@ -189,7 +190,7 @@ To write this as a function, we need to separate two cases:
 |x| = \\begin{cases} x & \\text{if } x \\geq 0 \\\\ -x & \\text{if } x < 0 \\end{cases}
 \\]
 
-The brace means "use the row whose condition is true", like an `if` and an `else`. The second row looks alarming, since \\(-x\\) seems negative. But it is only used when \\(x\\) is already negative, and minus a negative is positive: \\(-(-7) = 7\\).
+The sign \\(\\geq\\) reads "greater than or equal to", and \\(\\leq\\), which shows up soon, "less than or equal to". The brace means "use the row whose condition is true", like an `if` and an `else`. The second row looks alarming, since \\(-x\\) seems negative. But it is only used when \\(x\\) is already negative, and minus a negative is positive: \\(-(-7) = 7\\).
 
 The graph is a V: two straight pieces that meet at zero in a corner.
 

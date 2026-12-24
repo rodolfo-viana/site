@@ -164,7 +164,7 @@ A 64 by 64 pixel image, with three colors, has 12,288 numbers. Its noise \\(\\bo
 
 The square of the norm is the sum of the squares of the components (lesson 13). Each \\(\\varepsilon\_i^2\\) has mean 1: by the shortcut of lesson 25, the mean of the square is the variance plus the square of the mean, \\(1 + 0\\). With \\(d\\) components, the sum of the squares has mean \\(d\\), and the length stays close to \\(\\sqrt{d}\\).
 
-In two dimensions the lengths vary a lot, from almost 0 to more than 3. In 1,000 dimensions, \\(\\sqrt{1000} \\approx 31.6\\), and in 10,000 draws 99% of the lengths fell between 29.7 and 33.4. In high dimension the cloud is a thin shell. The center is still the point of highest density, and almost no draw lands near it, because there is far more room far from the center than near it. It is the same square root of \\(d\\) from lessons 19 and 25, for the same reason: a sum of \\(d\\) independent terms.
+In two dimensions the lengths vary a lot, from almost 0 to more than 3. In 1,000 dimensions, \\(\\sqrt{1000} \\approx 31.6\\), and in 10,000 draws 99% of the lengths fell between 29.7 and 33.4. In high dimension the cloud is a thin shell. The center is still the point of highest density, and almost no draw lands near it, because there is far more room far from the center than near it. The square root of \\(d\\) from lessons 19 and 25 is back, by another route. There it measured how much a sum of \\(d\\) independent terms swings around zero. Here the terms are squares with mean 1, the sum stays close to \\(d\\), and the norm takes the square root. The independence of the terms is what makes the shell thin.
 
 # One diffusion step
 

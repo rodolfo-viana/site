@@ -225,7 +225,7 @@ H = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}
 
 O número da linha 1, coluna 2 escreve-se \\(\\frac{\\partial^2 L}{\\partial x \\, \\partial y}\\), e lê-se "derivada segunda de L em relação a x e a y". Em funções suaves como esta, a ordem das derivadas não muda o resultado, e a hessiana é simétrica. Esta é a matriz \\(A\\), de propósito.
 
-Os autovalores são curvaturas. Saindo do fundo, em \\((0; \\; 0)\\), na direção \\((1; \\; 1)\\), a loss no ponto \\((s; \\; s)\\) vale \\(s^2 + s \\cdot s + s^2 = 3s^2\\). Na direção \\((1; \\; -1)\\), no ponto \\((s; \\; -s)\\), vale \\(s^2 - s^2 + s^2 = s^2\\). A mesma distância custa três vezes mais em uma direção do que na outra, e as curvas de nível são elipses com os eixos sobre os autovetores.
+Os autovalores são curvaturas. Saindo do fundo, em \\((0; \\; 0)\\), na direção \\((1; \\; 1)\\), a loss no ponto \\((s; \\; s)\\) vale \\(s^2 + s \\cdot s + s^2 = 3s^2\\). Na direção \\((1; \\; -1)\\), no ponto \\((s; \\; -s)\\), vale \\(s^2 - s^2 + s^2 = s^2\\). Esses coeficientes ainda não são as curvaturas, porque \\(s\\) não é a distância andada. Por Pitágoras, os dois pontos estão a \\(t = s\\sqrt{2}\\) do fundo, e \\(s^2 = t^2/2\\). Em termos de \\(t\\), a loss vale \\(1{,}5t^2\\) na primeira direção e \\(0{,}5t^2\\) na segunda, e as derivadas segundas são 3 e 1, os autovalores. A mesma distância custa três vezes mais em uma direção do que na outra, e as curvas de nível são elipses com os eixos sobre os autovetores.
 
 O gradiente desta loss é \\(H\\mathbf{w}\\), com \\(\\mathbf{w} = (x; \\; y)\\), e o passo do gradient descent troca \\(\\mathbf{w}\\) por \\(\\mathbf{w} - \\eta H \\mathbf{w}\\). É a mesma matriz em todo passo, como nas bicicletas. Em um autovetor de \\(H\\), o passo dá
 
@@ -243,7 +243,7 @@ Cada parcela de \\(\\mathbf{w}\\) é multiplicada por \\(1 - \\eta\\lambda\\) a 
 
 {{ result_chart(id="ravina-eixos", title="Os eixos da ravina", description="Figura interativa: curvas de nível de L = x² + c·xy + y², os autovetores da hessiana como eixos e 30 passos de gradient descent a partir de (−3; 1). Com c = 1 as curvaturas são 3 e 1, e o limite da learning rate é 0,67. Com learning rate 0,5, os fatores por passo são −0,5 e 0,5. Acima do limite, o caminho escapa pelo eixo íngreme.") }}
 
-Suba a learning rate até passar do limite e veja por qual eixo o caminho escapa. Depois aumente \\(c\\): a tigela vira ravina, e o avanço pelo fundo fica lento.
+Suba a learning rate até passar do limite e veja por qual eixo o caminho escapa. Depois volte a learning rate para 0,3 e aumente \\(c\\): a tigela vira ravina, e o avanço pelo fundo fica lento.
 
 ## O número de condição
 
