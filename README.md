@@ -50,7 +50,18 @@ Portuguese is the default language; English translations use Zola's `.en.md` nam
 
 New posts and projects inherit Serene's `post.html` presentation from their section. Use `[extra] math = true`, `mermaid = true`, or `d3 = true` only on pages that need those libraries.
 
-Journal papers are records in `content/artigos/papers.toml`, not content pages. Each record supplies the title, journal, ISO publication date, authors, volume, issue, pages, DOI, journal-page URL, and official PDF endpoint. The `papers.html` template sorts records newest-first and generates the BibTeX citation and citation key from those fields, so no separate BibTeX string should be maintained.
+Journal papers are records in `content/artigos/papers.toml`, not content pages. Each record requires `title`, `journal`, `date` (ISO publication date), `year`, and `authors`, plus at least one of `doi`, `article_url` (journal page), or `pdf_url` (official PDF endpoint); the build fails with a message naming the paper when all three are missing. `volume`, `number`, and `pages` are optional.
+
+The page shows a journal or PDF button only when the record has that URL, so a paper can go online with just its DOI and receive the links later. The `papers.html` template sorts records newest-first and generates the BibTeX citation and citation key from the same fields, so no separate BibTeX string should be maintained. The citation includes the DOI or, when there is none, the paper's URL.
+
+The optional `access` field shows a padlock icon before the journal name, with the access type as its tooltip and accessible name. The icons are `static/icon/access-<value>.svg`. The build fails on any other value:
+
+- `gold`: published in a fully open-access journal
+- `diamond`: fully open-access journal that charges neither authors nor readers
+- `hybrid`: open-access article in a subscription journal
+- `green`: free copy in a repository, with the journal version behind a paywall
+- `bronze`: free to read at the publisher, without an open license
+- `closed`: available only to subscribers
 
 ## Courses
 
@@ -96,7 +107,7 @@ Before publishing, run a clean production build and check the generated site loc
 - [ ] `zola build` exits successfully with Zola 0.22.1
 - [ ] Portuguese and English home pages render and switch languages
 - [ ] Papers, posts, projects, résumé pages, and tag pages preserve their localized URLs
-- [ ] Each paper's journal, PDF, and BibTeX-copy actions work
+- [ ] Each paper's BibTeX-copy action works, as do its journal and PDF links when present
 - [ ] Math, Mermaid diagrams, the D3 chart, images, and videos render
 - [ ] Light/dark theme switching works
 - [ ] `public/CNAME` contains `rodolfoviana.com.br`

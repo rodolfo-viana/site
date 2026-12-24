@@ -17,6 +17,9 @@
   {% include "_section_title.html" %}
   <main class="article-list">
     {% for article in articles %}
+    {% if not article.doi and not article.article_url and not article.pdf_url %}
+    {{ throw(message="papers.toml: '" ~ article.title ~ "' needs at least one of doi, article_url or pdf_url") }}
+    {% endif %}
     {% set first_author = article.authors | first %}
     {% set author_key = first_author.family | slugify %}
     {% set first_title_word = article.title | split(pat=" ") | first %}
@@ -26,12 +29,16 @@
       <div class="article-heading">
         <div class="article-title">{{ article.title }}</div>
         <nav class="article-actions" aria-label="{{ article.title }}">
+          {% if article.article_url %}
           <a class="article-action" href="{{ article.article_url }}" target="_blank" rel="noopener" aria-label="{{ trans(key='article_journal_link', lang=section.lang) }}" title="{{ trans(key='article_journal_link', lang=section.lang) }}">
             <span aria-hidden="true">{{ article_icon | safe }}</span>
           </a>
+          {% endif %}
+          {% if article.pdf_url %}
           <a class="article-action" href="{{ article.pdf_url }}" target="_blank" rel="noopener" aria-label="{{ trans(key='article_pdf_link', lang=section.lang) }}" title="{{ trans(key='article_pdf_link', lang=section.lang) }}">
             <span aria-hidden="true">{{ pdf_icon | safe }}</span>
           </a>
+          {% endif %}
           <button class="article-action bibtex-copy" type="button" aria-label="{{ trans(key='article_copy_bibtex', lang=section.lang) }}" title="{{ trans(key='article_copy_bibtex', lang=section.lang) }}" data-copy-label="{{ trans(key='article_copy_bibtex', lang=section.lang) }}" data-copied-label="{{ trans(key='article_bibtex_copied', lang=section.lang) }}" data-error-label="{{ trans(key='article_bibtex_error', lang=section.lang) }}">
             <span class="copy-icon" aria-hidden="true">{{ copy_icon | safe }}</span>
             <span class="check-icon" aria-hidden="true">{{ check_icon | safe }}</span>
@@ -40,7 +47,15 @@
       </div>
       <div class="article-authors">{% for author in article.authors %}{{ author.given }} {{ author.family }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
       <div class="article-meta">
-        <cite>{{ article.journal }}</cite>
+        <span>
+          {%- if article.access %}
+          {%- set access_key = "article_access_" ~ article.access %}
+          {%- set access_label = trans(key=access_key, lang=section.lang) %}
+          {%- set access_icon = load_data(path="icon/access-" ~ article.access ~ ".svg") %}
+          <span class="article-access article-access-{{ article.access }}" role="img" aria-label="{{ access_label }}" tabindex="0">{{ access_icon | safe }}</span>
+          {%- endif %}
+          <cite>{{ article.journal }}</cite>
+        </span>
         <span aria-hidden="true">·</span>
         <time datetime="{{ article.date }}">{{ article.date | date(format=section.extra.date_format) }}</time>
       </div>
@@ -60,6 +75,10 @@
   {%- endif %}
   {%- if article.doi %},
   doi = { {{- article.doi -}} }
+  {%- elif article.article_url %},
+  url = { {{- article.article_url -}} }
+  {%- else %},
+  url = { {{- article.pdf_url -}} }
   {%- endif %}
 }</pre>
     </article>

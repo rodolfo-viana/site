@@ -55,6 +55,12 @@ article_pdf_link = "Abrir PDF no periódico"
 article_copy_bibtex = "Copiar BibTeX"
 article_bibtex_copied = "BibTeX copiado"
 article_bibtex_error = "Não foi possível copiar o BibTeX"
+article_access_gold = "Acesso aberto (ouro)"
+article_access_diamond = "Acesso aberto (diamante)"
+article_access_hybrid = "Acesso aberto (híbrido)"
+article_access_green = "Acesso aberto (verde)"
+article_access_bronze = "Acesso aberto (bronze)"
+article_access_closed = "Acesso restrito"
 
 [languages.en]
 title = "rodolfo viana"
@@ -103,6 +109,12 @@ article_pdf_link = "Open PDF in journal"
 article_copy_bibtex = "Copy BibTeX"
 article_bibtex_copied = "BibTeX copied"
 article_bibtex_error = "Could not copy BibTeX"
+article_access_gold = "Open access (gold)"
+article_access_diamond = "Open access (diamond)"
+article_access_hybrid = "Open access (hybrid)"
+article_access_green = "Open access (green)"
+article_access_bronze = "Open access (bronze)"
+article_access_closed = "Closed access"
 
 [markdown]
 insert_anchor_links = "left"
@@ -128,7 +140,7 @@ anchors = "on"
 sections = [
     { key = "menu_posts", path = "publicacoes", is_external = false },
     { key = "menu_projects", path = "projetos", is_external = false },
-    # { key = "menu_papers", path = "artigos", is_external = false },
+    { key = "menu_papers", path = "artigos", is_external = false },
     { key = "menu_classes", path = "aulas", is_external = false },
     { key = "menu_cv", path = "curriculo", is_external = false },
     { key = "menu_tags", path = "tags", is_external = false },
