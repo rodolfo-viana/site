@@ -1,14 +1,14 @@
 [[articles]]
 title = "Paired Decomposition of Lesion-Wise Dice Differences in Glioma MRI Segmentation"
 journal = "IEEE Access"
-date = 2027-01-07
-year = 2027
-volume = "15"
+date = 2026-12-25
+year = 2026
+volume = "14"
 #pages = "18912--18936"
 doi = "10.1109/ACCESS.2026.3768469"
 access = "gold"
-#article_url = "https://ieeexplore.ieee.org/document/10849561"
-#pdf_url = "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10849561"
+article_url = "https://ieeexplore.ieee.org/document/11868083"
+pdf_url = "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11868083"
 authors = [
     { given = "Rodolfo Orlando", family = "Viana" },
     { given = "Wallace", family = "Casaca" },
