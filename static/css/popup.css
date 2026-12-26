@@ -1,0 +1,50 @@
+.popup {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.popup::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.popup img {
+  display: block;
+  max-width: 92vw;
+  max-height: 85vh;
+  max-height: 85dvh;
+}
+
+/* Largest 16:9 player that fits the window. */
+.popup iframe {
+  display: block;
+  width: min(92vw, 85vh * 16 / 9, 1120px);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000000;
+}
+
+.popup button {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  color: #ffffff;
+  background: rgb(0 0 0 / 50%);
+  font-family: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}

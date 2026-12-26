@@ -22,11 +22,11 @@ Hi!
 
 I'm Rodolfo Viana. I've worked as an office messenger, helped out in a hair salon, bagged groceries at a neighborhood store, and done plenty of other jobs.
 
-These days, I work in data engineering and artificial intelligence. I have a postgraduate specialization in machine learning from the University of São Paulo (USP). I'm finishing my master's degree at São Paulo State University (UNESP), where I study the reliability of brain tumor segmentation in MRI scans.
+These days, I work in data engineering and artificial intelligence. I have a postgraduate specialization in machine learning from the <a href="https://mbauspesalq.com/cursos/mba-em-data-science-e-analytics" target="_blank">University of São Paulo (USP)</a>. I'm finishing my master's degree at <a href="https://www.ibilce.unesp.br/#!/pos-graduacao/programas-de-pos-graduacao/ciencia-da-computacao/" target="_blank">São Paulo State University (UNESP)</a>, where I study the reliability of brain tumor segmentation in MRI scans.
 
-Outside of work, I walk my dog, Pitoco, and kick a ball around with my godson. I read a lot of nonfiction and listen to albums &mdash; anything from System of a Down to Péricles. Before bed, I binge-watch videos ranging from Age of Empires II gameplay to off-grid cabin building and clock and watch restoration. I also look after my plants, and I'm worried about an orchid that's taking a long time to grow roots.
+Outside of work, I walk <a href="/assets/dogs.jpg" data-photo-alt="Two dogs by a swimming pool: Pitoco, the caramel one, lying down, and Buzz, the fluffy black and brown one, sitting">my dogs, Pitoco and Buzz</a>, and kick a ball around with my godson. I read a lot of nonfiction and listen to albums &mdash; anything from <a href="https://www.youtube.com/watch?v=CSvFpBOe8eY" target="_blank">System of a Down</a> to <a href="https://www.youtube.com/watch?v=jepDyRwQFS0" target="_blank">Péricles</a>. Before bed, I binge-watch videos ranging from <a href="https://www.youtube.com/watch?v=taGNDAB-VYg" target="_blank">Age of Empires II gameplay</a> to <a href="https://www.youtube.com/watch?v=1nNcojNPdHQ" target="_blank">off-grid cabin building</a> and <a href="https://www.youtube.com/watch?v=befHv6QkIig" target="_blank">watch restoration</a>. I also look after my plants, and ~I'm worried about an orchid that's taking a long time to grow roots~ my orchid has been blooming nicely.
 
-On this site, you'll find some of my work and study notes on AI, machine learning, statistics, and related topics.
+On this site, you'll find some of my projects, study notes, papers I've published, a few modest classes... In short, writing on AI, machine learning, mathematics, and related topics.
 
 My résumé is available [here](/en/curriculo). To get in touch, email me at [eu@rodolfoviana.com.br](mailto:eu@rodolfoviana.com.br).
 

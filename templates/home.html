@@ -9,6 +9,7 @@
 {% if config.markdown.highlighting.style == "class" %}
 <link id="hl" rel="stylesheet" type="text/css" href="{{ get_url(path='giallo-light.css') }}">
 {% endif %}
+<link rel="stylesheet" href="{{ get_url(path='css/popup.css') }}">
 {% endblock head %}
 
 {% block page_content %}
@@ -35,4 +36,7 @@
 </div>
 {% endblock page_content %}
 
-{% block script %}<script src="{{ get_url(path='js/lightense.min.js') }}"></script>{% endblock script %}
+{% block script %}
+<script src="{{ get_url(path='js/lightense.min.js') }}"></script>
+<script type="module" src="{{ get_url(path='js/popup.js') }}"></script>
+{% endblock script %}
