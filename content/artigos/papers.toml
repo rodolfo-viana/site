@@ -1,6 +1,7 @@
 [[articles]]
 title = "Paired Decomposition of Lesion-Wise Dice Differences in Glioma MRI Segmentation"
 journal = "IEEE Access"
+publisher = "IEEE"
 date = 2026-12-25
 year = 2026
 volume = "14"
@@ -20,10 +21,10 @@ authors = [
 #date = 2027-01-12
 #year = 2027
 #volume = "48"
-##number = "9"
+#number = "9"
 #pages = "183--192"
 #doi = "10.1109/OJEMB.2024.3508472"
-#access = "gold"
+#access = "hybrid"
 #article_url = "https://ieeexplore.ieee.org/document/10770591"
 #pdf_url = "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10770591"
 #authors = [
@@ -35,15 +36,18 @@ authors = [
 #
 #[[articles]]
 #title = "Ranking MRI Reconstructions from Incomplete Fourier Measurements"
-#journal = "Proceedings of the 44th International Conference on Machine Learning"
+#booktitle = "Proceedings of the 44th International Conference on Machine Learning"
+#series = "Proceedings of Machine Learning Research"
+#publisher = "PMLR"
 #date = 2027-07-21
 #year = 2027
 #volume = "53"
-#issue = "3"
 #pages = "183--192"
-#doi = "10.1145/3815420"
+##doi = "10.1145/3815420"
+#access = "gold"
 #article_url = "https://dl.acm.org/doi/10.1145/3815420"
 #pdf_url = "https://dl.acm.org/doi/pdf/10.1145/3815420"
 #authors = [
-#    { given = "Rodolfo O.", family = "Viana" },
+#    { given = "Rodolfo Orlando", family = "Viana" },
+#    { given = "Wallace", family = "Casaca" },
 #]

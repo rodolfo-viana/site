@@ -20,6 +20,23 @@
     {% if not article.doi and not article.article_url and not article.pdf_url %}
     {{ throw(message="papers.toml: '" ~ article.title ~ "' needs at least one of doi, article_url or pdf_url") }}
     {% endif %}
+    {% if article.journal and article.booktitle %}
+    {{ throw(message="papers.toml: '" ~ article.title ~ "' has both journal and booktitle; use journal for journal papers and booktitle for conference papers") }}
+    {% elif article.booktitle %}
+    {% set entry_type = "inproceedings" %}
+    {% set venue_field = "booktitle" %}
+    {% set venue = article.booktitle %}
+    {% set link_label = trans(key="article_proceedings_link", lang=section.lang) %}
+    {% set pdf_label = trans(key="article_proceedings_pdf_link", lang=section.lang) %}
+    {% elif article.journal %}
+    {% set entry_type = "article" %}
+    {% set venue_field = "journal" %}
+    {% set venue = article.journal %}
+    {% set link_label = trans(key="article_journal_link", lang=section.lang) %}
+    {% set pdf_label = trans(key="article_pdf_link", lang=section.lang) %}
+    {% else %}
+    {{ throw(message="papers.toml: '" ~ article.title ~ "' needs a journal (journal paper) or a booktitle (conference paper)") }}
+    {% endif %}
     {% set first_author = article.authors | first %}
     {% set author_key = first_author.family | slugify %}
     {% set first_title_word = article.title | split(pat=" ") | first %}
@@ -30,12 +47,12 @@
         <div class="article-title">{{ article.title }}</div>
         <nav class="article-actions" aria-label="{{ article.title }}">
           {% if article.article_url %}
-          <a class="article-action" href="{{ article.article_url }}" target="_blank" rel="noopener" aria-label="{{ trans(key='article_journal_link', lang=section.lang) }}" title="{{ trans(key='article_journal_link', lang=section.lang) }}">
+          <a class="article-action" href="{{ article.article_url }}" target="_blank" rel="noopener" aria-label="{{ link_label }}" title="{{ link_label }}">
             <span aria-hidden="true">{{ article_icon | safe }}</span>
           </a>
           {% endif %}
           {% if article.pdf_url %}
-          <a class="article-action" href="{{ article.pdf_url }}" target="_blank" rel="noopener" aria-label="{{ trans(key='article_pdf_link', lang=section.lang) }}" title="{{ trans(key='article_pdf_link', lang=section.lang) }}">
+          <a class="article-action" href="{{ article.pdf_url }}" target="_blank" rel="noopener" aria-label="{{ pdf_label }}" title="{{ pdf_label }}">
             <span aria-hidden="true">{{ pdf_icon | safe }}</span>
           </a>
           {% endif %}
@@ -54,14 +71,14 @@
           {%- set access_icon = load_data(path="icon/access-" ~ article.access ~ ".svg") %}
           <span class="article-access article-access-{{ article.access }}" role="img" aria-label="{{ access_label }}" tabindex="0">{{ access_icon | safe }}</span>
           {%- endif %}
-          <cite>{{ article.journal }}</cite>
+          <cite>{{ venue }}</cite>
         </span>
         <span aria-hidden="true">·</span>
         <time datetime="{{ article.date }}">{{ article.date | date(format=section.extra.date_format) }}</time>
       </div>
-      <pre class="article-bibtex" hidden>@article{ {{- cite_key -}},
+      <pre class="article-bibtex" hidden>@{{ entry_type }}{ {{- cite_key -}},
   author = {{ "{" }}{% for author in article.authors %}{{ author.family }}, {{ author.given }}{% if not loop.last %} and {% endif %}{% endfor %}{{ "}" }},
-  journal = { {{- article.journal -}} },
+  {{ venue_field }} = { {{- venue -}} },
   title = { {{- article.title -}} },
   year = { {{- article.year -}} }
   {%- if article.volume %},
@@ -72,6 +89,12 @@
   {%- endif %}
   {%- if article.pages %},
   pages = { {{- article.pages -}} }
+  {%- endif %}
+  {%- if article.series %},
+  series = { {{- article.series -}} }
+  {%- endif %}
+  {%- if article.publisher %},
+  publisher = { {{- article.publisher -}} }
   {%- endif %}
   {%- if article.doi %},
   doi = { {{- article.doi -}} }

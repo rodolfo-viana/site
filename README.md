@@ -42,7 +42,7 @@ Expected outputs include:
 Portuguese is the default language; English translations use Zola's `.en.md` naming convention. Page bundles keep their media next to each `index.md` file so Zola copies the assets to both localized output paths.
 
 - `content/publicacoes/`: posts and notes
-- `content/artigos/`: journal-paper metadata shared by the Portuguese and English indexes
+- `content/artigos/`: journal and conference paper metadata shared by the Portuguese and English indexes
 - `content/projetos/`: project reports and associated images
 - `content/curriculo*.md`: résumé pages
 - `content/aulas/`: courses, one subfolder per course and one page bundle per lesson
@@ -50,11 +50,16 @@ Portuguese is the default language; English translations use Zola's `.en.md` nam
 
 New posts and projects inherit Serene's `post.html` presentation from their section. Use `[extra] math = true`, `mermaid = true`, or `d3 = true` only on pages that need those libraries.
 
-Journal papers are records in `content/artigos/papers.toml`, not content pages. Each record requires `title`, `journal`, `date` (ISO publication date), `year`, and `authors`, plus at least one of `doi`, `article_url` (journal page), or `pdf_url` (official PDF endpoint); the build fails with a message naming the paper when all three are missing. `volume`, `number`, and `pages` are optional.
+Papers are records in `content/artigos/papers.toml`, not content pages. Each record requires `title`, `journal` or `booktitle`, `date` (ISO publication date), `year`, and `authors`, plus at least one of `doi`, `article_url` (paper page at the publisher), or `pdf_url` (official PDF endpoint); the build fails with a message naming the paper when all three are missing. `volume`, `number` (the issue), `pages`, `series`, and `publisher` are optional.
 
-The page shows a journal or PDF button only when the record has that URL, so a paper can go online with just its DOI and receive the links later. The `papers.html` template sorts records newest-first and generates the BibTeX citation and citation key from the same fields, so no separate BibTeX string should be maintained. The citation includes the DOI or, when there is none, the paper's URL.
+The venue field sets the paper type, and the build fails when a record has both or neither:
 
-The optional `access` field shows a padlock icon before the journal name, with the access type as its tooltip and accessible name. The icons are `static/icon/access-<value>.svg`. The build fails on any other value:
+- `journal`: the journal name, for a journal paper. The citation is an `@article`.
+- `booktitle`: the full title of the proceedings, for a conference paper. The citation is an `@inproceedings`, and the button labels mention the proceedings instead of the journal.
+
+The page shows a paper or PDF button only when the record has that URL, so a paper can go online with just its DOI and receive the links later. The `papers.html` template sorts records newest-first and generates the BibTeX citation and citation key from the same fields, so no separate BibTeX string should be maintained. The citation includes the DOI or, when there is none, the paper's URL.
+
+The optional `access` field shows a padlock icon before the journal or proceedings name, with the access type as its tooltip and accessible name. The icons are `static/icon/access-<value>.svg`. The build fails on any other value:
 
 - `gold`: published in a fully open-access journal
 - `diamond`: fully open-access journal that charges neither authors nor readers
@@ -107,7 +112,7 @@ Before publishing, run a clean production build and check the generated site loc
 - [ ] `zola build` exits successfully with Zola 0.22.1
 - [ ] Portuguese and English home pages render and switch languages
 - [ ] Papers, posts, projects, résumé pages, and tag pages preserve their localized URLs
-- [ ] Each paper's BibTeX-copy action works, as do its journal and PDF links when present
+- [ ] Each paper's BibTeX-copy action works, as do its paper and PDF links when present
 - [ ] Math, Mermaid diagrams, the D3 chart, images, and videos render
 - [ ] Light/dark theme switching works
 - [ ] `public/CNAME` contains `rodolfoviana.com.br`
