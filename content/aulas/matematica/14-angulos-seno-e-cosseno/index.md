@@ -398,14 +398,14 @@ Na segunda, cada parcela é um quadrado com uma função dentro:
 Faz sentido. A soma vale 1 para qualquer ângulo, e uma função que não muda tem derivada zero.
 {% end %}
 
-**7.** Com \\(d = 4\\), calcule o positional encoding da posição 44, com três casas decimais. Compare com o da posição 0. Qual ponteiro distingue as duas?
+**7.** Com \\(d = 4\\), calcule o positional encoding da posição 44, com três casas decimais. Compare com o da posição 0. Qual ponteiro separa melhor as duas?
 
 {% solution() %}
 \\[
 PE(44) = (\\sin 44; \\; \\cos 44; \\; \\sin 0{,}44; \\; \\cos 0{,}44) \\approx (0{,}018; \\; 1{,}000; \\; 0{,}426; \\; 0{,}905)
 \\]
 
-O da posição 0 é \\((0; \\; 1; \\; 0; \\; 1)\\). As duas primeiras componentes quase coincidem, porque \\(44 \\approx 7 \\cdot 2\\pi = 43{,}98\\): o ponteiro rápido deu sete voltas e parou onde tinha começado. Quem distingue as posições é o ponteiro lento, que girou 0,44 radiano.
+O da posição 0 é \\((0; \\; 1; \\; 0; \\; 1)\\). As duas primeiras componentes quase coincidem, porque \\(44 \\approx 7 \\cdot 2\\pi = 43{,}98\\): o ponteiro rápido deu sete voltas e parou quase onde tinha começado. Quem separa bem as posições é o ponteiro lento, que girou 0,44 radiano.
 {% end %}
 
 **8.** Considere só o ponteiro rápido, que dá o par \\((\\sin p; \\; \\cos p)\\) para a posição \\(p\\). Calcule \\(\\sin p \\sin q + \\cos p \\cos q\\) para as posições 5 e 3, e depois para 12 e 10. O que a fórmula do cosseno de uma diferença diz sobre os dois resultados?

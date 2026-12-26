@@ -225,7 +225,7 @@ O viés é mais simples. O \\(b\_i\\) só aparece em \\(z\_i\\), somado, com der
 
 # O backpropagation em quatro linhas
 
-Junte as peças em uma rede de duas camadas, \\(\\mathbf{z}\_1 = W\_1\\mathbf{x} + \\mathbf{b}\_1\\), \\(\\mathbf{h} = f(\\mathbf{z}\_1)\\) e \\(\\mathbf{z}\_2 = W\_2\\mathbf{h} + \\mathbf{b}\_2\\), com uma ativação \\(f\\) qualquer e a loss calculada a partir de \\(\\mathbf{z}\_2\\):
+Junte as peças em uma rede de duas camadas, \\(\\mathbf{z}\_1 = W\_1\\mathbf{x} + \\mathbf{b}\_1\\), \\(\\mathbf{h} = f(\\mathbf{z}\_1)\\) e \\(\\mathbf{z}\_2 = W\_2\\mathbf{h} + \\mathbf{b}\_2\\), com uma ativação \\(f\\) que age elemento a elemento e a loss calculada a partir de \\(\\mathbf{z}\_2\\):
 
 \\[
 \\begin{aligned}
@@ -245,6 +245,10 @@ Na rede desta aula, a segunda camada é o neurônio de saída, com \\(W\_2 = \\m
 No exemplo 2, o primeiro neurônio recebe −1 e a ReLU o zera. Na volta, a derivada 0 zera o \\(\\delta\\) dele, e a primeira linha do gradiente de \\(W\\) fica toda em zero. Os pesos desse neurônio não aprendem nada com esse exemplo.
 
 Aplicadas à rede da aula 12, as mesmas quatro linhas devolvem os −4, −8, −24 e 8 calculados lá nó por nó.
+
+O \\(\\odot\\) só serve para ativações que agem elemento a elemento. Com uma que mistura as posições, como a softmax, entra o jacobiano \\(J\\) inteiro, transposto: \\(\\boldsymbol{\\delta}\_1 = J^{\\top}(W\_2^{\\top}\\boldsymbol{\\delta}\_2)\\). Um caso pequeno mostra a diferença. Com notas \\((0; \\; 0)\\), a softmax dá \\((0{,}5; \\; 0{,}5)\\), e pelas derivadas da aula 12 o jacobiano tem \\(0{,}5 \\cdot 0{,}5 = 0{,}25\\) na diagonal e \\(-0{,}5 \\cdot 0{,}5 = -0{,}25\\) fora dela. Se \\(W\_2^{\\top}\\boldsymbol{\\delta}\_2\\) for \\((-2; \\; 0)\\), a conta certa dá \\((-0{,}5; \\; 0{,}5)\\). O \\(\\odot\\) usaria só a diagonal e daria \\((-0{,}5; \\; 0)\\), como se a segunda nota não mexesse na loss.
+
+Na saída com cross-entropy, essa conta já vem pronta. Se a primeira classe é a certa, a derivada da loss nas probabilidades é \\((-1/0{,}5; \\; 0) = (-2; \\; 0)\\), e o \\((-0{,}5; \\; 0{,}5)\\) que sai do jacobiano é o \\(\\mathbf{p} - \\mathbf{y}\\) da aula 12. Quem começa a volta pelo \\(\\mathbf{p} - \\mathbf{y}\\) não multiplica pelo jacobiano outra vez.
 
 # Com um batch
 
@@ -439,6 +443,8 @@ Com softmax e cross-entropy, \\(\\boldsymbol{\\delta} = \\mathbf{p} - \\mathbf{y
 \\]
 
 Cada linha do gradiente é um múltiplo de \\(\\mathbf{x}\\). O gradient descent subtrai \\(\\eta\\) vezes essa tabela, e a linha da classe certa ganha \\(0{,}295 \\, \\eta \\, \\mathbf{x}\\). Ela fica mais alinhada com a entrada, e a nota da classe certa sobe. As outras duas linhas perdem um pouco de \\(\\mathbf{x}\\).
+
+Como cada classe tem a própria linha de pesos, as notas obedecem ao empurrão da aula 12. A mudança delas é \\(-\\eta \\, \\boldsymbol{\\delta}\\mathbf{x}^{\\top}\\mathbf{x}\\), e \\(\\mathbf{x}^{\\top}\\mathbf{x} = 1 + 4 = 5\\). Dá \\(-5\\eta \\, \\boldsymbol{\\delta} = \\eta \\, (1{,}475; \\; -1{,}295; \\; -0{,}175)\\): a nota certa sobe, e as outras duas descem.
 {% end %}
 
 **6.** Troque a ReLU da rede da aula pela sigmoid, zere o viés e use a entrada \\(\\mathbf{x} = (0; \\; 0)\\), com resposta \\(y = 0{,}5\\). Calcule a ida, o \\(\\boldsymbol{\\delta}\\) da camada e os gradientes de \\(W\\) e de \\(\\mathbf{b}\\). O que a camada aprende com esse exemplo?

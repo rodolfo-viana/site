@@ -86,7 +86,7 @@ Mexendo pouco nas duas entradas ao mesmo tempo, os efeitos se somam:
 
 Um mapa de trilha mostra o relevo com **curvas de nível**. Cada linha liga pontos da mesma altitude, e de uma linha para a seguinte a altitude muda sempre a mesma quantidade. Por isso, onde as linhas estão apertadas, a subida é íngreme. Andando em cima de uma linha, você não sobe nem desce.
 
-O gradiente é uma lista de dois números, e dá para desenhá-lo no mapa como uma flecha: tanto para o lado, tanto para cima. Arraste o ponto:
+O gradiente é uma lista de dois números, e dá para desenhá-lo no mapa como uma flecha: tanto para o lado, tanto para cima. O mapa abaixo é o de outra função, \\(x^2 + 3y^2\\), de gradiente \\((2x; \\; 6y)\\). Arraste o ponto:
 
 {{ result_chart(id="mapa", title="Curvas de nível e o gradiente", description="Figura interativa: curvas de nível da função x ao quadrado mais 3 y ao quadrado, com um ponto que pode ser arrastado. A flecha do gradiente cruza as curvas de nível em ângulo reto. No ponto (2; 1), o gradiente é (4; 6).") }}
 
@@ -104,7 +104,7 @@ A flecha cheia é o gradiente, e a tracejada aponta para o lado contrário. Voc�
 
 A soma dos efeitos vale para mexidas pequenas, e um passo de comprimento 1 pode não ser pequeno. Pense em todos os passos da tabela encolhidos cem vezes: as subidas encolhem junto, e a comparação entre as direções não muda.
 
-A quarta linha ganha. O passo \\((0{,}6; \\; 0{,}8)\\) é o próprio \\((3; 4)\\) dividido por 5, então aponta para o mesmo lado. A última linha é a curva de nível: andar em ângulo reto com o gradiente não muda a altura. A demonstração para qualquer direção usa o produto interno, que é assunto do próximo módulo.
+A quarta linha ganha. O passo \\((0{,}6; \\; 0{,}8)\\) é o próprio \\((3; 4)\\) dividido por 5, então aponta para o mesmo lado. A última linha segue a curva de nível: em ângulo reto com o gradiente, a subida prevista é zero. Em um passo grande sobra uma diferença, porque a curva entorta e o passo vai reto. A demonstração para qualquer direção usa o produto interno, que é assunto do próximo módulo.
 
 # Descer com dois parâmetros
 
@@ -198,7 +198,7 @@ Preencha a tabela:
 w = \\frac{49.000}{1.750} = 28 \\qquad\\qquad b = 2.000 - 28 \\cdot 55 = 460
 \\]
 
-É a reta da aula 2, exata, em uma conta só. Isso se chama método dos **mínimos quadrados**. Funciona para a regressão linear porque as equações são simples. Para uma rede neural não há uma fórmula assim, e o que resta é descer passo a passo.
+É a reta da aula 2, exata, em uma conta só. Isso se chama método dos **mínimos quadrados**. Funciona para a regressão linear porque as equações são simples. Só pede que os \\(x\_i\\) não sejam todos iguais. Se os seis apartamentos tivessem 55 m², a soma de baixo seria zero, e os dados não diriam nada sobre a inclinação: toda reta que passasse pela média dos aluguéis em 55 teria o mesmo MSE. Para uma rede neural não há uma fórmula assim, e o que resta é descer passo a passo.
 
 # Ravinas
 

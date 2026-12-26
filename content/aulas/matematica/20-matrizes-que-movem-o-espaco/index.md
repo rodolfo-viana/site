@@ -65,7 +65,7 @@ Lá, as colunas eram o gasto de uma fornada de pão e o de uma fornada de bolo. 
 
 {{ result_chart(id="grade", title="O que uma matriz faz com a grade", description="Figura interativa: uma grade do plano e uma letra F, antes e depois de passar por uma matriz de quatro números ajustáveis. No início a matriz é a de inclinar, de colunas (1; 0) e (1; 1), e o ponto (2; 1) vai para (3; 1).") }}
 
-A grade clara é o plano antes da matriz, e a escura, depois. Passe pelos botões e mexa nos quatro números. As linhas da grade continuam retas, paralelas e com o mesmo espaçamento, e o centro não sai do lugar. No caso extremo, o do botão "Achatar", elas caem todas em uma reta só; ele volta mais adiante. É o desenho da palavra "linear". Um efeito que entorta as linhas, como o da lente olho de peixe, não cabe em matriz nenhuma.
+A grade clara é o plano antes da matriz, e a escura, depois. Passe pelos botões e mexa nos quatro números. As linhas da grade continuam retas, e o centro não sai do lugar. As que eram paralelas continuam paralelas e igualmente espaçadas, embora o espaço entre elas possa mudar de tamanho. No caso extremo, o do botão "Achatar", elas caem todas em uma reta só; ele volta mais adiante. É o desenho da palavra "linear". Um efeito que entorta as linhas, como o da lente olho de peixe, não cabe em matriz nenhuma.
 
 ## Girar
 
@@ -277,7 +277,7 @@ O posto se lê nas colunas. Tudo o que a matriz devolve é combinação linear d
 
 Leve o controle devagar até o fim. As listas vão se apertando, e só no último passo se empilham. As quatro encomendas em destaque, todas com 3 fornadas, terminam na mesma lista.
 
-Achatar tem outro sintoma. Com \\(B\\), a seta \\((1; \\; -1)\\) vai para \\((3 - 3; \\; 1 - 1) = (0; \\; 0)\\): trocar uma fornada de bolo por uma de pão não muda a lista. Uma matriz com inversa nunca faz isso. Se \\(A\\mathbf{v} = \\mathbf{0}\\), então \\(\\mathbf{v} = A^{-1}\\mathbf{0} = \\mathbf{0}\\), e a única seta que vai para a origem é a que já estava nela. Só as matrizes que achatam mandam para o zero um vetor diferente de zero. E toda matriz que achata faz isso: quando \\(ad - bc = 0\\), a seta \\((d; \\; -c)\\) vai para \\((ad - bc; \\; cd - dc) = (0; \\; 0)\\). Em \\(B\\), ela é a própria \\((1; \\; -1)\\). (Se \\(c\\) e \\(d\\) forem zero, use \\((b; \\; -a)\\).) A aula 21 começa por esse fato.
+Achatar tem outro sintoma. Com \\(B\\), a seta \\((1; \\; -1)\\) vai para \\((3 - 3; \\; 1 - 1) = (0; \\; 0)\\): trocar uma fornada de bolo por uma de pão não muda a lista. Uma matriz com inversa nunca faz isso. Se \\(A\\mathbf{v} = \\mathbf{0}\\), então \\(\\mathbf{v} = A^{-1}\\mathbf{0} = \\mathbf{0}\\), e a única seta que vai para a origem é a que já estava nela. Só as matrizes que achatam mandam para o zero um vetor diferente de zero. E toda matriz que achata faz isso: quando \\(ad - bc = 0\\), a seta \\((d; \\; -c)\\) vai para \\((ad - bc; \\; cd - dc) = (0; \\; 0)\\). Em \\(B\\), ela é a própria \\((1; \\; -1)\\). (Se \\(c\\) e \\(d\\) forem zero, use \\((b; \\; -a)\\). Se os quatro forem zero, qualquer seta serve.) A aula 21 começa por esse fato.
 
 Em matrizes maiores a ideia é a mesma, e o posto nunca passa do menor lado da matriz. Uma camada que recebe 768 números e devolve 64 tem posto 64 no máximo, e joga o resto fora de propósito. No LoRA da aula 17, o produto das duas matrizes magras tem posto \\(r\\) no máximo, e esse é o "low-rank" do nome.
 

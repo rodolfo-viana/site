@@ -171,6 +171,8 @@ Ele fala de somas. Sobre as medidas uma a uma, não diz nada. A renda das pessoa
 
 A soma também precisa de parcelas de tamanho parecido. Se uma delas é muito maior que as outras, a soma fica com a cara dela.
 
+O teorema também não diz quantas parcelas bastam. Na soma de lançamentos de um dado, dez já servem. Com parcelas muito tortas, mil podem ser poucas. Conte as falhas em 1.000 tentativas, com chance de falha de 0,001 em cada uma. A contagem é uma soma de 1.000 parcelas que valem 0 ou 1. Ela dá zero em 37% das vezes (\\(0{,}999^{1000} \\approx 0{,}37\\)), dá 1 em outros 37%, e dali em diante as barras só descem. Não parece um sino.
+
 E há as caudas. Pela normal, um valor a mais de 5 desvios da média aparece uma vez em 1,7 milhão. Em dados de cauda comprida, valores assim aparecem bem mais. Quem usa a normal onde ela não serve é surpreendido pelos extremos.
 
 # Somar normais
@@ -275,7 +277,7 @@ O último é aplicar a regra 68-95-99,7 a qualquer coisa que tenha média e desv
 | \\(z = \\frac{x - \\mu}{\\sigma}\\) | padronizar: distância até a média, em desvios padrão |
 | \\(X = \\mu + \\sigma Z\\) | uma normal qualquer feita da normal padrão |
 | 68-95-99,7 | área a até 1, 2 e 3 desvios padrão da média, em % |
-| teorema central do limite | a soma padronizada de muitas parcelas independentes se aproxima da normal padrão |
+| teorema central do limite | a soma padronizada de muitas parcelas independentes, de mesma distribuição e variância finita, se aproxima da normal padrão |
 | \\(\\mathcal{N}(\\mu\_1 + \\mu\_2, \\; \\sigma\_1^2 + \\sigma\_2^2)\\) | soma de duas normais independentes |
 | \\(-\\ln p(x)\\) | uma constante mais \\(\\frac{(x-\\mu)^2}{2\\sigma^2}\\): uma parábola |
 

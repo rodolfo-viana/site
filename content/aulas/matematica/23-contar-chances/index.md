@@ -104,7 +104,7 @@ Agora junte as casas da tabela pelo valor da soma. A animação faz isso.
 
 {{ lesson_video(name="dois-dados", title="Animação: as 36 combinações de dois dados são empilhadas pela soma", caption="As 36 casas da tabela se empilham pela soma. A pilha do 7 tem 6 casas e a do 12 tem 1.") }}
 
-Do 2 ao 12, as pilhas têm 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 e 1 casas. Dividindo cada contagem por 36, você tem a **distribuição** de \\(X\\): a probabilidade de cada valor. Ela diz como a probabilidade total, que vale 1, se distribui entre os valores. As contagens somam 36, então as probabilidades somam \\(36/36 = 1\\). Toda distribuição soma 1, porque algum valor tem de sair.
+Do 2 ao 12, as pilhas têm 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 e 1 casas. Dividindo cada contagem por 36, você tem a **distribuição** de \\(X\\): a probabilidade de cada valor. Ela diz como a probabilidade total, que vale 1, se distribui entre os valores. As contagens somam 36, então as probabilidades somam \\(36/36 = 1\\). Toda distribuição soma 1, porque algum valor tem de sair. (Quando os valores não cabem em uma lista, como um tempo de espera, a soma vira área. É o assunto da aula 26.)
 
 Os papers escrevem a distribuição com um \\(p\\) minúsculo: \\(p(x)\\) é a probabilidade de a variável valer \\(x\\). Aqui, \\(p(7) = 6/36\\). A frase "soma 1" fica assim, com o somatório da aula 5 percorrendo todos os valores:
 
@@ -163,7 +163,7 @@ Fora dos dados, independência é uma suposição sobre o mundo, e convém desco
 
 Multiplicar muitas probabilidades dá números minúsculos. A chance de dez dados darem 6 é \\((1/6)^{10}\\), perto de 0,0000000165, e o texto de 400 palavras da aula 4 chegava a \\(10^{-400}\\), que o computador arredonda para zero. A saída foi o logaritmo, que transforma produto em soma. Para os dez dados, \\(10 \\cdot \\ln(1/6) \\approx 10 \\cdot (-1{,}792) = -17{,}92\\), um número de tamanho normal.
 
-É por isso que as losses somam \\(-\\ln p\\) exemplo por exemplo, como na cross-entropy da aula 5. Por trás da soma há um produto de probabilidades e a suposição de que os exemplos são independentes.
+É por isso que as losses somam \\(-\\ln p\\) exemplo por exemplo, como na cross-entropy da aula 5. Por trás da soma há um produto de probabilidades e a suposição de que os exemplos são independentes. Entre as palavras de uma mesma frase o produto vale por outro motivo, sem essa suposição, e a aula 24 mostra qual.
 
 ## Pelo menos um
 

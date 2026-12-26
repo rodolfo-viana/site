@@ -193,8 +193,8 @@ figure("difusao", root => {
 
       const from = side + 22, room = width - from - 4, signal = Math.sqrt(kept[step]), noise = Math.sqrt(1 - kept[step]);
       const rows = [
-        { name: "main", y: top + side * 0.2, value: signal, text: `${t("sinal", "signal")}: ${format(signal, 2)}` },
-        { name: "accent", y: top + side * 0.55, value: noise, text: `${t("ruído", "noise")}: ${format(noise, 2)}` }
+        { name: "main", y: top + side * 0.2, value: signal, text: `${t("sinal", "signal")}: ${format(signal, 3)}` },
+        { name: "accent", y: top + side * 0.55, value: noise, text: `${t("ruído", "noise")}: ${format(noise, 3)}` }
       ];
       const groups = layer(svg, "bars").selectAll("g").data(rows).join(enter => {
         const group = enter.append("g");
@@ -220,8 +220,8 @@ figure("difusao", root => {
     result.text(step === 0
       ? t(`Passo 0: a imagem original, sem ruído. O pixel marcado vale ${format(origin, 2)}.`, `Step 0: the original image, with no noise. The marked pixel is worth ${format(origin, 2)}.`)
       : t(
-        `Passo ${whole(step)} de 1.000: sinal ${format(signal, 2)}, ruído ${format(noise, 2)}. O pixel marcado valia ${format(origin, 2)} e recebeu ε = ${format(marked.noise, 1)}: agora vale ${format(signal, 2)} · ${format(origin, 2)} + ${format(noise, 2)} · ${wrapped(marked.noise)} ≈ ${format(value, 2)}.`,
-        `Step ${whole(step)} of 1,000: signal ${format(signal, 2)}, noise ${format(noise, 2)}. The marked pixel was worth ${format(origin, 2)} and got ε = ${format(marked.noise, 1)}: it is now ${format(signal, 2)} · ${format(origin, 2)} + ${format(noise, 2)} · ${wrapped(marked.noise)} ≈ ${format(value, 2)}.`));
+        `Passo ${whole(step)} de 1.000: sinal ${format(signal, 3)}, ruído ${format(noise, 3)}. O pixel marcado valia ${format(origin, 2)} e recebeu ε = ${format(marked.noise, 1)}: agora vale ${format(signal, 3)} · ${format(origin, 2)} + ${format(noise, 3)} · ${wrapped(marked.noise)} ≈ ${format(value, 2)}.`,
+        `Step ${whole(step)} of 1,000: signal ${format(signal, 3)}, noise ${format(noise, 3)}. The marked pixel was worth ${format(origin, 2)} and got ε = ${format(marked.noise, 1)}: it is now ${format(signal, 3)} · ${format(origin, 2)} + ${format(noise, 3)} · ${wrapped(marked.noise)} ≈ ${format(value, 2)}.`));
   }
   update();
 });

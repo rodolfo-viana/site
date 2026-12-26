@@ -181,7 +181,7 @@ Esticar o vetor estica a norma junto: \\((6; \\; 8)\\) mede \\(\\sqrt{36 + 64} =
 
 A distância entre dois pontos é o comprimento do caminho de um até o outro, \\(\\lVert \\mathbf{q} - \\mathbf{p} \\rVert\\). Entre as casas dos dois clientes, \\(\\lVert (2; \\; -1) \\rVert = \\sqrt{4 + 1} = \\sqrt{5} \\approx 2{,}24\\) quadras.
 
-O erro quadrático médio é uma distância disfarçada. Com as previsões em um vetor \\(\\hat{\\mathbf{y}}\\) e as respostas em um vetor \\(\\mathbf{y}\\), uma componente para cada exemplo, ele é \\(\\frac{1}{n} \\lVert \\hat{\\mathbf{y}} - \\mathbf{y} \\rVert^2\\). Treinar com MSE é aproximar o ponto das previsões do ponto das respostas.
+O erro quadrático médio é uma distância disfarçada: o quadrado dela, dividido por \\(n\\). Com as previsões em um vetor \\(\\hat{\\mathbf{y}}\\) e as respostas em um vetor \\(\\mathbf{y}\\), uma componente para cada exemplo, ele é \\(\\frac{1}{n} \\lVert \\hat{\\mathbf{y}} - \\mathbf{y} \\rVert^2\\). Treinar com MSE é aproximar o ponto das previsões do ponto das respostas.
 
 ## Outras réguas
 
@@ -304,7 +304,7 @@ A função trata os gradientes de todos os parâmetros como um único vetor comp
 
 O erro mais comum é somar comprimentos. A norma da soma não é a soma das normas: \\((3; \\; 0)\\) mede 3, \\((0; \\; 4)\\) mede 4, e a soma dos dois, \\((3; \\; 4)\\), mede 5, e não 7. A linha reta nunca é mais comprida do que o caminho com escala, então \\(\\lVert \\mathbf{a} + \\mathbf{b} \\rVert \\le \\lVert \\mathbf{a} \\rVert + \\lVert \\mathbf{b} \\rVert\\), e a igualdade só acontece quando as duas setas apontam para o mesmo lado.
 
-O segundo é confundir a norma com o quadrado dela. Para \\(\\mathbf{w} = (3; \\; -1; \\; 2)\\), \\(\\lVert \\mathbf{w} \\rVert^2 = 14\\) e \\(\\lVert \\mathbf{w} \\rVert = \\sqrt{14} \\approx 3{,}74\\). Em \\(\\lVert \\mathbf{w} \\rVert\_2^2\\), o 2 de baixo diz qual é a régua e o de cima é um expoente.
+O segundo é confundir a norma com o quadrado dela. Para \\(\\mathbf{w} = (3; \\; -1; \\; 2)\\), \\(\\lVert \\mathbf{w} \\rVert^2 = 14\\) e \\(\\lVert \\mathbf{w} \\rVert = \\sqrt{14} \\approx 3{,}74\\). Em \\(\\lVert \\mathbf{w} \\rVert\_2^2\\), o 2 de baixo diz qual é a régua e o de cima é um expoente. O quadrado nem se comporta como distância. Do ponto 0 ao ponto 2, a distância é 2, e o quadrado dela, 4. Com uma escala no 1, os quadrados dos dois trechos somam \\(1 + 1 = 2\\), e nenhum caminho encurta por causa de uma escala. O MSE é feito desses quadrados. Quem quer uma distância tira a raiz, como no RMSE da aula 3.
 
 O último é esquecer o que a normalização apaga. Depois de divididos pela norma, \\((3; \\; 4)\\) e \\((30; \\; 40)\\) são o mesmo vetor. Às vezes é isso que se quer. Outras vezes o tamanho era a informação.
 
@@ -385,7 +385,7 @@ Se o triângulo de lados 4, 5 e 6 tivesse um canto reto, a hipotenusa seria o ma
 A norma do gradiente é \\(\\sqrt{4 + 1 + 4} = 3\\), e o passo mede \\(0{,}1 \\cdot 3 = 0{,}3\\).
 {% end %}
 
-**7.** Aplique gradient clipping com limite 1 aos gradientes \\((-12; \\; 5)\\) e \\((0{,}3; \\; -0{,}4)\\). Com esse limite e \\(\\eta = 0{,}01\\), qual é o maior passo que o treino pode dar?
+**7.** Aplique gradient clipping com limite 1 aos gradientes \\((-12; \\; 5)\\) e \\((0{,}3; \\; -0{,}4)\\). Com esse limite e \\(\\eta = 0{,}01\\), qual é o maior passo que o gradient descent da aula 10 pode dar?
 
 {% solution() %}
 A norma de \\((-12; \\; 5)\\) é \\(\\sqrt{144 + 25} = 13\\), maior que 1. O fator é \\(1/13\\), e o gradiente vira \\((-12/13; \\; 5/13) \\approx (-0{,}923; \\; 0{,}385)\\), de norma 1.

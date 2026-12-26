@@ -139,7 +139,7 @@ O maior valor da derivada é 0,25, no meio. Nas pontas ela é quase zero. É a p
 
 # Fatores pequenos somem, fatores grandes explodem
 
-Em uma rede, cada camada contribui com fatores para a multiplicação. Se cada uma passar pela sigmoid, um desses fatores é no máximo 0,25. Com 10 camadas, só essa parte do produto é no máximo \\(0{,}25^{10}\\), cerca de 0,000001. Uma mudança em um parâmetro da primeira camada quase não aparece na loss, e o treino fica quase sem sinal para ajustá-lo.
+Em uma rede, cada camada contribui com fatores para a multiplicação. Se cada uma passar pela sigmoid, um desses fatores é no máximo 0,25. Com 10 camadas, só essa parte do produto é no máximo \\(0{,}25^{10}\\), cerca de 0,000001. Os outros fatores, que vêm dos pesos, podem compensar: em \\(\\sigma(4x - 2)\\), a derivada no ponto \\(x = 0{,}5\\) é \\(4 \\cdot 0{,}25 = 1\\). Se não compensarem, uma mudança em um parâmetro da primeira camada quase não aparece na loss, e o treino fica quase sem sinal para ajustá-lo.
 
 {{ result_chart(id="camadas", title="O produto de um fator por camada", description="Figura interativa: o produto acumulado de um mesmo fator por até 50 camadas, em escala logarítmica. Com fator 0,9, depois de 50 camadas sobra 0,005. Com fator 1,1, o produto chega a 117. Com fator 1, fica em 1.") }}
 

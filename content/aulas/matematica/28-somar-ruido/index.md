@@ -253,11 +253,11 @@ A imagem no passo \\(t\\) é a original multiplicada por \\(\\sqrt{\\bar{\\alpha
 | sinal, \\(\\sqrt{\\bar{\\alpha}\_t}\\) | 1,000 | 0,947 | 0,724 | 0,280 | 0,006 |
 | ruído, \\(\\sqrt{1 - \\bar{\\alpha}\_t}\\) | 0,010 | 0,321 | 0,690 | 0,960 | 1,000 |
 
-No passo 1.000 sobra 0,6% da imagem, debaixo de ruído de desvio padrão 1. Seja qual for a foto, \\(\\mathbf{x}\_{1000}\\) é na prática um sorteio de \\(\\mathcal{N}(\\mathbf{0}, I)\\).
+No passo 1.000 cada pixel da imagem entra multiplicado por 0,006, debaixo de ruído de desvio padrão 1. Seja qual for a foto, \\(\\mathbf{x}\_{1000}\\) é na prática um sorteio de \\(\\mathcal{N}(\\mathbf{0}, I)\\).
 
-{{ result_chart(id="difusao", title="Uma imagem pequena ao longo dos passos", description="Figura interativa: um desenho da Lua com 16 por 16 pixels recebe ruído conforme o passo t. No passo 250 de 1.000, o sinal vale 0,72 e o ruído 0,69, e a Lua ainda se adivinha. Um pixel marcado, que valia 1 e recebeu épsilon −0,5, vale 0,38. No passo 1.000 só há ruído.") }}
+{{ result_chart(id="difusao", title="Uma imagem pequena ao longo dos passos", description="Figura interativa: um desenho da Lua com 16 por 16 pixels recebe ruído conforme o passo t. No passo 250 de 1.000, o sinal vale 0,724 e o ruído 0,69, e a Lua ainda se adivinha. Um pixel marcado, que valia 1 e recebeu épsilon −0,5, vale 0,38. No passo 1.000 só há ruído.") }}
 
-A figura usa a fórmula do salto, com um \\(\\varepsilon\\) fixo para cada pixel. O pixel marcado valia 1 e recebeu \\(\\varepsilon = -0{,}5\\). No passo 250, ele vale \\(0{,}724 \\cdot 1 + 0{,}690 \\cdot (-0{,}5) \\approx 0{,}38\\). Ande com o controle: no 100 a Lua está quase inteira, no 250 ainda se adivinha, perto do 500 só a vê quem sabe onde ela estava, e no fim não sobra nada. Para pintar, a figura corta os valores em −1 e 1, como se faz ao salvar uma imagem.
+A figura usa a fórmula do salto e mantém o \\(\\varepsilon\\) de cada pixel em todos os passos, para você poder comparar. Indo de um passo ao outro, entraria ruído novo a cada vez. O pixel marcado valia 1 e recebeu \\(\\varepsilon = -0{,}5\\). No passo 250, ele vale \\(0{,}724 \\cdot 1 + 0{,}690 \\cdot (-0{,}5) \\approx 0{,}38\\). Ande com o controle: no 100 a Lua está quase inteira, no 250 ainda se adivinha, perto do 500 só a vê quem sabe onde ela estava, e no fim não sobra nada. Para pintar, a figura corta os valores em −1 e 1, como se faz ao salvar uma imagem.
 
 {{ lesson_video(name="dado-vira-ruido", title="Animação: pontos que desenham uma lua crescente viram uma nuvem redonda de ruído enquanto o passo vai de 0 a 1.000", caption="Cada ponto é um dado de dois números, e todos andam pela fórmula do salto. A barra do sinal encolhe, a do ruído cresce, e os quadrados das duas somam sempre 1. O círculo tracejado tem raio 2. No fim, a nuvem é a de N(0, I), e a forma do começo não deixou rastro.") }}
 
@@ -276,6 +276,8 @@ L(\\theta) = \\mathbb{E}\_{t, \\, \\mathbf{x}\_0, \\, \\boldsymbol{\\varepsilon}
 - O \\(\\mathbb{E}\\) com três nomes embaixo é a média sobre três sorteios: um passo \\(t\\) de 1 a \\(T\\), todos com a mesma chance, uma imagem \\(\\mathbf{x}\_0\\) do conjunto de treino e um ruído \\(\\boldsymbol{\\varepsilon}\\).
 
 Um passo de treino fica assim: pegue uma foto, sorteie \\(t\\), sorteie \\(\\boldsymbol{\\varepsilon}\\), monte \\(\\mathbf{x}\_t\\) com a fórmula do salto, peça o palpite à rede, calcule o erro quadrático e desça o gradiente (aula 11). Em uma imagem de dois pixels, se o ruído foi \\((1; \\; -2)\\) e o palpite foi \\((0{,}5; \\; -1)\\), a diferença é \\((0{,}5; \\; -1)\\) e a loss desse exemplo é \\(0{,}25 + 1 = 1{,}25\\).
+
+O palpite não tem como acertar sempre. Fotos diferentes, cada uma com o seu ruído, podem dar a mesma imagem ruidosa, e a rede só vê o resultado. Com o erro quadrático, o melhor palpite é a média dos ruídos possíveis para aquele \\(\\mathbf{x}\_t\\), pesados pela chance de cada um. Por isso a loss não chega a zero nem com uma rede perfeita.
 
 ## A volta
 

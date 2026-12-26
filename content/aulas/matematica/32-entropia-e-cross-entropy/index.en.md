@@ -204,7 +204,7 @@ Apply this to \\(x = q\_i / p\_i\\). The calculation is in nats, and the base on
 \\end{aligned}
 \\]
 
-So \\(D\_{\\text{KL}}(p \\parallel q) \\ge 0\\), and it is zero only when every \\(q\_i / p\_i\\) equals 1, that is, when the tables are the same.
+So \\(D\_{\\text{KL}}(p \\parallel q) \\ge 0\\), and it is zero only when every \\(q\_i / p\_i\\) equals 1, that is, when the tables are the same. One detail: if some \\(p\_i\\) is zero, its term is worth zero, and the calculation runs only over the others. There, the \\(q\_i\\) add up to at most 1, and the conclusion is the same.
 
 The ceiling of the entropy comes out of this. Against the table of equal chances, every surprise is \\(\\log\_2(K)\\), and the cross-entropy is \\(\\log\_2(K)\\) for any \\(p\\). Since the KL is not negative, \\(H(p) \\le \\log\_2(K)\\).
 
@@ -250,15 +250,19 @@ In **distillation** (Hinton, Vinyals and Dean, 2015, "Distilling the Knowledge i
 
 ## Perplexity
 
-Papers on language models often show, instead of the loss, the number \\(e^{\\text{loss}}\\), the **perplexity**. It undoes the logarithm and gives back a count: how many options with equal chances would give the same doubt. With chance \\(1/K\\) for each option, the loss is \\(\\ln(K)\\) and the perplexity is \\(e^{\\ln(K)} = K\\). In bits, the base is 2: your niece's deck has perplexity \\(2^{1.75} \\approx 3.36\\).
+Papers on language models often show, instead of the loss, the number \\(e^{\\text{loss}}\\), the **perplexity**. It undoes the logarithm and gives back a count: how many options with equal chances would give the same loss. With chance \\(1/K\\) for each option, the loss is \\(\\ln(K)\\) and the perplexity is \\(e^{\\ln(K)} = K\\). In bits, the base is 2: your niece's deck has perplexity \\(2^{1.75} \\approx 3.36\\).
 
-A language model with a loss of 3.0 nats per token has perplexity \\(e^{3} \\approx 20\\): at each token, it hesitates like someone choosing among 20 equally likely options. Only compare perplexities of models that split the text into the same tokens.
+A language model with a loss of 3.0 nats per token has perplexity \\(e^{3} \\approx 20\\): on average, the correct token surprises it as much as it would surprise someone guessing among 20 equally likely options. This does not mean that each token got chance 1/20. If half of the correct tokens get 0.5 and the other half get 0.005, the mean loss is \\((0.693 + 5.298)/2 \\approx 3.0\\), and the perplexity is the same.
+
+You can get to this 20 without going through the loss. The sum of the logs is the log of the product, and half of a log is the log of the square root (lesson 4). So multiply the two chances and take the square root: \\(\\sqrt{0.5 \\cdot 0.005} = 0.05\\), which is 1/20. With \\(n\\) tokens, multiply the \\(n\\) chances and raise the product to \\(1/n\\). This is the **geometric mean**, and the perplexity is 1 divided by it. The ordinary mean of 0.5 and 0.005 is 0.2525, as if the model were choosing among about 4 options, and it hides the token the model did badly on. The geometric mean drops along with it.
+
+Perplexity doesn't measure hesitation either. With two classes, a model that always gives 0.99 to the correct class and another that always gives it 0.01 are equally convinced: one bets on the right class, the other on the wrong one. Their perplexities are 1.01 and 100. Only compare perplexities of models that split the text into the same tokens.
 
 # Where people stumble
 
 The most common mistake is swapping the order of the tables. In \\(H(p, q)\\) and in \\(D\_{\\text{KL}}(p \\parallel q)\\), the first one gives the weights and the second one goes inside the logarithm. In the loss of a classifier, the target comes first and the model's answer second. With the order swapped, the 0.625 of the deck becomes 0.5.
 
-The second is expecting the loss to reach zero. The floor of the cross-entropy is the entropy of the target, which is zero only when the target is one-hot and the data don't contradict themselves. In a language model, a training loss close to zero means memorized text.
+The second is expecting the loss to reach zero. The floor of the cross-entropy is the entropy of the target, which is zero only when the target is one-hot and the data don't contradict themselves. In a language model, a training loss close to zero is usually a sign of memorized text, or of a very predictable one. The loss on new text settles it.
 
 The third is mixing units. 1.75 bits and 1.213 nats are the same doubt. Before comparing the loss of a paper with yours, check the base of the logarithm.
 
@@ -274,7 +278,7 @@ The last is confusing surprise with entropy. The surprise belongs to one outcome
 | \\(H(p, q) = -\\sum\_i p\_i \\log\_2(q\_i)\\) | cross-entropy: average surprise of someone who uses the table \\(q\\) when the real one is \\(p\\) |
 | \\(D\_{\\text{KL}}(p \\parallel q)\\) | what you pay extra for using \\(q\\): \\(H(p, q) - H(p)\\), never negative, and the part of the loss the model can reduce |
 | label smoothing, distillation | kinds of training in which the target is a table, and not a one-hot vector |
-| perplexity, \\(e^{\\text{loss}}\\) | number of options with equal chances that would give the same doubt |
+| perplexity, \\(e^{\\text{loss}}\\) | number of options with equal chances that would give the same loss; it is 1 divided by the geometric mean of the chances of the correct tokens |
 
 # Exercises
 

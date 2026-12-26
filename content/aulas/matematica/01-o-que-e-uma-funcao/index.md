@@ -153,7 +153,9 @@ Treine com a temperatura ao longo de um dia. Vamos chamar de \\(T(h)\\) a temper
 
 Essa função tem uma novidade: ninguém escreveu uma fórmula para ela. Existe uma regra (olhe o termômetro na hora tal), existe uma saída para cada hora, e isso basta. Fórmula é um jeito cômodo de descrever uma função, mas a função não depende dela.
 
-Isso explica para que serve o aprendizado de máquina. A função que leva uma foto ao nome do animal que está nela existe, já que você olha e responde. O problema é que ninguém sabe escrever a fórmula. Treinar um modelo é procurar uma função que se comporte parecido, a partir de exemplos.
+Isso explica para que serve o aprendizado de máquina. Pense em fotos com um animal só em cada uma. A função que leva a foto ao nome do animal existe, já que você olha e responde. O problema é que ninguém sabe escrever a fórmula. Treinar um modelo é procurar uma função que se comporte parecido, a partir de exemplos.
+
+E se a foto tiver dois animais? A saída pode ser a lista dos dois. A lista inteira conta como uma saída só, e continua sendo uma função.
 
 ## O que pode entrar
 
@@ -247,7 +249,7 @@ O tropeço mais comum é ler \\(f(x)\\) como uma multiplicação. Se bater a dú
 
 O segundo é trocar só um dos \\(x\\). Em \\(f(x) = x^2 - 3x + 1\\), o \\(x\\) aparece duas vezes, e o número entra nos dois lugares.
 
-O terceiro é achar que \\(f(a + b)\\) é igual a \\(f(a) + f(b)\\). Só é quando a função apenas multiplica a entrada por um número, como a da balança. Nas outras, não. Com \\(f(x) = x^2\\), temos \\(f(1 + 2) = f(3) = 9\\), enquanto \\(f(1) + f(2) = 1 + 4 = 5\\). Resolva o que está dentro dos parênteses e só então aplique a função.
+O terceiro é achar que \\(f(a + b)\\) é sempre igual a \\(f(a) + f(b)\\). Isso vale quando a função só multiplica a entrada por um número, como a da balança. Nas outras, não conte com isso. Com \\(f(x) = x^2\\), temos \\(f(1 + 2) = f(3) = 9\\), enquanto \\(f(1) + f(2) = 1 + 4 = 5\\). Resolva o que está dentro dos parênteses e só então aplique a função.
 
 # Resumo
 

@@ -129,7 +129,7 @@ R(p) = p \\cdot (100 - 10p) = 100p - 10p^2
 | Clientes | 100 | 80 | 60 | 50 | 40 | 20 | 0 |
 | Dinheiro (R$) | 0 | 160 | 240 | 250 | 240 | 160 | 0 |
 
-O melhor preço é R$ 5, e a tabela é simétrica em volta dele. Uma função em que a maior potência de \\(x\\) é o quadrado tem sempre esse formato, chamado **parábola**. Ela tem um ponto de virada, o **vértice**.
+O melhor preço é R$ 5, e a tabela é simétrica em volta dele. Toda função da forma \\(ax^2 + bx + c\\), em que \\(a\\), \\(b\\) e \\(c\\) são números e \\(a\\) não é zero, tem esse formato, chamado **parábola**. Ela tem um ponto de virada, o **vértice**.
 
 Existe um jeito de escrever a parábola que mostra o vértice sem fazer conta:
 
@@ -143,7 +143,7 @@ O vértice é o ponto \\((h, k)\\). Dá para ver o motivo: o quadrado nunca é n
 
 {{ result_chart(id="parabola", title="O que cada número faz com a parábola", description="Figura interativa com controles para a, h e k. O vértice fica no ponto (h, k). Com a positivo a parábola abre para cima, com a negativo abre para baixo, e quanto maior o tamanho de a, mais fechada ela fica.") }}
 
-A pipoca, nessa forma, é \\(R(p) = -10(p - 5)^2 + 250\\). O \\(a\\) é negativo, então a parábola abre para baixo e o vértice é o ponto mais alto: R$ 5 de preço, R$ 250 no caixa.
+A pipoca, nessa forma, é \\(R(p) = -10(p - 5)^2 + 250\\). O −10 é o número que já multiplicava \\(p^2\\). O 5 e o 250 saem da tabela: o caixa é zero aos preços 0 e 10, a simetria põe o vértice no meio, em 5, e ali entram R$ 250. O \\(a\\) é negativo, então a parábola abre para baixo e o vértice é o ponto mais alto: R$ 5 de preço, R$ 250 no caixa.
 
 ## O quadrado de uma soma
 

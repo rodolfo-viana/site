@@ -171,6 +171,8 @@ It talks about sums. About the data themselves it says nothing. People's incomes
 
 The sum also needs terms of similar size. If one of them is much larger than the others, the sum ends up looking like it.
 
+The theorem doesn't say how many terms are enough either. For a sum of rolls of a die, ten will do. With very lopsided terms, a thousand can be too few. Count the failures in 1,000 attempts, with a failure chance of 0.001 in each one. The count is a sum of 1,000 terms that are 0 or 1. It is zero 37% of the time (\\(0.999^{1000} \\approx 0.37\\)), it is 1 another 37%, and from there on the bars only go down. It doesn't look like a bell.
+
 And then there are the tails. By the normal, a value more than 5 deviations from the mean shows up once in 1.7 million. In long-tailed data, values like that show up far more often. Whoever uses the normal where it does not fit gets surprised by the extremes.
 
 # Adding normals
@@ -275,7 +277,7 @@ The last is applying the 68-95-99.7 rule to anything that has a mean and a stand
 | \\(z = \\frac{x - \\mu}{\\sigma}\\) | standardizing: distance to the mean, in standard deviations |
 | \\(X = \\mu + \\sigma Z\\) | any normal made from the standard normal |
 | 68-95-99.7 | area within 1, 2 and 3 standard deviations of the mean, in % |
-| central limit theorem | the standardized sum of many independent terms approaches the standard normal |
+| central limit theorem | the standardized sum of many independent terms, with the same distribution and finite variance, approaches the standard normal |
 | \\(\\mathcal{N}(\\mu\_1 + \\mu\_2, \\; \\sigma\_1^2 + \\sigma\_2^2)\\) | sum of two independent normals |
 | \\(-\\ln p(x)\\) | a constant plus \\(\\frac{(x-\\mu)^2}{2\\sigma^2}\\): a parabola |
 

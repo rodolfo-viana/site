@@ -144,7 +144,7 @@ O que se pode mudar são os parênteses:
 
 Tanto faz juntar primeiro as duas da esquerda ou as duas da direita, desde que a fila continue na mesma ordem. Você já usou isso, porque \\((PR)\\mathbf{x} = P(R\\mathbf{x})\\) foi a conta da padaria.
 
-Daí sai uma consequência para as redes. Duas camadas sem função de ativação calculam \\(W\_2(W\_1\\mathbf{x})\\), que é igual a \\((W\_2 W\_1)\\mathbf{x}\\). As duas matrizes viram uma, e a rede de duas camadas faz o mesmo que uma de uma camada só. É o empilhamento de retas da aula 3, agora com matrizes, e a ativação entre as camadas existe para impedir essa fusão.
+Daí sai uma consequência para as redes. Duas camadas sem função de ativação calculam \\(W\_2(W\_1\\mathbf{x})\\), que é igual a \\((W\_2 W\_1)\\mathbf{x}\\). As duas matrizes viram uma, e a rede de duas camadas faz o mesmo que uma de uma camada só. O viés não salva: \\(W\_2(W\_1\\mathbf{x} + \\mathbf{b}\_1) + \\mathbf{b}\_2 = (W\_2 W\_1)\\mathbf{x} + (W\_2\\mathbf{b}\_1 + \\mathbf{b}\_2)\\), que ainda é uma matriz e um viés. É o empilhamento de retas da aula 3, agora com matrizes, e a ativação entre as camadas existe para impedir essa fusão.
 
 ## Os parênteses mudam o custo
 
@@ -268,10 +268,18 @@ pred = np.array([2.0, 4.0, 6.0])       # shape (3,)
 y = np.array([[1.0], [4.0], [7.0]])    # shape (3, 1)
 print((pred - y).shape)                # (3, 3)
 print(((pred - y) ** 2).mean())        # 8.666666666666666
-print(((pred - y[:, 0]) ** 2).mean())  # 0.6666666666666666
 ```
 
-Os erros são 1, 0 e −1, e o MSE certo é \\(\\frac{1 + 0 + 1}{3} \\approx 0{,}67\\), o da última linha. A anterior calculou 8,67 sem reclamar. O `y[:, 0]` pega a coluna como um vetor `(3,)`, e aí os dois lados têm o mesmo formato.
+Os erros são 1, 0 e −1, e o MSE certo é \\(\\frac{1 + 0 + 1}{3} \\approx 0{,}67\\). O programa calculou 8,67 sem reclamar. Antes de abrir a solução, tente consertar a última linha com o `.T` desta aula.
+
+{% solution() %}
+Com o `.T`, a coluna deita e vira uma linha, de formato `(1, 3)`, e cada previsão encontra a sua resposta. Outro jeito, muito comum, é `y[:, 0]`: todas as linhas, só a coluna 0. O resultado é um vetor `(3,)`, como `pred`:
+
+```python
+print(((pred - y.T) ** 2).mean())      # 0.6666666666666666
+print(((pred - y[:, 0]) ** 2).mean())  # 0.6666666666666666
+```
+{% end %}
 
 Os formatos também podem ter três tamanhos. Um batch de 32 frases, com 10 palavras em cada uma e 768 números por palavra, tem formato `(32, 10, 768)`, uma pilha de 32 matrizes \\(10 \\times 768\\). O `@` trabalha nos dois últimos tamanhos e trata os anteriores como pilha:
 

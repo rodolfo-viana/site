@@ -234,15 +234,20 @@ Don't try to understand everything at once. Follow an order.
 
 **3. Start with the innermost piece.** \\(y\_{ik} \\ln(\\hat{y}\_{ik})\\) is a 0 or a 1 multiplying a logarithm.
 
-**4. Plug in small numbers.** A photo of a dog, with the classes cat, dog and duck. The model answered 0.2, 0.7 and 0.1:
+**4. Plug in small numbers.** Two photos, with the classes cat, dog and duck. The first is of a dog, and the model answered 0.2, 0.7 and 0.1. The second is of a duck, and it answered 0.1, 0.3 and 0.6:
 
-| Class \\(k\\) | \\(y\_{k}\\) | \\(\\hat{y}\_{k}\\) | \\(y\_{k} \\ln(\\hat{y}\_{k})\\) |
-|---|---|---|---|
-| 1, cat | 0 | 0.2 | 0 |
-| 2, dog | 1 | 0.7 | −0.357 |
-| 3, duck | 0 | 0.1 | 0 |
+| Photo \\(i\\) | Class \\(k\\) | \\(y\_{ik}\\) | \\(\\hat{y}\_{ik}\\) | \\(y\_{ik} \\ln(\\hat{y}\_{ik})\\) |
+|---|---|---|---|---|
+| 1 | 1, cat | 0 | 0.2 | 0 |
+| 1 | 2, dog | 1 | 0.7 | −0.357 |
+| 1 | 3, duck | 0 | 0.1 | 0 |
+| 2 | 1, cat | 0 | 0.1 | 0 |
+| 2 | 2, dog | 0 | 0.3 | 0 |
+| 2 | 3, duck | 1 | 0.6 | −0.511 |
 
-The sum over the classes is −0.357. The zeros erased the wrong classes, and only the logarithm of the probability of the correct answer was left.
+The inner sum runs over the classes of one photo. It gives −0.357 for the first and −0.511 for the second. The zeros erased the wrong classes, and only the logarithm of the probability of the correct answer was left.
+
+The outer sum joins the photos, and the \\(-\\frac{1}{n}\\) flips the sign and takes the mean: \\(L = (0.357 + 0.511)/2 = 0.434\\).
 
 **5. Say it in plain words.** With the minus sign and the mean in front, the whole formula means: "the mean, over the examples, of minus the log of the probability given to the correct class". It is the \\(-\\ln(p)\\) of lesson 4, with a mean in front.
 

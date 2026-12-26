@@ -161,7 +161,7 @@ The two terms with \\(\\sigma\\) pull in opposite directions. A bell that is too
 
 # Where the MSE comes from
 
-Go back to the rents of lessons 2 and 11: six apartments from 30 to 80 m² and the line \\(\\hat{y} = 28x + 460\\). Since lesson 2 the error has been squared, with two practical justifications: a large error weighs more, and the derivative comes out easily. There is a third one, which says what you are assuming about the data.
+Go back to the rents of lessons 2 and 11: six apartments from 30 to 80 m² and the line \\(\\hat{y} = 28x + 460\\). Since lesson 2 the error has been squared, with two practical justifications: a large error weighs more, and the derivative comes out easily. There is a third one, which ties the square to an assumption about the noise.
 
 Suppose each rent is the line plus normal noise, in the format of lesson 28:
 
@@ -196,7 +196,11 @@ print(np.sqrt(np.mean((rents - (28 * areas + 460)) ** 2)))  # 84.6561...
 
 The line with the smaller MSE has the larger log-likelihood, as the calculation predicted.
 
-This does not prove that the noise in the rents is normal, or that the MSE is the correct loss. It shows that whoever uses the MSE is acting as if the noise were normal and had the same size everywhere. With outliers, the points far away from the rest, the assumption is a bad one. The normal gives almost zero density to huge errors, and the fit bends over backwards to avoid them, like the mean chasing the millionaire in lesson 5. Swap the bell for the Laplace distribution, with density proportional to \\(e^{-\\lvert \\text{error} \\rvert / s}\\), and the same calculation produces the sum of the absolute errors, the MAE, which is more tolerant of a stray point.
+This does not prove that the noise in the rents is normal, or that the MSE is the correct loss. It shows that, if the noise is normal and has the same size everywhere, minimizing the MSE is maximizing the likelihood.
+
+There is another reason to use the MSE, one that doesn't depend on the bell: it takes the guess to the mean. If \\(y\\) is 1 with chance 0.8 and 0 with chance 0.2, the guess with the smallest expected squared error is 0.8. The expected error there is 0.16, and at 0.7 or 0.9 it is 0.17.
+
+With outliers, the points far away from the rest, the assumption of normal noise is a bad one. The normal gives almost zero density to huge errors, and the fit bends over backwards to avoid them, like the mean chasing the millionaire in lesson 5. Swap the bell for the Laplace distribution, with density proportional to \\(e^{-\\lvert \\text{error} \\rvert / s}\\), and the same calculation produces the sum of the absolute errors, the MAE, which is more tolerant of a stray point.
 
 # Where cross-entropy comes from
 
@@ -295,7 +299,7 @@ Swap the coin for the weights of a network. A common prior says that, before see
 \\ln p(w) = -\\frac{1}{2\\tau^2} \\sum\_{j} w\_j^2 + \\text{constant}
 \\]
 
-Add it to the log-likelihood of the regression with normal noise. The log of the posterior becomes
+Add it to the log-likelihood of the regression with normal noise, with \\(\\sigma\\) and \\(\\tau\\) fixed. The log of the posterior becomes
 
 \\[
 -\\frac{1}{2\\sigma^2} \\sum\_{i=1}^{n} (y\_i - \\hat{y}\_i)^2 \\; - \\; \\frac{1}{2\\tau^2} \\sum\_{j} w\_j^2 \\; + \\; \\text{constant}

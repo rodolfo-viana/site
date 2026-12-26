@@ -88,8 +88,8 @@ figure("mapa", root => {
     redraw();
     const { x, y } = point;
     result.text(t(
-      `Em (${format(x)}; ${format(y)}), a altura é ${format(height(point))} e o gradiente é (${format(2 * x)}; ${format(6 * y)}). Cheia: subida. Tracejada: descida.`,
-      `At (${format(x)}, ${format(y)}), the height is ${format(height(point))} and the gradient is (${format(2 * x)}, ${format(6 * y)}). Solid: uphill. Dashed: downhill.`));
+      `Em (${format(x)}; ${format(y)}), a altura x² + 3y² é ${format(height(point))} e o gradiente é (${format(2 * x)}; ${format(6 * y)}). Cheia: subida. Tracejada: descida.`,
+      `At (${format(x)}, ${format(y)}), the height x² + 3y² is ${format(height(point))} and the gradient is (${format(2 * x)}, ${format(6 * y)}). Solid: uphill. Dashed: downhill.`));
   }
   update();
 });

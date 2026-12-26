@@ -121,7 +121,7 @@ Every logarithm is an exponent. If you get stuck on one, rewrite it as a power:
 
 The last two rows show the sign: the log of 1 is zero in any base and, with a base greater than 1, the log of a number between 0 and 1 is negative.
 
-The domain is only the positive numbers. No exponent makes \\(2^?\\) equal zero or −8. In code, `log(0)` becomes `-inf` or an error, and this is a common cause of `nan` in the middle of training.
+The domain is only the positive numbers. No exponent makes \\(2^?\\) equal zero or −8. The base has to be positive too, and different from 1: since \\(1^?\\) is always 1, the question would not have a single answer. In code, `log(0)` becomes `-inf` or an error, and this is a common cause of `nan` in the middle of training.
 
 With base \\(e\\), the logarithm is called **natural** and written \\(\\ln\\). The two functions are inverses:
 
@@ -178,7 +178,7 @@ This changes how you read many figures in papers. If only the vertical axis is l
 
 ## Products that vanish
 
-A probability is a number from 0 to 1 that measures the chance of something happening: 0 is impossible, 1 is certain, and a coin comes up heads with probability 0.5. The probability of several independent things happening together is the product of the probabilities. Independent means that the outcome of one doesn't change the chances of the other, a topic for the probability module. Two coins both come up heads with probability \\(0.5 \\cdot 0.5 = 0.25\\).
+A probability is a number from 0 to 1 that measures the chance of something happening. For now, read 0 as impossible and 1 as certain (lesson 26 corrects a detail of that). A coin comes up heads with probability 0.5. The probability of several independent things happening together is the product of the probabilities. Independent means that the outcome of one doesn't change the chances of the other, a topic for the probability module. Two coins both come up heads with probability \\(0.5 \\cdot 0.5 = 0.25\\).
 
 A language model gives a probability to each word, taking the previous ones into account, and the probability of the whole text is their product. The words of a text are not independent, but the product still holds, because each probability already considers what came before. Lesson 24 shows why. With 400 words, each with probability 0.1, the product is \\(0.1^{400} = 10^{-400}\\). Python's `float`, which is a `float64`, can't store a number this close to zero. The smallest positive value it accepts is around \\(10^{-324}\\). The calculation returns 0, and the information is lost.
 
@@ -261,7 +261,7 @@ The last one happens with graphs: comparing heights on a logarithmic scale as if
 | \\(C \\cdot a^x\\) | starts at \\(C\\) and multiplies by \\(a\\) at each step |
 | \\(e\\) | constant, approximately 2.718 |
 | \\(e^x\\) or \\(\\exp(x)\\) | exponential with base \\(e\\), always positive |
-| \\(\\log\_a(x)\\) | the exponent that takes \\(a\\) to \\(x\\) |
+| \\(\\log\_a(x)\\) | the exponent that takes \\(a\\) to \\(x\\), with \\(a\\) positive and different from 1 |
 | \\(\\ln(x)\\) | logarithm with base \\(e\\), only for \\(x > 0\\) |
 | \\(\\ln(xy) = \\ln(x) + \\ln(y)\\) | multiplication becomes addition |
 | \\(-\\ln(p)\\) | small loss if \\(p\\) is close to 1, large if it is close to 0 |

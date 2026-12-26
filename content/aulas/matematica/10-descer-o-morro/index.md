@@ -56,7 +56,7 @@ Dê os passos aqui e troque o \\(\\eta\\):
 
 # O tamanho do passo
 
-Experimente 0,02, 0,5, 0,9, 1 e 1,1. São cinco comportamentos diferentes, e dá para entender todos com uma conta. Meça a distância até o fundo, \\(w - 3\\), depois de um passo:
+Experimente 0,02, 0,5, 0,9, 1 e 1,1. São cinco comportamentos diferentes, e dá para entender todos com uma conta. Veja o que um passo faz com \\(w - 3\\). O tamanho desse número é a distância até o fundo, e o sinal diz de que lado você está:
 
 \\[
 \\begin{aligned}
@@ -66,7 +66,7 @@ w\_{\\text{novo}} - 3 &= w - \\eta \\cdot 2(w - 3) - 3 \\\\
 \\end{aligned}
 \\]
 
-Cada passo **multiplica** a distância por \\(1 - 2\\eta\\). É uma exponencial, e tudo depende desse fator:
+Cada passo **multiplica** \\(w - 3\\) por \\(1 - 2\\eta\\). Se o fator for negativo, o passo atravessa o fundo. É uma exponencial, e tudo depende desse fator:
 
 | \\(\\eta\\) | Fator \\(1 - 2\\eta\\) | O que acontece |
 |---|---|---|
@@ -253,16 +253,16 @@ A derivada segunda é \\(6x\\). Em \\(x = 1\\) ela vale 6, e o ponto é um míni
 São mínimo e máximo locais. A função inteira não tem nem um nem outro, porque sobe e desce sem limite nas pontas.
 {% end %}
 
-**5.** Para \\(L(w) = 5(w - 2)^2\\), qual é a maior learning rate que não diverge? Qual delas chega ao fundo em um passo?
+**5.** Para \\(L(w) = 5(w - 2)^2\\), com quais learning rates o treino chega ao fundo? E com quais ele diverge? Qual delas chega em um passo?
 
 {% solution() %}
-A derivada é \\(10(w - 2)\\). Refazendo a conta da distância:
+A derivada é \\(10(w - 2)\\). Refazendo a conta da aula:
 
 \\[
 w\_{\\text{novo}} - 2 = (1 - 10\\eta)(w - 2)
 \\]
 
-Para não divergir, o fator tem de ficar entre −1 e 1. O limite é \\(1 - 10\\eta = -1\\), ou seja, \\(\\eta = 0{,}2\\), e nesse valor exato o treino fica pulando sem sair do lugar. Abaixo dele, chega. É \\(2 / f^{\\prime\\prime}\\), com \\(f^{\\prime\\prime} = 10\\).
+Para chegar, o fator tem de ficar entre −1 e 1, sem ser nenhum dos dois. Isso dá \\(0 < \\eta < 0{,}2\\). Em \\(\\eta = 0{,}2\\) o fator é −1, e o treino fica pulando de um lado para o outro, sempre à mesma distância: não chega, mas também não diverge. Acima de 0,2, diverge. O limite é \\(2 / f^{\\prime\\prime}\\), com \\(f^{\\prime\\prime} = 10\\).
 
 Para chegar em um passo, o fator tem de ser zero: \\(\\eta = 0{,}1\\).
 {% end %}

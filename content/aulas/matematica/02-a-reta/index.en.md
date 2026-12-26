@@ -240,7 +240,7 @@ Now it is your turn to try to beat 10,833:
 
 {{ result_chart(id="ajuste", title="Fitting a line to the rents", description="Interactive figure: six apartments and a line with adjustable slope and intercept. The dashed lines show the errors. The best line has slope 28 and intercept 460, with a mean of squared errors equal to 7,167.") }}
 
-If you really played with it, you have just trained a model by hand. You moved a parameter, saw whether the error dropped, kept or undid the change and repeated. The best possible line is \\(\\hat{y} = 28x + 460\\), with an MSE of approximately 7,167 (a typical error of about $85). No other line gets below that with these points, and in this course you will learn to find it without trial and error.
+If you really played with it, you have just trained a model by hand. You moved a parameter, saw whether the error dropped, kept or undid the change and repeated. The best possible line is \\(\\hat{y} = 28x + 460\\), with an MSE of approximately 7,167 (a typical error of about $85). No other line gets below that with these six apartments. A seventh could change the best line. In this course you will learn to find it without trial and error.
 
 # The line in ML
 

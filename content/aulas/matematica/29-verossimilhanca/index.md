@@ -161,7 +161,7 @@ Os dois termos com \\(\\sigma\\) puxam para lados opostos. Um sino largo demais 
 
 # De onde vem o MSE
 
-Volte aos aluguéis das aulas 2 e 11: seis apartamentos de 30 a 80 m² e a reta \\(\\hat{y} = 28x + 460\\). Desde a aula 2 o erro é elevado ao quadrado, com duas justificativas práticas: erro grande pesa mais e a derivada sai fácil. Existe uma terceira, que diz o que você está supondo sobre os dados.
+Volte aos aluguéis das aulas 2 e 11: seis apartamentos de 30 a 80 m² e a reta \\(\\hat{y} = 28x + 460\\). Desde a aula 2 o erro é elevado ao quadrado, com duas justificativas práticas: erro grande pesa mais e a derivada sai fácil. Existe uma terceira, que liga o quadrado a uma suposição sobre o ruído.
 
 Suponha que cada aluguel seja a reta mais um ruído normal, no formato da aula 28:
 
@@ -196,7 +196,11 @@ print(np.sqrt(np.mean((rents - (28 * areas + 460)) ** 2)))  # 84.6561...
 
 A reta de MSE menor tem log-verossimilhança maior, como a conta previa.
 
-Isso não prova que o ruído dos aluguéis é normal, nem que o MSE é a loss correta. Mostra que quem usa o MSE age como se o ruído fosse normal e tivesse o mesmo tamanho em toda parte. Com outliers, os pontos muito distantes dos demais, a hipótese é ruim. A normal dá densidade quase nula a erros enormes, e o ajuste se desdobra para evitá-los, como a média que corre atrás do milionário na aula 5. Trocando o sino pela distribuição de Laplace, com densidade proporcional a \\(e^{-\\lvert \\text{erro} \\rvert / s}\\), a mesma conta produz a soma dos erros absolutos, o MAE, que tolera melhor um ponto fora da curva.
+Isso não prova que o ruído dos aluguéis é normal, nem que o MSE é a loss correta. Mostra que, se o ruído for normal e tiver o mesmo tamanho em toda parte, minimizar o MSE é maximizar a verossimilhança.
+
+Há outro motivo para usar o MSE, que não depende do sino: ele leva o palpite para a média. Se \\(y\\) vale 1 com chance 0,8 e 0 com chance 0,2, o palpite de menor erro quadrático esperado é 0,8. O erro esperado ali é 0,16, e em 0,7 ou em 0,9 é 0,17.
+
+Com outliers, os pontos muito distantes dos demais, a hipótese do ruído normal é ruim. A normal dá densidade quase nula a erros enormes, e o ajuste se desdobra para evitá-los, como a média que corre atrás do milionário na aula 5. Trocando o sino pela distribuição de Laplace, com densidade proporcional a \\(e^{-\\lvert \\text{erro} \\rvert / s}\\), a mesma conta produz a soma dos erros absolutos, o MAE, que tolera melhor um ponto fora da curva.
 
 # De onde vem a cross-entropy
 
@@ -295,7 +299,7 @@ Troque a moeda pelos pesos de uma rede. Um prior comum diz que, antes de ver os 
 \\ln p(w) = -\\frac{1}{2\\tau^2} \\sum\_{j} w\_j^2 + \\text{constante}
 \\]
 
-Some com a log-verossimilhança da regressão com ruído normal. O log do posterior fica
+Some com a log-verossimilhança da regressão com ruído normal, com \\(\\sigma\\) e \\(\\tau\\) fixos. O log do posterior fica
 
 \\[
 -\\frac{1}{2\\sigma^2} \\sum\_{i=1}^{n} (y\_i - \\hat{y}\_i)^2 \\; - \\; \\frac{1}{2\\tau^2} \\sum\_{j} w\_j^2 \\; + \\; \\text{constante}

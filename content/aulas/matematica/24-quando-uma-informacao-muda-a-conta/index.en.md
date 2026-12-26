@@ -169,7 +169,7 @@ print(posterior.round(4))              # [0.0917 0.9083]
 
 ## A second test
 
-With a 9% chance, the sensible thing is to repeat the test. The posterior of the first becomes the prior of the second: the people retaking the test are the 981 in the positive column. Of the 90 who are ill, 90% test positive again, 81 people. Of the 891 who are healthy, 9% test positive again: 80.19, another number that isn't whole, which the fraction takes without complaint.
+Now suppose that everyone who tested positive repeats the test. The posterior of the first becomes the prior of the second: the people retaking the test are the 981 in the positive column. Of the 90 who are ill, 90% test positive again, 81 people. Of the 891 who are healthy, 9% test positive again: 80.19, another number that isn't whole, which the fraction takes without complaint.
 
 \\[
 \\begin{aligned}
@@ -180,7 +180,7 @@ P(\\text{ill} \\mid \\text{two positives}) &= \\frac{81}{81 + 80.19} \\\\[4pt]
 
 After two positives, the chance is fifty-fifty. A third would take it to 0.91.
 
-The calculation assumes that the errors of one test and of the other are independent. If the false alarm comes from something in the person's body that confuses the test, repeating the same test repeats the confusion, and the second positive is worth much less than the calculation says.
+The calculation assumes that, among the ill and also among the healthy, an error in the first test doesn't change the chance of an error in the second. If the false alarm comes from something in the person's body that confuses the test, repeating the same test repeats the confusion, and the second positive is worth much less than the calculation says.
 
 # Independence, again
 
@@ -205,7 +205,7 @@ With three events, the rule repeats, and each new factor is conditioned on every
 \\end{aligned}
 \\]
 
-This is the **chain rule** of probability. The name is the same as in lesson 9, and the idea is a different one. It holds for any number of events, and this is how a language model gives a probability to a sentence. Lesson 4 owed you this reason: the product holds without independence, since each factor takes the earlier words into account. The model never evaluates the sentence in one go. For each position, it returns a categorical over the vocabulary, given the previous words. For "the cat drinks milk," with made-up numbers:
+This is the **chain rule** of probability. The name is the same as in lesson 9, and the idea is a different one. It holds for any number of events, and this is how a language model gives a probability to a sentence. Lesson 4 owed you this reason: the product holds without independence, since each factor takes the earlier words into account. The model doesn't return one number for the whole sentence. For each position, it returns a categorical over the vocabulary, given the previous words. Take "the cat drinks milk," with made-up numbers:
 
 | Word | Conditional | Value |
 |---|---|:-:|
@@ -221,7 +221,7 @@ This is the **chain rule** of probability. The name is the same as in lesson 9, 
 \\end{aligned}
 \\]
 
-Look at the 0.4. On its own, "milk" is a rare word, but after "the cat drinks" it is the obvious bet. The same words in another order, "milk drinks the cat," go through other conditionals: \\(0.001 \\cdot 0.002 \\cdot 0.2 \\cdot 0.01 = 0.000000004\\), or \\(4 \\cdot 10^{-9}\\), 5,000 times less.
+Look at the 0.4. On its own, "milk" is a rare word, but after "the cat drinks" it is the obvious bet. The same words in another order, "milk drinks the cat," go through other conditionals: \\(0.001 \\cdot 0.002 \\cdot 0.2 \\cdot 0.01 = 0.000000004\\), or \\(4 \\cdot 10^{-9}\\), 5,000 times less. One detail: 0.00002 is the chance that the text starts with these four words. For it to end there, one more factor comes in, the chance of the token that marks the end.
 
 {{ result_chart(id="frase", title="The probability of a sentence, word by word", description="Interactive figure: the conditional probability of each word of a sentence and the running product. For 'the cat drinks milk', 0.1 · 0.01 · 0.05 · 0.4 = 0.00002, and the sum of the logarithms is −10.82. For 'milk drinks the cat', the product is 0.000000004.") }}
 
@@ -237,9 +237,18 @@ The products shrink fast, and the way out is the one from the last lesson, the l
 
 Flip the sign and divide by the 4 words, and you get 2.70 per word. That number is the loss of the language model on this sentence: the cross-entropy of lesson 5, with one conditional per word. Training the model means pushing up the conditionals of the sentences people actually wrote.
 
+In training the sentence is already written, and you can ask for the four predictions at once. The input is the sentence shifted by one position, with a start token in front. The target is the sentence itself:
+
+| Position | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Input | start | the | cat | drinks |
+| Target | the | cat | drinks | milk |
+
+The causal mask of lesson 19 lets each position see its own input and the earlier ones. At position 3, the model sees "start", "the" and "cat", and the target is "drinks". Without the mask, it would also see the "drinks" that enters at position 4, and the answer would be right in front of it. When generating text, the sentence does not exist yet. The input of position 4 is the word chosen at position 3, and the predictions have to come out one at a time.
+
 ## How papers write it
 
-The same bar is in every classification paper. \\(p(y \\mid x)\\) is the distribution of the class \\(y\\) given the input \\(x\\). The three probabilities that softmax returned in lesson 6 were \\(p(y \\mid x)\\) for one specific image \\(x\\). Another image, another distribution. When the model's parameters enter the notation, it becomes \\(p\_\\theta(y \\mid x)\\). In language models, \\(p(w\_t \\mid w\_1, \\dots, w\_{t-1})\\) is the distribution of the word at position \\(t\\) given the previous ones, sometimes shortened to \\(p(w\_t \\mid w\_{\\lt t})\\).
+The bar of the conditionals is in every classification paper. \\(p(y \\mid x)\\) is the distribution of the class \\(y\\) given the input \\(x\\). The three probabilities that softmax returned in lesson 6 were \\(p(y \\mid x)\\) for one specific image \\(x\\). Another image, another distribution. When the model's parameters enter the notation, it becomes \\(p\_\\theta(y \\mid x)\\). In language models, \\(p(w\_t \\mid w\_1, \\dots, w\_{t-1})\\) is the distribution of the word at position \\(t\\) given the previous ones, sometimes shortened to \\(p(w\_t \\mid w\_{\\lt t})\\).
 
 # A spam filter
 

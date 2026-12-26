@@ -129,7 +129,7 @@ R(p) = p \\cdot (100 - 10p) = 100p - 10p^2
 | Customers | 100 | 80 | 60 | 50 | 40 | 20 | 0 |
 | Money ($) | 0 | 160 | 240 | 250 | 240 | 160 | 0 |
 
-The best price is $5, and the table is symmetric around it. A function in which the highest power of \\(x\\) is the square always has this shape, called a **parabola**. It has a turning point, the **vertex**.
+The best price is $5, and the table is symmetric around it. Every function of the form \\(ax^2 + bx + c\\), where \\(a\\), \\(b\\) and \\(c\\) are numbers and \\(a\\) is not zero, has this shape, called a **parabola**. It has a turning point, the **vertex**.
 
 There is a way to write the parabola that shows the vertex with no calculation:
 
@@ -143,7 +143,7 @@ The vertex is the point \\((h, k)\\). You can see why: the square is never negat
 
 {{ result_chart(id="parabola", title="What each number does to the parabola", description="Interactive figure with controls for a, h and k. The vertex is at the point (h, k). With a positive the parabola opens up, with a negative it opens down, and the larger the size of a, the narrower it gets.") }}
 
-In this form, the popcorn is \\(R(p) = -10(p - 5)^2 + 250\\). The \\(a\\) is negative, so the parabola opens down and the vertex is the highest point: a price of $5, and $250 in the till.
+In this form, the popcorn is \\(R(p) = -10(p - 5)^2 + 250\\). The −10 is the number that already multiplied \\(p^2\\). The 5 and the 250 come from the table: the till is at zero at prices 0 and 10, the symmetry puts the vertex halfway, at 5, and there $250 comes in. The \\(a\\) is negative, so the parabola opens down and the vertex is the highest point: a price of $5, and $250 in the till.
 
 ## The square of a sum
 

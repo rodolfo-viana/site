@@ -139,7 +139,7 @@ The largest value of the derivative is 0.25, in the middle. At the ends it is al
 
 # Small factors vanish, large factors explode
 
-In a network, each layer contributes factors to the multiplication. If each one goes through the sigmoid, one of those factors is at most 0.25. With 10 layers, that part of the product alone is at most \\(0.25^{10}\\), about 0.000001. A change in a parameter of the first layer barely shows up in the loss, and training is left with almost no signal to adjust it.
+In a network, each layer contributes factors to the multiplication. If each one goes through the sigmoid, one of those factors is at most 0.25. With 10 layers, that part of the product alone is at most \\(0.25^{10}\\), about 0.000001. The other factors, which come from the weights, can make up for it: in \\(\\sigma(4x - 2)\\), the derivative at the point \\(x = 0.5\\) is \\(4 \\cdot 0.25 = 1\\). If they don't, a change in a parameter of the first layer barely shows up in the loss, and training is left with almost no signal to adjust it.
 
 {{ result_chart(id="camadas", title="The product of one factor per layer", description="Interactive figure: the running product of the same factor over up to 50 layers, on a logarithmic scale. With factor 0.9, after 50 layers 0.005 is left. With factor 1.1, the product reaches 117. With factor 1, it stays at 1.") }}
 

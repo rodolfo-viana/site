@@ -21,14 +21,14 @@ O ônibus passa de 10 em 10 minutos, e você chega ao ponto sem olhar o horário
 
 Qual é a chance de esperar exatamente 4 minutos? Depende do relógio.
 
-| O relógio mede em | Esperas possíveis | Chance de cada uma |
+| O relógio mede em | Leituras possíveis | Chance de cada uma |
 |---|---|---|
 | minutos inteiros | 10 | 0,1 |
 | décimos de minuto | 100 | 0,01 |
 | segundos | 600 | cerca de 0,0017 |
 | milésimos de segundo | 600.000 | cerca de 0,0000017 |
 
-A cada relógio melhor, a chance de um valor exato encolhe. Um relógio perfeito teria casas decimais sem fim, e a chance de "exatamente 4" ficaria abaixo de qualquer número positivo que você escolhesse. Só sobra o zero.
+No relógio de minutos, ler 4 quer dizer que a espera ficou entre 4 e 5. A cada relógio melhor, uma leitura cobre um trecho mais curto, e a chance dela encolhe. Um relógio perfeito teria casas decimais sem fim, e a chance de "exatamente 4" ficaria abaixo de qualquer número positivo que você escolhesse. Só sobra o zero.
 
 Parece que nada pode acontecer, mas a pergunta é que estava malfeita. Faça esta outra: qual é a chance de esperar entre 4 e 6 minutos? O relógio de minutos marca 5 desde os 5 minutos até quase 6, então servem as leituras 4 e 5: 2 casos em 10, chance de 0,2. No de segundos, servem as leituras de 4:00 a 5:59: 120 casos em 600, chance de 0,2. A resposta não depende do relógio. O trecho de 4 a 6 ocupa 2 dos 10 minutos, e a chance é essa fração.
 
@@ -242,7 +242,7 @@ A função \\(F(x)\\) responde "qual é a chance de \\(X\\) ficar abaixo de \\(x
 F(x) = P(X \\leq x)
 \\]
 
-Na entrega, \\(F(x) = x^2\\). No ônibus, \\(F(x) = x/10\\), e a chance de esperar até 4 minutos é 0,4. Toda acumulada vai de 0 a 1 e nunca desce, porque não se perde área andando para a direita. Em algumas, como a da espera sem teto mais abaixo, o 1 só vem no limite. A densidade é a inclinação dela.
+Na entrega, \\(F(x) = x^2\\) para \\(x\\) de 0 a 1 hora. No ônibus, \\(F(x) = x/10\\) para \\(x\\) de 0 a 10 minutos, e a chance de esperar até 4 minutos é 0,4. Antes do trecho a acumulada vale 0, e depois dele, 1: a chance de esperar até 12 minutos é 1. Toda acumulada vai de 0 a 1 e nunca desce, porque não se perde área andando para a direita. Em algumas, como a da espera sem teto mais abaixo, o 1 só vem no limite. A densidade é a inclinação dela.
 
 {{ result_chart(id="acumulada", title="A densidade e a acumulada", description="Figura interativa com dois gráficos. No de cima, a densidade da entrega, p(x) = 2x, com a área até 0,5 hora pintada. No de baixo, a acumulada x ao quadrado, que em 0,5 vale 0,25, a área pintada. A inclinação da acumulada nesse ponto é 1, a altura da densidade.") }}
 

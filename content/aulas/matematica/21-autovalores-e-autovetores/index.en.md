@@ -175,6 +175,8 @@ print((v @ A @ v).round(4))     # estimate of the largest eigenvalue
 
 The arrow heads to \\((0.707, \\; 0.707)\\), which is \\((1, \\; 1)\\) with norm 1. The last line computes \\(\\mathbf{v} \\cdot A\\mathbf{v}\\), which returns \\(\\lambda\\) when \\(\\mathbf{v}\\) is an eigenvector of norm 1. The method only multiplies, and that is why it works on huge matrices.
 
+"Largest" here means in size, ignoring the sign. If the eigenvalues were −3 and 2, the method would settle on −3, and the arrow would switch sides at every step. It also needs one eigenvalue to beat all the others in size, and a starting point with some part along its direction. A randomly drawn vector almost always has one.
+
 # Explode or vanish
 
 A hundred applications multiply each part by \\(\\lambda^{100}\\). With \\(\\lambda = 1.1\\), that is close to 13,781. With \\(\\lambda = 0.9\\), close to 0.0000266. These are the exploding gradient and the vanishing gradient from lesson 9, now with an eigenvalue playing the part of each factor.
@@ -185,7 +187,7 @@ The calculation holds for the same matrix repeated. In an ordinary network each 
 
 # Symmetric matrices
 
-The matrix \\(A\\) is equal to its transpose. Matrices like that are **symmetric**, and their eigenvectors have an extra property. Those of \\(A\\), \\((1, \\; 1)\\) and \\((1, \\; -1)\\), have dot product \\(1 \\cdot 1 + 1 \\cdot (-1) = 0\\): they are perpendicular (lesson 15). Every symmetric matrix has one eigenvector per dimension, all perpendicular to each other (this is the spectral theorem, which I will not prove). The bike matrix is not symmetric, and there \\((2, \\; 1) \\cdot (1, \\; -1) = 1\\).
+The matrix \\(A\\) is equal to its transpose. Matrices like that are **symmetric**, and their eigenvectors have an extra property. Those of \\(A\\), \\((1, \\; 1)\\) and \\((1, \\; -1)\\), have dot product \\(1 \\cdot 1 + 1 \\cdot (-1) = 0\\): they are perpendicular (lesson 15). In every symmetric matrix you can choose one eigenvector per dimension, all perpendicular to each other (this is the spectral theorem, which I will not prove). The bike matrix is not symmetric, and there \\((2, \\; 1) \\cdot (1, \\; -1) = 1\\).
 
 Perpendicular eigenvectors make an orthogonal matrix (lesson 20). Divide each one by its norm, \\(\\sqrt{2}\\), and put the two as the columns of \\(Q\\). The eigenvalues go, in the same order, on the diagonal of \\(\\Lambda\\), the capital lambda:
 
@@ -247,7 +249,7 @@ Raise the learning rate past the limit and see along which axis the path escapes
 
 ## The condition number
 
-The ratio \\(\\kappa = \\lambda\_{\\max} / \\lambda\_{\\min}\\) is the **condition number** (the letter is the Greek kappa). A round bowl has \\(\\kappa = 1\\). The ravine in the figure of lesson 11 was \\(L = \\frac{1}{2}(x^2 + k y^2)\\), with stretch \\(k\\). Its Hessian is diagonal, with 1 and \\(k\\), and \\(\\kappa = k\\). With \\(k = 20\\) and the best fixed learning rate, \\(2/21\\), the factors are \\(19/21\\) and \\(-19/21\\), and \\((19/21)^{30} \\approx 0.05\\): the 5% that were still left after 30 steps.
+In a bowl, all the eigenvalues are positive, and the ratio \\(\\kappa = \\lambda\_{\\max} / \\lambda\_{\\min}\\) is the **condition number** (the letter is the Greek kappa). A round bowl has \\(\\kappa = 1\\). The ravine in the figure of lesson 11 was \\(L = \\frac{1}{2}(x^2 + k y^2)\\), with stretch \\(k\\). Its Hessian is diagonal, with 1 and \\(k\\), and \\(\\kappa = k\\). With \\(k = 20\\) and the best fixed learning rate, \\(2/21\\), the factors are \\(19/21\\) and \\(-19/21\\), and \\((19/21)^{30} \\approx 0.05\\): the 5% that were still left after 30 steps.
 
 For the rents of lesson 11, the Hessian of the MSE has eigenvalues close to 6,635 and 0.18 (I computed them with `eigh`), and \\(\\kappa\\) is over 37 thousand. The largest one demands \\(\\eta < 2 / 6{,}635 \\approx 0.0003\\). With \\(\\eta = 0.0001\\), the flat direction shrinks by 0.999982 per step, and after 100 thousand steps 17% of the distance is still left: that was \\(b\\) stuck at 381. Normalizing the area brings \\(\\kappa\\) down to 2.9.
 
@@ -274,7 +276,7 @@ The last is expecting perpendicular eigenvectors from any matrix. That guarantee
 | eigenvalue \\(\\lambda\\) | what that direction gets multiplied by |
 | \\(\\det(A - \\lambda I) = 0\\) | the equation that gives the eigenvalues |
 | \\(A^n\\mathbf{v} = \\lambda^n\\mathbf{v}\\) | applying \\(n\\) times raises the eigenvalue to the power \\(n\\) |
-| power iteration | multiply and normalize until only the direction of the largest eigenvalue is left |
+| power iteration | multiply and normalize until only the direction of the eigenvalue of largest size is left |
 | \\(A = Q\\Lambda Q^{\\top}\\) | symmetric matrix: perpendicular eigenvectors in \\(Q\\), eigenvalues in \\(\\Lambda\\) |
 | Hessian \\(H\\) | table of the second derivatives; its eigenvalues are curvatures |
 | \\(\\eta < 2 / \\lambda\_{\\max}\\) | limit of the learning rate in a bowl |

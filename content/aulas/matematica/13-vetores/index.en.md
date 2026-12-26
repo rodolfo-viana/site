@@ -181,7 +181,7 @@ Stretching the vector stretches the norm with it: \\((6, \\; 8)\\) measures \\(\
 
 The distance between two points is the length of the way from one to the other, \\(\\lVert \\mathbf{q} - \\mathbf{p} \\rVert\\). Between the houses of the two customers, \\(\\lVert (2, \\; -1) \\rVert = \\sqrt{4 + 1} = \\sqrt{5} \\approx 2.24\\) blocks.
 
-The mean squared error is a distance in disguise. With the predictions in a vector \\(\\hat{\\mathbf{y}}\\) and the answers in a vector \\(\\mathbf{y}\\), one component for each example, it is \\(\\frac{1}{n} \\lVert \\hat{\\mathbf{y}} - \\mathbf{y} \\rVert^2\\). Training with MSE brings the point of the predictions closer to the point of the answers.
+The mean squared error is a distance in disguise: its square, divided by \\(n\\). With the predictions in a vector \\(\\hat{\\mathbf{y}}\\) and the answers in a vector \\(\\mathbf{y}\\), one component for each example, it is \\(\\frac{1}{n} \\lVert \\hat{\\mathbf{y}} - \\mathbf{y} \\rVert^2\\). Training with MSE brings the point of the predictions closer to the point of the answers.
 
 ## Other rulers
 
@@ -304,7 +304,7 @@ The function treats the gradients of all the parameters as a single long vector 
 
 The most common mistake is adding lengths. The norm of the sum is not the sum of the norms: \\((3, \\; 0)\\) has length 3, \\((0, \\; 4)\\) has length 4, and the sum of the two, \\((3, \\; 4)\\), has length 5, not 7. The straight line is never longer than the route with a stop, so \\(\\lVert \\mathbf{a} + \\mathbf{b} \\rVert \\le \\lVert \\mathbf{a} \\rVert + \\lVert \\mathbf{b} \\rVert\\), and the two sides are equal only when the two arrows point the same way.
 
-The second is mixing up the norm and its square. For \\(\\mathbf{w} = (3, \\; -1, \\; 2)\\), \\(\\lVert \\mathbf{w} \\rVert^2 = 14\\) and \\(\\lVert \\mathbf{w} \\rVert = \\sqrt{14} \\approx 3.74\\). In \\(\\lVert \\mathbf{w} \\rVert\_2^2\\), the 2 at the bottom says which ruler it is and the one at the top is an exponent.
+The second is mixing up the norm and its square. For \\(\\mathbf{w} = (3, \\; -1, \\; 2)\\), \\(\\lVert \\mathbf{w} \\rVert^2 = 14\\) and \\(\\lVert \\mathbf{w} \\rVert = \\sqrt{14} \\approx 3.74\\). In \\(\\lVert \\mathbf{w} \\rVert\_2^2\\), the 2 at the bottom says which ruler it is and the one at the top is an exponent. The square does not even behave like a distance. From point 0 to point 2, the distance is 2, and its square is 4. With a stop at 1, the squares of the two stretches add up to \\(1 + 1 = 2\\), and no trip gets shorter because of a stop. The MSE is made of these squares. If you want a distance, take the root, as in the RMSE of lesson 3.
 
 The last is forgetting what normalization erases. Once divided by their norms, \\((3, \\; 4)\\) and \\((30, \\; 40)\\) are the same vector. Sometimes that is what you want. Other times the size was the information.
 
@@ -385,7 +385,7 @@ If the triangle with sides 4, 5 and 6 had a right corner, the hypotenuse would b
 The norm of the gradient is \\(\\sqrt{4 + 1 + 4} = 3\\), and the step measures \\(0.1 \\cdot 3 = 0.3\\).
 {% end %}
 
-**7.** Apply gradient clipping with a limit of 1 to the gradients \\((-12, \\; 5)\\) and \\((0.3, \\; -0.4)\\). With that limit and \\(\\eta = 0.01\\), what is the largest step training can take?
+**7.** Apply gradient clipping with a limit of 1 to the gradients \\((-12, \\; 5)\\) and \\((0.3, \\; -0.4)\\). With that limit and \\(\\eta = 0.01\\), what is the largest step the gradient descent of lesson 10 can take?
 
 {% solution() %}
 The norm of \\((-12, \\; 5)\\) is \\(\\sqrt{144 + 25} = 13\\), larger than 1. The factor is \\(1/13\\), and the gradient becomes \\((-12/13, \\; 5/13) \\approx (-0.923, \\; 0.385)\\), of norm 1.

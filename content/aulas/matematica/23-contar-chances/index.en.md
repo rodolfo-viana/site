@@ -104,7 +104,7 @@ Now group the cells of the table by the value of the sum. The animation does it.
 
 {{ lesson_video(name="dois-dados-en", title="Animation: the 36 combinations of two dice are piled up by their sum", caption="The 36 cells of the table pile up by their sum. The pile of 7 has 6 cells and the pile of 12 has 1.") }}
 
-From 2 to 12, the piles have 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 and 1 cells. Divide each count by 36 and you have the **distribution** of \\(X\\): the probability of each value. It tells how the total probability, which is 1, is distributed among the values. The counts add up to 36, so the probabilities add up to \\(36/36 = 1\\). Every distribution sums to 1, because some value has to come up.
+From 2 to 12, the piles have 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 and 1 cells. Divide each count by 36 and you have the **distribution** of \\(X\\): the probability of each value. It tells how the total probability, which is 1, is distributed among the values. The counts add up to 36, so the probabilities add up to \\(36/36 = 1\\). Every distribution sums to 1, because some value has to come up. (When the values don't fit in a list, like a waiting time, the sum becomes an area. That is the topic of lesson 26.)
 
 Papers write the distribution with a lowercase \\(p\\): \\(p(x)\\) is the probability that the variable equals \\(x\\). Here, \\(p(7) = 6/36\\). "Sums to 1" looks like this, with the summation from lesson 5 running over all the values:
 
@@ -163,7 +163,7 @@ Away from dice, independence is an assumption about the world, and it pays to be
 
 Multiplying many probabilities gives tiny numbers. The chance of ten dice all showing 6 is \\((1/6)^{10}\\), close to 0.0000000165, and the 400-word text of lesson 4 got down to \\(10^{-400}\\), which the computer rounds to zero. The way out was the logarithm, which turns a product into a sum. For the ten dice, \\(10 \\cdot \\ln(1/6) \\approx 10 \\cdot (-1.792) = -17.92\\), a number of ordinary size.
 
-That is why losses add up \\(-\\ln p\\) example by example, as in the cross-entropy of lesson 5. Behind the sum there is a product of probabilities and the assumption that the examples are independent.
+That is why losses add up \\(-\\ln p\\) example by example, as in the cross-entropy of lesson 5. Behind the sum there is a product of probabilities and the assumption that the examples are independent. Among the words of a single sentence the product holds for another reason, without that assumption, and lesson 24 shows which.
 
 ## At least one
 

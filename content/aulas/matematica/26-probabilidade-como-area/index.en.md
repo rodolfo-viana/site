@@ -21,14 +21,14 @@ The bus comes every 10 minutes, and you walk to the stop without checking the sc
 
 What is the chance of waiting exactly 4 minutes? It depends on the clock.
 
-| The clock measures in | Possible waits | Chance of each one |
+| The clock measures in | Possible readings | Chance of each one |
 |---|---|---|
 | whole minutes | 10 | 0.1 |
 | tenths of a minute | 100 | 0.01 |
 | seconds | 600 | about 0.0017 |
 | thousandths of a second | 600,000 | about 0.0000017 |
 
-With every better clock, the chance of one exact value shrinks. A perfect clock would have decimal places without end, and the chance of "exactly 4" would fall below any positive number you care to pick. Only zero is left.
+On the clock that counts minutes, reading 4 means that the wait was between 4 and 5. With every better clock, a reading covers a shorter stretch, and its chance shrinks. A perfect clock would have decimal places without end, and the chance of "exactly 4" would fall below any positive number you care to pick. Only zero is left.
 
 That sounds as if nothing could ever happen, but the trouble was in the question. Try this one: what is the chance of waiting between 4 and 6 minutes? The clock that counts minutes shows 5 from minute 5 until almost 6, so the readings that qualify are 4 and 5: 2 cases out of 10, a chance of 0.2. On the one that counts seconds, they are the readings from 4:00 to 5:59: 120 cases out of 600, a chance of 0.2. The answer does not depend on the clock. The stretch from 4 to 6 takes up 2 of the 10 minutes, and the chance is that fraction.
 
@@ -242,7 +242,7 @@ The function \\(F(x)\\) answers "what is the chance that \\(X\\) stays below \\(
 F(x) = P(X \\leq x)
 \\]
 
-For the delivery, \\(F(x) = x^2\\). For the bus, \\(F(x) = x/10\\), and the chance of waiting up to 4 minutes is 0.4. Every cumulative function goes from 0 up to 1 and never goes down, because no area is lost by moving to the right. For some, like the wait with no ceiling further down, the 1 is only reached in the limit. The density is its slope.
+For the delivery, \\(F(x) = x^2\\) for \\(x\\) from 0 to 1 hour. For the bus, \\(F(x) = x/10\\) for \\(x\\) from 0 to 10 minutes, and the chance of waiting up to 4 minutes is 0.4. Before that stretch the cumulative function is 0, and after it, 1: the chance of waiting up to 12 minutes is 1. Every cumulative function goes from 0 up to 1 and never goes down, because no area is lost by moving to the right. For some, like the wait with no ceiling further down, the 1 is only reached in the limit. The density is its slope.
 
 {{ result_chart(id="acumulada", title="The density and the cumulative function", description="Interactive figure with two plots. In the upper one, the density of the delivery, p(x) = 2x, with the area up to 0.5 hour shaded. In the lower one, the cumulative function x squared, which at 0.5 is 0.25, the shaded area. The slope of the cumulative function at that point is 1, the height of the density.") }}
 

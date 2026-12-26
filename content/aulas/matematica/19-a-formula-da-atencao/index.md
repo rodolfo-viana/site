@@ -200,7 +200,7 @@ for d in [4, 16, 64, 256]:
     print(d, np.sqrt((dots**2).mean()).round(2))
 ```
 
-O programa imprime 2,0 para \\(d = 4\\), depois 4,02, 7,99 e 16,03. Quando \\(d\\) quadruplica, o tamanho dobra: o produto interno cresce como \\(\\sqrt{d}\\). A explicação exata usa a variância e fica para a aula 25. Quando os componentes têm tamanho típico 1, como os da simulação, dividir por \\(\\sqrt{d\_k}\\) devolve as notas ao tamanho típico 1, seja qual for \\(d\_k\\).
+O programa imprime 2,0 para \\(d = 4\\), depois 4,02, 7,99 e 16,03. Quando \\(d\\) quadruplica, o tamanho dobra: o produto interno cresce como \\(\\sqrt{d}\\). A explicação exata usa a variância e fica para a aula 25. Quando os componentes são como os da simulação, sorteados sem ligação entre si, com média zero e tamanho típico 1, dividir por \\(\\sqrt{d\_k}\\) devolve as notas ao tamanho típico 1, seja qual for \\(d\_k\\). Em uma rede treinada ninguém garante isso. Se a query e a key tiverem 1 em todas as posições, a nota é \\(d\_k\\), e depois da divisão ainda é \\(\\sqrt{d\_k}\\). A divisão é uma escolha de escala.
 
 Nota grande atrapalha por causa da softmax, que transforma diferenças grandes em pesos colados em 0 e em 1.
 
@@ -391,13 +391,13 @@ As notas são 0, 1 e 2. As exponenciais são 1, 2,718 e 7,389, com soma 11,107:
 O maior peso subiu de 0,576 para 0,665. Sem a divisão, a softmax concentra mais. Com \\(d\_k = 2\\) a diferença é pequena. Com \\(d\_k = 64\\), é a da figura.
 {% end %}
 
-**4.** a) Se todas as notas de uma linha forem iguais, qual é a saída?  
+**4.** a) Se todas as notas de uma linha forem iguais, qual é a saída? E se todas valerem 1.000?  
 b) E se uma nota for muito maior que as outras?
 
 {% solution() %}
-a) A softmax de notas iguais dá um terço para cada token, e a saída é a média simples dos values, \\((1; \\; 1)\\).
+a) A softmax de notas iguais dá um terço para cada token, e a saída é a média simples dos values, \\((1; \\; 1)\\). Com 1.000 em todas, nada muda: subtraindo 1.000 de cada uma, sobram zeros (aula 6). O que concentra a atenção é a diferença entre as notas, e não o tamanho delas.
 
-b) O peso da nota maior chega perto de 1, e a saída chega perto do value daquele token. Toda linha de pesos fica em algum ponto entre a média simples e a cópia.
+b) O peso da nota maior chega perto de 1, e a saída chega perto do value daquele token. Em qualquer caso, a saída é uma média ponderada dos values, e fica dentro do triângulo de cantos \\((1; \\; 0)\\), \\((0; \\; 1)\\) e \\((2; \\; 2)\\).
 {% end %}
 
 **5.** Com a máscara causal, calcule a saída de "banco" e a de "o".

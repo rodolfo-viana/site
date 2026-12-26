@@ -144,7 +144,7 @@ What you can move are the parentheses:
 
 It makes no difference whether you join the two on the left first or the two on the right, as long as the line stays in the same order. You have already used this, because \\((PR)\\mathbf{x} = P(R\\mathbf{x})\\) was the bakery's calculation.
 
-A consequence for networks follows. Two layers with no activation function compute \\(W\_2(W\_1\\mathbf{x})\\), which equals \\((W\_2 W\_1)\\mathbf{x}\\). The two matrices become one, and the two-layer network does the same as a one-layer network. It is the stacking of lines from lesson 3, now with matrices, and the activation between the layers is there to prevent that merger.
+A consequence for networks follows. Two layers with no activation function compute \\(W\_2(W\_1\\mathbf{x})\\), which equals \\((W\_2 W\_1)\\mathbf{x}\\). The two matrices become one, and the two-layer network does the same as a one-layer network. The bias doesn't save it: \\(W\_2(W\_1\\mathbf{x} + \\mathbf{b}\_1) + \\mathbf{b}\_2 = (W\_2 W\_1)\\mathbf{x} + (W\_2\\mathbf{b}\_1 + \\mathbf{b}\_2)\\), which is still one matrix and one bias. It is the stacking of lines from lesson 3, now with matrices, and the activation between the layers is there to prevent that merger.
 
 ## The parentheses change the cost
 
@@ -268,10 +268,18 @@ pred = np.array([2.0, 4.0, 6.0])       # shape (3,)
 y = np.array([[1.0], [4.0], [7.0]])    # shape (3, 1)
 print((pred - y).shape)                # (3, 3)
 print(((pred - y) ** 2).mean())        # 8.666666666666666
-print(((pred - y[:, 0]) ** 2).mean())  # 0.6666666666666666
 ```
 
-The errors are 1, 0 and −1, and the right MSE is \\(\\frac{1 + 0 + 1}{3} \\approx 0.67\\), the one in the last line. The line before it computed 8.67 without complaining. The `y[:, 0]` takes the column as a `(3,)` vector, and then both sides have the same shape.
+The errors are 1, 0 and −1, and the right MSE is \\(\\frac{1 + 0 + 1}{3} \\approx 0.67\\). The program computed 8.67 without complaining. Before opening the solution, try to fix the last line with this lesson's `.T`.
+
+{% solution() %}
+With `.T`, the column lies down and becomes a row, of shape `(1, 3)`, and each prediction meets its own answer. Another way, a very common one, is `y[:, 0]`: all the rows, only column 0. The result is a `(3,)` vector, like `pred`:
+
+```python
+print(((pred - y.T) ** 2).mean())      # 0.6666666666666666
+print(((pred - y[:, 0]) ** 2).mean())  # 0.6666666666666666
+```
+{% end %}
 
 Shapes can also have three sizes. A batch of 32 sentences, with 10 words in each and 768 numbers per word, has shape `(32, 10, 768)`, a stack of 32 matrices of shape \\(10 \\times 768\\). The `@` works on the last two sizes and treats the earlier ones as a stack:
 

@@ -187,9 +187,11 @@ A norma do gradiente é 5 e não depende do passo. O comprimento do passo foi co
 
 {{ result_chart(id="direcao", title="A subida prevista em cada direção do passo", description="Figura interativa: o gradiente (3; 4) e um passo de comprimento 1 que gira. Com o passo (1; 0), a 53,13° do gradiente, a subida prevista é 3 = 5 · cos 53,13°. A curva da subida em função da direção tem o ponto mais alto, 5, na direção do gradiente.") }}
 
-A mesma linha explica o resto da tabela. Com \\(\\theta = 90°\\), o cosseno é 0: quem anda em ângulo reto com o gradiente fica na curva de nível. Com \\(\\theta = 180°\\), o cosseno é −1 e a função cai 5, a descida mais íngreme possível. É por isso que gradient descent subtrai o gradiente em vez de procurar outra direção. E a subida na melhor direção é a própria norma \\(\\lVert \\mathbf{g} \\rVert\\), o que explica a flecha comprida onde as curvas de nível estão apertadas.
+A mesma linha explica o resto da tabela. Com \\(\\theta = 90°\\), o cosseno é 0: quem dá um passo pequeno em ângulo reto com o gradiente segue a curva de nível. Com \\(\\theta = 180°\\), o cosseno é −1 e a função cai 5, a descida mais íngreme possível. É por isso que gradient descent subtrai o gradiente em vez de procurar outra direção. E a subida na melhor direção é a própria norma \\(\\lVert \\mathbf{g} \\rVert\\), o que explica a flecha comprida onde as curvas de nível estão apertadas.
 
 Nada na conta dependeu de haver duas componentes. Com os milhões de parâmetros de uma rede, a demonstração é a mesma. Continua valendo o aviso da aula 11: a previsão \\(\\mathbf{g} \\cdot \\mathbf{d}\\) serve para passos pequenos.
+
+Dá para ver o erro em números. Em \\(x^2 + y^2\\), no ponto \\((1; \\; 0)\\), o gradiente é \\((2; \\; 0)\\), e o passo \\((0; \\; 0{,}1)\\) faz ângulo reto com ele. A subida prevista é 0, mas a altura vai de 1 a \\(1 + 0{,}1^2 = 1{,}01\\). Com o passo \\((0; \\; 1)\\), dez vezes maior, ela vai a 2, e o erro é cem vezes maior. A curva de nível ali é um círculo: ela entorta, e o passo segue reto.
 
 # O cosseno de uma diferença
 
@@ -268,7 +270,7 @@ for d in [2, 10, 100, 1000]:
 # 1000 0.026
 ```
 
-Com duas componentes, sai qualquer ângulo. Com mil, o cosseno típico é 0,026, um ângulo de 88,5°, e o maior dos mil sorteios foi 0,12. Duas direções tiradas ao acaso em dimensão alta são quase ortogonais. Por isso cabe tanta coisa em um espaço desses: há muito mais direções quase ortogonais entre si do que componentes. E por isso um cosseno de 0,3 entre dois embeddings de 768 componentes não sai por acaso. Embeddings de verdade não são sorteados, e em muitos modelos até textos sem relação têm cosseno bem acima de zero. O que conta é a comparação com os outros pares do mesmo modelo. A queda tem ritmo: quando \\(d\\) é multiplicado por 100, o cosseno típico é dividido por 10, como de 0,26 para 0,026. A aula 25 mostra que o produto interno de vetores sorteados cresce como \\(\\sqrt{d}\\). As duas normas multiplicadas crescem como \\(d\\), e a divisão de um pelo outro cai como \\(1/\\sqrt{d}\\).
+Com duas componentes, sai qualquer ângulo. Com mil, o tamanho típico do cosseno é 0,026, um ângulo de 88,5° ou de 91,5°, e o maior dos mil sorteios foi 0,12. Duas direções tiradas ao acaso em dimensão alta são quase ortogonais. Por isso cabe tanta coisa em um espaço desses: há muito mais direções quase ortogonais entre si do que componentes. Dois vetores de 768 componentes sorteados assim quase nunca chegam a um cosseno de 0,3. Mas isso não basta para julgar um 0,3 entre dois embeddings. Eles não são sorteados, e em muitos modelos até textos sem relação têm cosseno bem acima de zero. O que conta é a comparação com os outros pares do mesmo modelo. A queda tem ritmo: quando \\(d\\) é multiplicado por 100, o cosseno típico é dividido por 10, como de 0,26 para 0,026. A aula 25 mostra que o produto interno de vetores sorteados cresce como \\(\\sqrt{d}\\). As duas normas multiplicadas crescem como \\(d\\), e a divisão de um pelo outro cai como \\(1/\\sqrt{d}\\).
 
 # Onde as pessoas tropeçam
 
@@ -314,10 +316,10 @@ O produto interno é \\(3 + 2 = 5\\). As normas são \\(\\sqrt{10}\\) e \\(\\sqr
 \\(\\mathbf{a} \\cdot \\mathbf{b} = 8 + 12 = 20\\) e \\(\\lVert \\mathbf{b} \\rVert = 5\\), então a sombra mede \\(20/5 = 4\\). O vetor é \\(\\frac{20}{25} (4; \\; 3) = (3{,}2; \\; 2{,}4)\\). A sobra é \\((2; \\; 4) - (3{,}2; \\; 2{,}4) = (-1{,}2; \\; 1{,}6)\\), e \\(4 \\cdot (-1{,}2) + 3 \\cdot 1{,}6 = 0\\).
 {% end %}
 
-**4.** Em certo ponto, o gradiente de uma loss é \\(\\mathbf{g} = (-6; \\; 8)\\). Para um passo de comprimento 1, qual direção faz a loss cair mais, e quanto ela cai? Dê uma direção em que a loss não muda.
+**4.** Em certo ponto, o gradiente de uma loss é \\(\\mathbf{g} = (-6; \\; 8)\\). Para um passo de comprimento 1, qual direção faz a loss cair mais, e quanto ela cai? Dê uma direção em que a mudança prevista é zero.
 
 {% solution() %}
-A norma é \\(\\sqrt{36 + 64} = 10\\). A loss sobe mais na direção \\(\\mathbf{g}/10 = (-0{,}6; \\; 0{,}8)\\) e cai mais na oposta, \\((0{,}6; \\; -0{,}8)\\), onde a queda prevista é 10. Ela não muda em ângulo reto com o gradiente, por exemplo em \\((0{,}8; \\; 0{,}6)\\): \\(-4{,}8 + 4{,}8 = 0\\).
+A norma é \\(\\sqrt{36 + 64} = 10\\). A loss sobe mais na direção \\(\\mathbf{g}/10 = (-0{,}6; \\; 0{,}8)\\) e cai mais na oposta, \\((0{,}6; \\; -0{,}8)\\), onde a queda prevista é 10. A mudança prevista é zero em ângulo reto com o gradiente, por exemplo em \\((0{,}8; \\; 0{,}6)\\): \\(-4{,}8 + 4{,}8 = 0\\). A mudança de verdade pode não ser zero, porque a previsão só vale para passos pequenos.
 {% end %}
 
 **5.** Três embeddings inventados: \\(\\mathbf{p} = (1; \\; 2)\\), \\(\\mathbf{q} = (3; \\; 6)\\) e \\(\\mathbf{r} = (2; \\; 1)\\). Qual dos dois últimos é mais parecido com \\(\\mathbf{p}\\) segundo o produto interno, a similaridade do cosseno e a distância?

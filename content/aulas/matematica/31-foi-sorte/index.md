@@ -159,7 +159,7 @@ p = \\frac{118}{252} \\approx 0{,}47
 
 Agora escolha "Com par" e embaralhe de novo. As trocas acontecem só dentro de cada seed, as diferenças não passam de ±0,5, e o que aconteceu fica na ponta. É o teste dos 32 padrões visto de outro jeito.
 
-Os mesmos dez números dão 0,47 em um teste e 0,0625 no outro. Sem os pares, a diferença de 0,5 compete com a variação de um seed para outro, que tem desvio padrão perto de 1 ponto. Com os pares, a parte comum sai na subtração e sobra a variação das cinco diferenças, com desvio padrão de 0,29.
+Os mesmos dez números dão 0,47 em um teste e 0,0625 no outro. Sem os pares, a diferença de 0,5 compete com a variação de um seed para outro, que tem desvio padrão perto de 1 ponto. Com os pares, a parte comum sai na subtração e sobra a variação das cinco diferenças, com desvio padrão de 0,29. As rodadas vieram em pares, então o teste deste experimento é o segundo. O 0,47 só mostra o que se perde ao ignorar os pares.
 
 Isso só funciona quando há algo em comum. Se o seed sorteasse apenas os pesos iniciais de duas arquiteturas diferentes, cada modelo teria a própria sorte, as rodadas de mesmo seed não andariam juntas, e parear não ajudaria. E os pares têm de estar definidos antes de você olhar os resultados.
 
@@ -236,6 +236,8 @@ O remédio mais simples é a **correção de Bonferroni**: com \\(m\\) testes, e
 
 Com centenas de testes, Bonferroni fica severo demais. A alternativa é controlar a **taxa de falsas descobertas** (FDR, de false discovery rate). Em vez de evitar qualquer alarme falso, aceita-se que uma fração pequena dos resultados declarados significativos, 5% em média por exemplo, seja falsa. O procedimento usual é o de Benjamini e Hochberg (1995, "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing", Journal of the Royal Statistical Society: Series B).
 
+Toda essa conta supõe testes que dão alarme falso 5% das vezes. A troca de sinais bilateral com cinco seeds nunca chega a 0,05. Com ela, a chance de alarme falso nos vinte datasets é zero. A de notar uma melhora de verdade também é: um teste que nunca acusa nada não serve de garantia.
+
 # O melhor seed e o melhor checkpoint
 
 Comparações múltiplas também acontecem sem nenhum teste no papel.
@@ -277,7 +279,7 @@ O último é errar a unidade. Com cinco seeds e 10.000 exemplos de teste, é ten
 | poder | probabilidade de rejeitar \\(H\_0\\) quando a diferença existe |
 | teste t pareado | média das diferenças dividida pelo erro padrão, comparada com a t de Student |
 | tamanho do efeito | quanto mudou, na unidade do problema, acompanhado de intervalo |
-| comparações múltiplas | com 20 testes sem efeito, 64% de chance de algum alarme falso |
+| comparações múltiplas | com 20 testes independentes, a 5% cada, e nenhum efeito, 64% de chance de algum alarme falso |
 | Bonferroni, FDR | exigir \\(p \\le \\alpha/m\\); ou limitar a fração de falsos entre os significativos |
 | confundidor | outra explicação para a diferença, como mais ajuste ou vazamento |
 
@@ -364,9 +366,9 @@ O zero está dentro, por pouco, e o teste t não rejeita a hipótese nula. Mas 0
 **8.** Um paper compara um modelo novo com um baseline, o modelo de referência, em 12 datasets e destaca três vitórias com \\(p < 0{,}05\\): os valores-p são 0,04, 0,03 e 0,001. O checkpoint do modelo novo foi escolhido pela acurácia no teste, e os números do baseline foram copiados do paper original. Aponte os problemas e diga quais vitórias sobrevivem a Bonferroni.
 
 {% solution() %}
-Comparações múltiplas: com 12 testes e nenhuma diferença real, a chance de pelo menos um \\(p < 0{,}05\\) é \\(1 - 0{,}95^{12} \\approx 0{,}46\\). O limiar de Bonferroni é \\(0{,}05/12 \\approx 0{,}0042\\), e só a vitória com \\(p = 0{,}001\\) sobrevive.
+Comparações múltiplas: com 12 testes independentes, a 5% cada, e nenhuma diferença real, a chance de pelo menos um \\(p < 0{,}05\\) é \\(1 - 0{,}95^{12} \\approx 0{,}46\\). O limiar de Bonferroni é \\(0{,}05/12 \\approx 0{,}0042\\), e só a vitória com \\(p = 0{,}001\\) sobrevive.
 
-Seleção no teste: o checkpoint escolhido pelo teste carrega a sorte do teste, o que infla os números do modelo novo.
+Seleção no teste: o checkpoint escolhido pelo teste carrega a sorte do teste, o que infla os números do modelo novo. Os valores-p saem desses números, então nem o 0,001 é confiável, embora passe na conta de Bonferroni.
 
-Confundidores: os números do baseline vêm de outro experimento, com outro pré-processamento e outro orçamento de ajuste. A comparação justa roda os dois modelos no mesmo código, com os mesmos seeds e o mesmo esforço de ajuste.
+Confundidores: os números do baseline vêm de outro experimento, talvez com outro pré-processamento e outro orçamento de ajuste. A comparação justa roda os dois modelos no mesmo código, com os mesmos seeds e o mesmo esforço de ajuste.
 {% end %}

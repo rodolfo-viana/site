@@ -398,14 +398,14 @@ In the second one, each term is a square with a function inside:
 It makes sense. The sum is 1 for any angle, and a function that does not change has a derivative of zero.
 {% end %}
 
-**7.** With \\(d = 4\\), compute the positional encoding of position 44, to three decimal places. Compare it with the one for position 0. Which hand tells the two apart?
+**7.** With \\(d = 4\\), compute the positional encoding of position 44, to three decimal places. Compare it with the one for position 0. Which hand tells the two apart better?
 
 {% solution() %}
 \\[
 PE(44) = (\\sin 44, \\; \\cos 44, \\; \\sin 0.44, \\; \\cos 0.44) \\approx (0.018, \\; 1.000, \\; 0.426, \\; 0.905)
 \\]
 
-The one for position 0 is \\((0, \\; 1, \\; 0, \\; 1)\\). The first two components nearly coincide, because \\(44 \\approx 7 \\cdot 2\\pi = 43.98\\): the fast hand made seven turns and stopped where it had started. What tells the positions apart is the slow hand, which has turned 0.44 radians.
+The one for position 0 is \\((0, \\; 1, \\; 0, \\; 1)\\). The first two components nearly coincide, because \\(44 \\approx 7 \\cdot 2\\pi = 43.98\\): the fast hand made seven turns and stopped almost where it had started. What tells the positions apart well is the slow hand, which has turned 0.44 radians.
 {% end %}
 
 **8.** Consider only the fast hand, which gives the pair \\((\\sin p, \\; \\cos p)\\) for position \\(p\\). Compute \\(\\sin p \\sin q + \\cos p \\cos q\\) for positions 5 and 3, and then for 12 and 10. What does the formula for the cosine of a difference say about the two results?

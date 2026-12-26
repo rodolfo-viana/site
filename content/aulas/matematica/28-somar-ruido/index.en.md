@@ -253,11 +253,11 @@ The image at step \\(t\\) is the original multiplied by \\(\\sqrt{\\bar{\\alpha}
 | signal, \\(\\sqrt{\\bar{\\alpha}\_t}\\) | 1.000 | 0.947 | 0.724 | 0.280 | 0.006 |
 | noise, \\(\\sqrt{1 - \\bar{\\alpha}\_t}\\) | 0.010 | 0.321 | 0.690 | 0.960 | 1.000 |
 
-At step 1,000, 0.6% of the image is left, under noise of standard deviation 1. Whatever the photo, \\(\\mathbf{x}\_{1000}\\) is in practice a draw from \\(\\mathcal{N}(\\mathbf{0}, I)\\).
+At step 1,000, each pixel of the image comes in multiplied by 0.006, under noise of standard deviation 1. Whatever the photo, \\(\\mathbf{x}\_{1000}\\) is in practice a draw from \\(\\mathcal{N}(\\mathbf{0}, I)\\).
 
-{{ result_chart(id="difusao", title="A small image along the steps", description="Interactive figure: a 16 by 16 pixel drawing of the Moon gets noise according to the step t. At step 250 of 1,000, the signal is 0.72 and the noise 0.69, and the Moon can still be made out. A marked pixel, which was 1 and got epsilon −0.5, is now 0.38. At step 1,000 there is only noise.") }}
+{{ result_chart(id="difusao", title="A small image along the steps", description="Interactive figure: a 16 by 16 pixel drawing of the Moon gets noise according to the step t. At step 250 of 1,000, the signal is 0.724 and the noise 0.69, and the Moon can still be made out. A marked pixel, which was 1 and got epsilon −0.5, is now 0.38. At step 1,000 there is only noise.") }}
 
-The figure uses the jump formula, with one fixed \\(\\varepsilon\\) for each pixel. The marked pixel was 1 and got \\(\\varepsilon = -0.5\\). At step 250, it is \\(0.724 \\cdot 1 + 0.690 \\cdot (-0.5) \\approx 0.38\\). Move the control: at 100 the Moon is almost whole, at 250 you can still make it out, near 500 only someone who knows where it was can see it, and at the end nothing is left. To paint, the figure clips the values at −1 and 1, as is done when saving an image.
+The figure uses the jump formula and keeps the \\(\\varepsilon\\) of each pixel at every step, so that you can compare. Going from one step to the next, new noise would come in each time. The marked pixel was 1 and got \\(\\varepsilon = -0.5\\). At step 250, it is \\(0.724 \\cdot 1 + 0.690 \\cdot (-0.5) \\approx 0.38\\). Move the control: at 100 the Moon is almost whole, at 250 you can still make it out, near 500 only someone who knows where it was can see it, and at the end nothing is left. To paint, the figure clips the values at −1 and 1, as is done when saving an image.
 
 {{ lesson_video(name="dado-vira-ruido-en", title="Animation: points that draw a crescent moon turn into a round cloud of noise while the step goes from 0 to 1,000", caption="Each point is a piece of data with two numbers, and all of them move by the jump formula. The signal bar shrinks, the noise bar grows, and the squares of the two always add up to 1. The dashed circle has radius 2. At the end, the cloud is that of N(0, I), and the shape it started with left no trace.") }}
 
@@ -276,6 +276,8 @@ L(\\theta) = \\mathbb{E}\_{t, \\, \\mathbf{x}\_0, \\, \\boldsymbol{\\varepsilon}
 - The \\(\\mathbb{E}\\) with three names under it is the mean over three draws: a step \\(t\\) from 1 to \\(T\\), all equally likely, an image \\(\\mathbf{x}\_0\\) from the training set and a noise \\(\\boldsymbol{\\varepsilon}\\).
 
 One training step goes like this: take a photo, draw \\(t\\), draw \\(\\boldsymbol{\\varepsilon}\\), build \\(\\mathbf{x}\_t\\) with the jump formula, ask the network for its guess, compute the squared error and follow the gradient downhill (lesson 11). In a two-pixel image, if the noise was \\((1, \\; -2)\\) and the guess was \\((0.5, \\; -1)\\), the difference is \\((0.5, \\; -1)\\) and the loss of this example is \\(0.25 + 1 = 1.25\\).
+
+The guess cannot always be right. Different photos, each with its own noise, can give the same noisy image, and the network only sees the result. With the squared error, the best guess is the mean of the noises that are possible for that \\(\\mathbf{x}\_t\\), weighted by the chance of each one. That is why the loss doesn't reach zero even with a perfect network.
 
 ## The way back
 

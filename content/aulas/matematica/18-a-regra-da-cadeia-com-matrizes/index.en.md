@@ -225,7 +225,7 @@ The bias is simpler. The \\(b\_i\\) appears only in \\(z\_i\\), added, with deri
 
 # Backpropagation in four lines
 
-Put the pieces together in a network with two layers, \\(\\mathbf{z}\_1 = W\_1\\mathbf{x} + \\mathbf{b}\_1\\), \\(\\mathbf{h} = f(\\mathbf{z}\_1)\\) and \\(\\mathbf{z}\_2 = W\_2\\mathbf{h} + \\mathbf{b}\_2\\), with any activation \\(f\\) and the loss computed from \\(\\mathbf{z}\_2\\):
+Put the pieces together in a network with two layers, \\(\\mathbf{z}\_1 = W\_1\\mathbf{x} + \\mathbf{b}\_1\\), \\(\\mathbf{h} = f(\\mathbf{z}\_1)\\) and \\(\\mathbf{z}\_2 = W\_2\\mathbf{h} + \\mathbf{b}\_2\\), with an activation \\(f\\) that acts elementwise and the loss computed from \\(\\mathbf{z}\_2\\):
 
 \\[
 \\begin{aligned}
@@ -245,6 +245,10 @@ In this lesson's network, the second layer is the output neuron, with \\(W\_2 = 
 In example 2, the first neuron receives −1 and the ReLU zeroes it. On the way back, the derivative 0 zeroes its \\(\\delta\\), and the first row of the gradient of \\(W\\) is all zeros. The weights of that neuron learn nothing from this example.
 
 Applied to the network of lesson 12, the same four lines return the −4, −8, −24 and 8 computed there node by node.
+
+The \\(\\odot\\) only works for activations that act element by element. With one that mixes the positions, like the softmax, the whole Jacobian \\(J\\) comes in, transposed: \\(\\boldsymbol{\\delta}\_1 = J^{\\top}(W\_2^{\\top}\\boldsymbol{\\delta}\_2)\\). A small case shows the difference. With scores \\((0, \\; 0)\\), the softmax gives \\((0.5, \\; 0.5)\\), and by the derivatives of lesson 12 the Jacobian has \\(0.5 \\cdot 0.5 = 0.25\\) on the diagonal and \\(-0.5 \\cdot 0.5 = -0.25\\) off it. If \\(W\_2^{\\top}\\boldsymbol{\\delta}\_2\\) is \\((-2, \\; 0)\\), the right calculation gives \\((-0.5, \\; 0.5)\\). The \\(\\odot\\) would use only the diagonal and give \\((-0.5, \\; 0)\\), as if the second score had no effect on the loss.
+
+At the output with cross-entropy, this calculation is already done. If the first class is the correct one, the derivative of the loss at the probabilities is \\((-1/0.5, \\; 0) = (-2, \\; 0)\\), and the \\((-0.5, \\; 0.5)\\) that comes out of the Jacobian is the \\(\\mathbf{p} - \\mathbf{y}\\) of lesson 12. If you start the way back from \\(\\mathbf{p} - \\mathbf{y}\\), you don't multiply by the Jacobian again.
 
 # With a batch
 
@@ -439,6 +443,8 @@ With softmax and cross-entropy, \\(\\boldsymbol{\\delta} = \\mathbf{p} - \\mathb
 \\]
 
 Each row of the gradient is a multiple of \\(\\mathbf{x}\\). Gradient descent subtracts \\(\\eta\\) times this table, and the row of the right class gains \\(0.295 \\, \\eta \\, \\mathbf{x}\\). It becomes more aligned with the input, and the score of the right class goes up. The other two rows lose a little of \\(\\mathbf{x}\\).
+
+Since each class has its own row of weights, the scores obey the push of lesson 12. Their change is \\(-\\eta \\, \\boldsymbol{\\delta}\\mathbf{x}^{\\top}\\mathbf{x}\\), and \\(\\mathbf{x}^{\\top}\\mathbf{x} = 1 + 4 = 5\\). That gives \\(-5\\eta \\, \\boldsymbol{\\delta} = \\eta \\, (1.475, \\; -1.295, \\; -0.175)\\): the right score goes up, and the other two go down.
 {% end %}
 
 **6.** Swap the ReLU of the lesson's network for the sigmoid, set the bias to zero and use the input \\(\\mathbf{x} = (0, \\; 0)\\), with answer \\(y = 0.5\\). Compute the forward pass, the \\(\\boldsymbol{\\delta}\\) of the layer and the gradients of \\(W\\) and of \\(\\mathbf{b}\\). What does the layer learn from this example?

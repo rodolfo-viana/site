@@ -231,9 +231,11 @@ A calculation of this size ends in a subtraction: **probability minus answer**. 
 
 {{ result_chart(id="gradiente", title="The gradient of the loss at each score", description="Interactive figure: three adjustable scores, the correct class and the gradient of the cross-entropy at each score, equal to the probability minus the answer. With scores 2, 1 and −1 and cat as the correct answer, the gradient is −0.295, 0.259 and 0.035.") }}
 
-If the correct class is cat, the gradient is \\((0.705 - 1, \\; 0.259, \\; 0.035) = (-0.295, \\; 0.259, \\; 0.035)\\). Gradient descent walks against it. The cat's score goes up, the other two go down, as lesson 6 said they would, and each one moves in proportion to its own error. When the model gives almost 100% to the correct answer, the gradient gets close to zero and there is nothing left to correct.
+If the correct class is cat, the gradient is \\((0.705 - 1, \\; 0.259, \\; 0.035) = (-0.295, \\; 0.259, \\; 0.035)\\). Gradient descent walks against it: it pushes the cat's score up and the other two down, as lesson 6 said it would, each one in proportion to its own error. When the model gives almost 100% to the correct answer, the gradient gets close to zero and there is nothing left to correct.
 
-This \\(p - y\\) is the starting point of backpropagation in almost every classifier and in every language model trained to predict the next word. From there backward, it is the chain rule, layer by layer.
+The push is not a guarantee, because training changes the weights, and a single weight can enter several scores. Here is a case where one of the scores does not obey. There are two classes, the first is the correct one, and the scores \\(2w\\) and \\(w\\) come from the same weight. At \\(w = 0\\), both scores are 0, the softmax gives 0.5 to each class, and the gradient on the scores is \\((-0.5, \\; 0.5)\\): raise the first, lower the second. The weight gets the sum of the two paths, \\(2 \\cdot (-0.5) + 1 \\cdot 0.5 = -0.5\\). A step with \\(\\eta = 0.2\\) takes the weight from 0 to 0.1, and the scores go to 0.2 and 0.1. Both went up, the second against the push, and the loss still dropped, from 0.693 to 0.644, because the first one pulled ahead of the second. In exercise 5 of lesson 18 each class has its own weights, and there the scores do obey.
+
+The \\(p - y\\) is the starting point of backpropagation in almost every classifier and in every language model trained to predict the next word. From there backward, it is the chain rule, layer by layer.
 
 # What is still missing
 
@@ -326,14 +328,14 @@ The value that goes into the first ReLU is \\(1 \\cdot 0.5 - 1 = -0.5\\), negati
 The derivative of the loss with respect to \\(w\_1\\) is a product that contains this 0, so it is 0. This example teaches \\(w\_1\\) nothing.
 {% end %}
 
-**7.** A model with three classes gives probabilities \\((0.2, \\; 0.5, \\; 0.3)\\), and the correct answer is the third. Write the gradient of the cross-entropy with respect to the scores. Which scores will go up?
+**7.** A model with three classes gives probabilities \\((0.2, \\; 0.5, \\; 0.3)\\), and the correct answer is the third. Write the gradient of the cross-entropy with respect to the scores. If the scores themselves were the parameters, which ones would go up in one step of gradient descent?
 
 {% solution() %}
 \\[
 p - y = (0.2, \\; 0.5, \\; 0.3 - 1) = (0.2, \\; 0.5, \\; -0.7)
 \\]
 
-The step goes against the gradient, so only the third score goes up. The second is the one that goes down the most, because it stole the most probability.
+The step goes against the gradient, so only the third score would go up. The second is the one that would go down the most, because it stole the most probability.
 {% end %}
 
 **8.** Show that the gradient \\(p - y\\) always adds up to zero. What does this have to do with the fact that adding the same number to all the scores doesn't change the softmax?

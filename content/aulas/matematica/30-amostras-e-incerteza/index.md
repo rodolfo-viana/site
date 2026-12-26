@@ -123,7 +123,7 @@ Duas leituras erradas são tentadoras.
 
 A primeira: "há 95% de probabilidade de \\(p\\) estar entre 0,801 e 0,899". Nesta conta, \\(p\\) é um número fixo, e quem varia de amostra para amostra é o intervalo. Depois de calculado, ele contém \\(p\\) ou não contém, como cada traço da figura. Para pôr probabilidade em cima de \\(p\\) é preciso um prior e a conta de Bayes da aula 29. O resultado dessa outra conta se chama intervalo de credibilidade e responde a outra pergunta, mesmo quando os números saem parecidos.
 
-A segunda: "se eu testar em outros 200 exemplos, há 95% de chance de a nova acurácia cair neste intervalo". O intervalo fala de \\(p\\). A nova acurácia traz o sorteio dela por cima, e a chance fica, em média, perto de 83%.
+A segunda: "se eu testar em outros 200 exemplos, há 95% de chance de a nova acurácia cair neste intervalo". O intervalo fala de \\(p\\). A nova acurácia traz o sorteio dela por cima. Repetindo muitas vezes o sorteio de duas amostras de 200, o intervalo feito com a primeira contém a acurácia da segunda em cerca de 83% das vezes.
 
 A receita também só entrega o que promete sob condições:
 
@@ -231,7 +231,7 @@ O ideal seria sortear novas amostras da população, como a primeira figura fazi
 1. Sorteie 200 exemplos dentre os seus 200, com reposição: o mesmo exemplo pode sair mais de uma vez.
 2. Calcule a métrica nessa reamostragem.
 3. Repita umas mil vezes ou mais.
-4. O desvio padrão das mil métricas estima o erro padrão. Descartando os 2,5% menores e os 2,5% maiores, o que sobra é um intervalo de 95%.
+4. O desvio padrão das mil métricas estima o erro padrão. Descartando os 2,5% menores e os 2,5% maiores, o que sobra é um intervalo aproximado de 95%.
 
 {{ result_chart(id="bootstrap", title="Reamostrar os mesmos 200 exemplos", description="Figura interativa: uma grade com os 200 exemplos do teste, 170 certos e 30 errados, e o histograma das acurácias das reamostragens. Na primeira reamostragem, 74 exemplos ficam de fora, 55 entram mais de uma vez e a acurácia é 0,855. Depois de 1.001 reamostragens, o desvio padrão das acurácias é 0,0253 e os 95% do meio vão de 0,80 a 0,895.") }}
 
@@ -246,9 +246,9 @@ print(means.std())                        # 0.0252...
 print(np.percentile(means, [2.5, 97.5]))  # [0.8 0.9]
 ```
 
-Troque `.mean()` pela métrica que quiser, e o resto fica igual.
+Troque `.mean()` por outra métrica, e o roteiro é o mesmo, com dois cuidados. Se a métrica usa a resposta certa e a previsão, como a precision da aula 24, sorteie os índices dos exemplos, `i = rng.integers(0, 200, size=200)`, e calcule com `y[i]` e `pred[i]`, para cada resposta continuar ao lado da sua previsão. E, para comparar dois modelos no mesmo teste, use nos dois o mesmo `i`.
 
-O bootstrap herda os defeitos da amostra. Com os cinco seeds ele daria de 84,4 a 85,7, mais estreito que o intervalo do t, porque cinco números mostram pouco da população de onde vieram. E se os exemplos vêm em grupos, como várias frases do mesmo documento, sorteie documentos inteiros. Sorteando frase por frase, o intervalo sai estreito demais.
+O bootstrap herda os defeitos da amostra. Com os cinco seeds ele daria de 84,4 a 85,7, mais estreito que o intervalo do t, porque cinco números mostram pouco da população de onde vieram. Com 200 acertos em 200, toda reamostragem dá 1, e o intervalo vai de 1 a 1, como se não houvesse dúvida. E se os exemplos vêm em grupos, como várias frases do mesmo documento, sorteie documentos inteiros. Sorteando frase por frase, o intervalo sai estreito demais.
 
 # Monte Carlo e o mini-batch
 

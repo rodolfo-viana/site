@@ -200,7 +200,7 @@ for d in [4, 16, 64, 256]:
     print(d, np.sqrt((dots**2).mean()).round(2))
 ```
 
-The program prints 2.0 for \\(d = 4\\), then 4.02, 7.99 and 16.03. When \\(d\\) quadruples, the size doubles: the dot product grows like \\(\\sqrt{d}\\). The exact explanation uses the variance and is left for lesson 25. When the components have a typical size of 1, like those in the simulation, dividing by \\(\\sqrt{d\_k}\\) brings the scores back to a typical size of 1, whatever \\(d\_k\\) is.
+The program prints 2.0 for \\(d = 4\\), then 4.02, 7.99 and 16.03. When \\(d\\) quadruples, the size doubles: the dot product grows like \\(\\sqrt{d}\\). The exact explanation uses the variance and is left for lesson 25. When the components are like those in the simulation, drawn with no link between them, with mean zero and a typical size of 1, dividing by \\(\\sqrt{d\_k}\\) brings the scores back to a typical size of 1, whatever \\(d\_k\\) is. In a trained network nobody guarantees that. If the query and the key have 1 in every position, the score is \\(d\_k\\), and after the division it is still \\(\\sqrt{d\_k}\\). The division is a choice of scale.
 
 Large scores are a problem because of the softmax, which turns large differences into weights stuck at 0 and at 1.
 
@@ -391,13 +391,13 @@ The scores are 0, 1 and 2. The exponentials are 1, 2.718 and 7.389, with sum 11.
 The largest weight went up from 0.576 to 0.665. Without the division, the softmax concentrates more. With \\(d\_k = 2\\) the difference is small. With \\(d\_k = 64\\), it is the one in the figure.
 {% end %}
 
-**4.** a) If all the scores of a row are equal, what is the output?  
+**4.** a) If all the scores of a row are equal, what is the output? And if all of them are 1,000?  
 b) And if one score is much larger than the others?
 
 {% solution() %}
-a) The softmax of equal scores gives one third to each token, and the output is the plain mean of the values, \\((1, \\; 1)\\).
+a) The softmax of equal scores gives one third to each token, and the output is the plain mean of the values, \\((1, \\; 1)\\). With 1,000 in all of them, nothing changes: subtract 1,000 from each and only zeros are left (lesson 6). What concentrates the attention is the difference between the scores, not their size.
 
-b) The weight of the largest score gets close to 1, and the output gets close to the value of that token. Every row of weights sits somewhere between the plain mean and the copy.
+b) The weight of the largest score gets close to 1, and the output gets close to the value of that token. In every case, the output is a weighted mean of the values, and it stays inside the triangle with corners \\((1, \\; 0)\\), \\((0, \\; 1)\\) and \\((2, \\; 2)\\).
 {% end %}
 
 **5.** With the causal mask, calculate the output of "bank" and the output of "the".

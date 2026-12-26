@@ -234,15 +234,20 @@ Não tente entender tudo de uma vez. Siga uma ordem.
 
 **3. Comece pelo pedaço mais de dentro.** \\(y\_{ik} \\ln(\\hat{y}\_{ik})\\) é um 0 ou um 1 multiplicando um logaritmo.
 
-**4. Troque por números pequenos.** Uma foto de cachorro, com as classes gato, cachorro e pato. O modelo respondeu 0,2, 0,7 e 0,1:
+**4. Troque por números pequenos.** Duas fotos, com as classes gato, cachorro e pato. A primeira é de um cachorro, e o modelo respondeu 0,2, 0,7 e 0,1. A segunda é de um pato, e ele respondeu 0,1, 0,3 e 0,6:
 
-| Classe \\(k\\) | \\(y\_{k}\\) | \\(\\hat{y}\_{k}\\) | \\(y\_{k} \\ln(\\hat{y}\_{k})\\) |
-|---|---|---|---|
-| 1, gato | 0 | 0,2 | 0 |
-| 2, cachorro | 1 | 0,7 | −0,357 |
-| 3, pato | 0 | 0,1 | 0 |
+| Foto \\(i\\) | Classe \\(k\\) | \\(y\_{ik}\\) | \\(\\hat{y}\_{ik}\\) | \\(y\_{ik} \\ln(\\hat{y}\_{ik})\\) |
+|---|---|---|---|---|
+| 1 | 1, gato | 0 | 0,2 | 0 |
+| 1 | 2, cachorro | 1 | 0,7 | −0,357 |
+| 1 | 3, pato | 0 | 0,1 | 0 |
+| 2 | 1, gato | 0 | 0,1 | 0 |
+| 2 | 2, cachorro | 0 | 0,3 | 0 |
+| 2 | 3, pato | 1 | 0,6 | −0,511 |
 
-A soma sobre as classes é −0,357. Os zeros apagaram as classes erradas, e sobrou só o logaritmo da probabilidade da resposta certa.
+O somatório de dentro percorre as classes de uma foto. Dá −0,357 na primeira e −0,511 na segunda. Os zeros apagaram as classes erradas, e sobrou só o logaritmo da probabilidade da resposta certa.
+
+O somatório de fora junta as fotos, e o \\(-\\frac{1}{n}\\) troca o sinal e tira a média: \\(L = (0{,}357 + 0{,}511)/2 = 0{,}434\\).
 
 **5. Diga em português.** Com o sinal de menos e a média da frente, a fórmula inteira quer dizer: "a média, entre os exemplos, de menos o log da probabilidade dada à classe certa". É o \\(-\\ln(p)\\) da aula 4, com uma média na frente.
 

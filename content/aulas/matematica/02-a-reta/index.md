@@ -240,7 +240,7 @@ Agora é sua vez de tentar bater os 10.833:
 
 {{ result_chart(id="ajuste", title="Ajuste de uma reta aos aluguéis", description="Figura interativa: seis apartamentos e uma reta com inclinação e intercepto ajustáveis. As linhas tracejadas mostram os erros. A melhor reta tem inclinação 28 e intercepto 460, com média dos erros ao quadrado igual a 7.167.") }}
 
-Se você brincou de verdade, acabou de treinar um modelo à mão. Você mexeu em um parâmetro, viu se o erro caiu, manteve ou desfez a mudança e repetiu. A melhor reta possível é \\(\\hat{y} = 28x + 460\\), com MSE de aproximadamente 7.167 (um erro típico de uns R$ 85). Nenhuma outra chega abaixo disso com esses pontos, e no curso você vai aprender a encontrá-la sem tentativa e erro.
+Se você brincou de verdade, acabou de treinar um modelo à mão. Você mexeu em um parâmetro, viu se o erro caiu, manteve ou desfez a mudança e repetiu. A melhor reta possível é \\(\\hat{y} = 28x + 460\\), com MSE de aproximadamente 7.167 (um erro típico de uns R$ 85). Nenhuma outra chega abaixo disso com esses seis apartamentos. Um sétimo poderia mudar a melhor reta. No curso você vai aprender a encontrá-la sem tentativa e erro.
 
 # A reta em ML
 

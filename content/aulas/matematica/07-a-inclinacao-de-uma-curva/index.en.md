@@ -202,7 +202,9 @@ slope(lambda x: x**2, 3)  # 6.00000000004
 
 The code walks \\(h\\) to each side, and the distance between the two points is \\(2h\\). This way the error is usually much smaller than when you only walk forward. Use this function to check the exercises from here on.
 
-Don't overdo the smallness of \\(h\\). The computer keeps about 16 digits of each number, and with \\(h = 10^{-16}\\) the sum \\(3 + h\\) gives exactly 3. The calculation returns 0, and the right answer is 6. Something like \\(10^{-5}\\) works well for numbers of ordinary size.
+Don't overdo the smallness of \\(h\\). Python's `float` keeps about 16 digits of each number, and with \\(h = 10^{-16}\\) the sum \\(3 + h\\) gives exactly 3. The calculation returns 0, and the right answer is 6. Something like \\(10^{-5}\\) works well for numbers of ordinary size.
+
+Watch out for corners too. At zero, `slope` returns 0 for \\(|x|\\) and 0.5 for ReLU, and neither has a derivative there. The calculation mixes the two sides and hides the fact that they disagree. If you suspect a corner, measure each side separately.
 
 People who write a derivative by hand in code often compare it with this calculation. The procedure is called **gradient checking**.
 

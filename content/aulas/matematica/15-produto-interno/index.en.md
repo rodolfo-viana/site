@@ -187,9 +187,11 @@ The norm of the gradient is 5 and doesn't depend on the step. The length of the 
 
 {{ result_chart(id="direcao", title="The predicted climb in each direction of the step", description="Interactive figure: the gradient (3, 4) and a step of length 1 that turns. With the step (1, 0), at 53.13° from the gradient, the predicted climb is 3 = 5 · cos 53.13°. The curve of the climb as a function of the direction has its highest point, 5, in the direction of the gradient.") }}
 
-The same line explains the rest of the table. With \\(\\theta = 90°\\), the cosine is 0: whoever walks at a right angle to the gradient stays on the contour line. With \\(\\theta = 180°\\), the cosine is −1 and the function drops by 5, the steepest descent possible. That is why gradient descent subtracts the gradient instead of looking for some other direction. And the climb in the best direction is the norm \\(\\lVert \\mathbf{g} \\rVert\\) itself, which explains the long arrow where the contour lines are tightly packed.
+The same line explains the rest of the table. With \\(\\theta = 90°\\), the cosine is 0: whoever takes a small step at a right angle to the gradient follows the contour line. With \\(\\theta = 180°\\), the cosine is −1 and the function drops by 5, the steepest descent possible. That is why gradient descent subtracts the gradient instead of looking for some other direction. And the climb in the best direction is the norm \\(\\lVert \\mathbf{g} \\rVert\\) itself, which explains the long arrow where the contour lines are tightly packed.
 
 Nothing in the calculation depended on there being two components. With the millions of parameters of a network, the proof is the same. The warning from lesson 11 still holds: the prediction \\(\\mathbf{g} \\cdot \\mathbf{d}\\) works for small steps.
+
+You can see the error in numbers. In \\(x^2 + y^2\\), at the point \\((1, \\; 0)\\), the gradient is \\((2, \\; 0)\\), and the step \\((0, \\; 0.1)\\) is at a right angle to it. The predicted climb is 0, but the height goes from 1 to \\(1 + 0.1^2 = 1.01\\). With the step \\((0, \\; 1)\\), ten times larger, it goes to 2, and the error is a hundred times larger. The contour line there is a circle: it bends, and the step goes straight.
 
 # The cosine of a difference
 
@@ -268,7 +270,7 @@ for d in [2, 10, 100, 1000]:
 # 1000 0.026
 ```
 
-With two components, any angle can come out. With a thousand, the typical cosine is 0.026, an angle of 88.5°, and the largest of the thousand draws was 0.12. Two directions drawn at random in high dimension are almost orthogonal. That is why so much fits in a space like that: there are far more directions that are almost orthogonal to each other than there are components. And that is why a cosine of 0.3 between two embeddings of 768 components doesn't happen by chance. Real embeddings are not drawn at random, though, and in many models even unrelated texts have a cosine well above zero. What counts is the comparison with the other pairs from the same model. The drop has a pace: when \\(d\\) is multiplied by 100, the typical cosine is divided by 10, as from 0.26 to 0.026. Lesson 25 shows that the dot product of randomly drawn vectors grows like \\(\\sqrt{d}\\). The two norms multiplied together grow like \\(d\\), and the ratio of the two falls like \\(1/\\sqrt{d}\\).
+With two components, any angle can come out. With a thousand, the typical size of the cosine is 0.026, an angle of 88.5° or 91.5°, and the largest of the thousand draws was 0.12. Two directions drawn at random in high dimension are almost orthogonal. That is why so much fits in a space like that: there are far more directions that are almost orthogonal to each other than there are components. Two vectors of 768 components drawn this way almost never reach a cosine of 0.3. But that is not enough to judge a 0.3 between two embeddings. They are not drawn at random, and in many models even unrelated texts have a cosine well above zero. What counts is the comparison with the other pairs from the same model. The drop has a pace: when \\(d\\) is multiplied by 100, the typical cosine is divided by 10, as from 0.26 to 0.026. Lesson 25 shows that the dot product of randomly drawn vectors grows like \\(\\sqrt{d}\\). The two norms multiplied together grow like \\(d\\), and the ratio of the two falls like \\(1/\\sqrt{d}\\).
 
 # Where people stumble
 
@@ -314,10 +316,10 @@ The dot product is \\(3 + 2 = 5\\). The norms are \\(\\sqrt{10}\\) and \\(\\sqrt
 \\(\\mathbf{a} \\cdot \\mathbf{b} = 8 + 12 = 20\\) and \\(\\lVert \\mathbf{b} \\rVert = 5\\), so the shadow measures \\(20/5 = 4\\). The vector is \\(\\frac{20}{25} (4, \\; 3) = (3.2, \\; 2.4)\\). The leftover is \\((2, \\; 4) - (3.2, \\; 2.4) = (-1.2, \\; 1.6)\\), and \\(4 \\cdot (-1.2) + 3 \\cdot 1.6 = 0\\).
 {% end %}
 
-**4.** At some point, the gradient of a loss is \\(\\mathbf{g} = (-6, \\; 8)\\). For a step of length 1, which direction makes the loss drop the most, and by how much does it drop? Give a direction in which the loss doesn't change.
+**4.** At some point, the gradient of a loss is \\(\\mathbf{g} = (-6, \\; 8)\\). For a step of length 1, which direction makes the loss drop the most, and by how much does it drop? Give a direction in which the predicted change is zero.
 
 {% solution() %}
-The norm is \\(\\sqrt{36 + 64} = 10\\). The loss climbs the most in the direction \\(\\mathbf{g}/10 = (-0.6, \\; 0.8)\\) and drops the most in the opposite one, \\((0.6, \\; -0.8)\\), where the predicted drop is 10. It doesn't change at a right angle to the gradient, for example along \\((0.8, \\; 0.6)\\): \\(-4.8 + 4.8 = 0\\).
+The norm is \\(\\sqrt{36 + 64} = 10\\). The loss climbs the most in the direction \\(\\mathbf{g}/10 = (-0.6, \\; 0.8)\\) and drops the most in the opposite one, \\((0.6, \\; -0.8)\\), where the predicted drop is 10. The predicted change is zero at a right angle to the gradient, for example along \\((0.8, \\; 0.6)\\): \\(-4.8 + 4.8 = 0\\). The actual change may not be zero, because the prediction only works for small steps.
 {% end %}
 
 **5.** Three made-up embeddings: \\(\\mathbf{p} = (1, \\; 2)\\), \\(\\mathbf{q} = (3, \\; 6)\\) and \\(\\mathbf{r} = (2, \\; 1)\\). Which of the last two is more similar to \\(\\mathbf{p}\\) according to the dot product, the cosine similarity and the distance?

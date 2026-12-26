@@ -202,7 +202,9 @@ slope(lambda x: x**2, 3)  # 6.00000000004
 
 O código anda \\(h\\) para cada lado, e a distância entre os dois pontos é \\(2h\\). Assim o erro costuma ser bem menor do que andando só para a frente. Use essa função para conferir os exercícios daqui em diante.
 
-Não exagere na pequenez do \\(h\\). O computador guarda uns 16 algarismos de cada número, e com \\(h = 10^{-16}\\) a soma \\(3 + h\\) dá exatamente 3. A conta devolve 0, e a resposta certa é 6. Algo como \\(10^{-5}\\) funciona bem para números de tamanho comum.
+Não exagere na pequenez do \\(h\\). O `float` do Python guarda uns 16 algarismos de cada número, e com \\(h = 10^{-16}\\) a soma \\(3 + h\\) dá exatamente 3. A conta devolve 0, e a resposta certa é 6. Algo como \\(10^{-5}\\) funciona bem para números de tamanho comum.
+
+Cuidado também com as quinas. Em zero, `slope` devolve 0 para \\(|x|\\) e 0,5 para a ReLU, e nenhuma das duas tem derivada ali. A conta mistura os dois lados e esconde que eles discordam. Se desconfiar de uma quina, meça cada lado em separado.
 
 Quem escreve uma derivada à mão em um código costuma compará-la com essa conta. O procedimento se chama **gradient checking**.
 

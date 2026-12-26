@@ -42,7 +42,7 @@ O trabalho desta aula é achar uma função que receba notas quaisquer e devolva
 \\frac{2}{2} = 1 \\qquad \\frac{1}{2} = 0{,}5 \\qquad \\frac{-1}{2} = -0{,}5
 \\]
 
-A soma é 1, mas o pato ficou com −50% de chance. Não serve. A divisão pelo total só funciona se as entradas forem todas positivas ou zero, com pelo menos uma positiva.
+A soma é 1, mas o pato ficou com −50% de chance. Não serve. Com outras notas, o próprio total pode dar zero. E, quando todas são negativas, a conta fecha mas a ordem se inverte: −1 e −3 viram 0,25 e 0,75, e a nota pior fica com a chance maior. A divisão pelo total só é segura com entradas positivas ou zero, com pelo menos uma positiva.
 
 **Cortar os negativos antes.** Você conhece uma função que troca negativo por zero, a ReLU. As notas viram 2, 1 e 0, o total é 3, e as probabilidades são 0,67, 0,33 e 0. As duas regras valem agora, mas apareceram outros defeitos. O pato ficou com probabilidade exatamente zero, e o \\(-\\ln(0)\\) da loss não existe. Uma nota de −1 e uma de −100 dão no mesmo. E, se todas as notas forem negativas, o total é zero, e a divisão não pode ser feita.
 
@@ -186,9 +186,11 @@ Se era um cachorro, \\(-\\ln(0{,}259) \\approx 1{,}35\\). Se era um pato, \\(-\\
 
 A exponencial da softmax e o logaritmo da loss se cancelam em parte, e sobra a nota da classe certa. O segundo termo é o mesmo para qualquer classe certa: aqui, \\(\\ln(10{,}475) \\approx 2{,}349\\). Confira com o gato: \\(-2 + 2{,}349 = 0{,}349\\).
 
-Para diminuir essa loss, a nota certa precisa se afastar das outras: ou ela sobe, ou as outras descem. O treino faz as duas coisas ao mesmo tempo.
+Para diminuir essa loss, a nota certa precisa se afastar das outras: ou ela sobe, ou as outras descem. O treino empurra nos dois sentidos ao mesmo tempo.
 
-Essa forma também é mais segura no computador, e por isso a `CrossEntropyLoss` do PyTorch pede os logits e faz a softmax por dentro. Se você aplicar uma softmax antes de chamá-la, ela será aplicada duas vezes. O código roda, a loss até cai, e o modelo aprende pior sem nenhuma mensagem de erro.
+Essa forma também é mais segura no computador. Com as notas 0 e −800 e a segunda classe certa, a softmax calculada devolve 0 para ela, porque \\(e^{-800}\\) é pequeno demais para o computador guardar, e o log de 0 estraga o treino (aula 4). Pela forma acima, a loss é \\(800 + \\ln(e^0 + e^{-800}) \\approx 800\\). Com notas altas, subtraia a maior antes, como no truque lá de cima. As notas 1.000 e 999 estourariam as exponenciais. Subtraindo 1.000, elas viram 0 e −1, e, com a primeira classe certa, a loss é \\(\\ln(e^0 + e^{-1}) \\approx 0{,}313\\).
+
+Por isso a `CrossEntropyLoss` do PyTorch pede os logits e faz a softmax por dentro. Se você aplicar uma softmax antes de chamá-la, ela será aplicada duas vezes. O código roda, a loss até cai, e o modelo aprende pior sem nenhuma mensagem de erro.
 
 # 70% de quê?
 

@@ -204,7 +204,7 @@ Aplique isso a \\(x = q\_i / p\_i\\). A conta fica em nats, e a base só muda a 
 \\end{aligned}
 \\]
 
-Portanto \\(D\_{\\text{KL}}(p \\parallel q) \\ge 0\\), e ela só é zero quando todo \\(q\_i / p\_i\\) vale 1, ou seja, quando as tabelas são iguais.
+Portanto \\(D\_{\\text{KL}}(p \\parallel q) \\ge 0\\), e ela só é zero quando todo \\(q\_i / p\_i\\) vale 1, ou seja, quando as tabelas são iguais. Um detalhe: se algum \\(p\_i\\) for zero, a parcela dele vale zero, e a conta corre só sobre os outros. Neles, os \\(q\_i\\) somam no máximo 1, e a conclusão é a mesma.
 
 Sai daí o teto da entropia. Contra a tabela de chances iguais, toda surpresa é \\(\\log\_2(K)\\), e a cross-entropy é \\(\\log\_2(K)\\) para qualquer \\(p\\). Como a KL não é negativa, \\(H(p) \\le \\log\_2(K)\\).
 
@@ -250,15 +250,19 @@ Na **distillation** (Hinton, Vinyals e Dean, 2015, "Distilling the Knowledge in 
 
 ## Perplexidade
 
-Papers de modelos de linguagem costumam mostrar, no lugar da loss, o número \\(e^{\\text{loss}}\\), a **perplexidade**. Ela desfaz o logaritmo e devolve uma contagem: quantas opções de chances iguais dariam a mesma dúvida. Com chance \\(1/K\\) para cada opção, a loss é \\(\\ln(K)\\) e a perplexidade é \\(e^{\\ln(K)} = K\\). Em bits, a base é 2: o baralho da sobrinha tem perplexidade \\(2^{1{,}75} \\approx 3{,}36\\).
+Papers de modelos de linguagem costumam mostrar, no lugar da loss, o número \\(e^{\\text{loss}}\\), a **perplexidade**. Ela desfaz o logaritmo e devolve uma contagem: quantas opções de chances iguais dariam a mesma loss. Com chance \\(1/K\\) para cada opção, a loss é \\(\\ln(K)\\) e a perplexidade é \\(e^{\\ln(K)} = K\\). Em bits, a base é 2: o baralho da sobrinha tem perplexidade \\(2^{1{,}75} \\approx 3{,}36\\).
 
-Um modelo de linguagem com loss de 3,0 nats por token tem perplexidade \\(e^{3} \\approx 20\\): a cada token, hesita como quem escolhe entre 20 opções igualmente prováveis. Só compare perplexidades de modelos que dividem o texto nos mesmos tokens.
+Um modelo de linguagem com loss de 3,0 nats por token tem perplexidade \\(e^{3} \\approx 20\\): em média, o token certo o surpreende tanto quanto surpreenderia quem chuta entre 20 opções igualmente prováveis. Isso não quer dizer que cada token recebeu chance 1/20. Se metade dos tokens certos recebe 0,5 e a outra metade, 0,005, a loss média é \\((0{,}693 + 5{,}298)/2 \\approx 3{,}0\\), e a perplexidade é a mesma.
+
+Dá para chegar a esse 20 sem passar pela loss. A soma dos logs é o log do produto, e a metade de um log é o log da raiz (aula 4). Então multiplique as duas chances e tire a raiz: \\(\\sqrt{0{,}5 \\cdot 0{,}005} = 0{,}05\\), que é 1/20. Com \\(n\\) tokens, multiplique as \\(n\\) chances e eleve o produto a \\(1/n\\). Essa é a **média geométrica**, e a perplexidade é 1 dividido por ela. A média comum de 0,5 e 0,005 é 0,2525, como se o modelo escolhesse entre umas 4 opções, e esconde o token em que ele foi mal. A geométrica cai junto com ele.
+
+A perplexidade também não mede hesitação. Com duas classes, um modelo que dá sempre 0,99 à classe certa e outro que dá sempre 0,01 a ela têm a mesma convicção: um aposta na certa, e o outro, na errada. As perplexidades são 1,01 e 100. Só compare perplexidades de modelos que dividem o texto nos mesmos tokens.
 
 # Onde as pessoas tropeçam
 
 O erro mais comum é trocar a ordem das tabelas. Em \\(H(p, q)\\) e em \\(D\_{\\text{KL}}(p \\parallel q)\\), a primeira dá os pesos e a segunda vai dentro do logaritmo. Na loss de um classificador, o alvo vem primeiro e a resposta do modelo, depois. Com a ordem trocada, o 0,625 do baralho vira 0,5.
 
-O segundo é esperar que a loss chegue a zero. O piso da cross-entropy é a entropia do alvo, que só é zero quando o alvo é one-hot e os dados não se contradizem. Em um modelo de linguagem, loss de treino perto de zero quer dizer texto decorado.
+O segundo é esperar que a loss chegue a zero. O piso da cross-entropy é a entropia do alvo, que só é zero quando o alvo é one-hot e os dados não se contradizem. Em um modelo de linguagem, loss de treino perto de zero costuma ser sinal de texto decorado, ou de um texto muito previsível. A loss em texto novo tira a dúvida.
 
 O terceiro é misturar unidades. 1,75 bit e 1,213 nat são a mesma dúvida. Antes de comparar a loss de um paper com a sua, confira a base do logaritmo.
 
@@ -274,7 +278,7 @@ O último é confundir surpresa com entropia. A surpresa é de um resultado, e a
 | \\(H(p, q) = -\\sum\_i p\_i \\log\_2(q\_i)\\) | cross-entropy: surpresa média de quem usa a tabela \\(q\\) quando a verdadeira é \\(p\\) |
 | \\(D\_{\\text{KL}}(p \\parallel q)\\) | o que se paga a mais por usar \\(q\\): \\(H(p, q) - H(p)\\), nunca negativa, e a parte da loss que o modelo pode reduzir |
 | label smoothing, distillation | treinos em que o alvo é uma tabela, e não um vetor one-hot |
-| perplexidade, \\(e^{\\text{loss}}\\) | número de opções de chances iguais que dariam a mesma dúvida |
+| perplexidade, \\(e^{\\text{loss}}\\) | número de opções de chances iguais que dariam a mesma loss; é 1 dividido pela média geométrica das chances dos tokens certos |
 
 # Exercícios
 

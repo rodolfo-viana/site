@@ -232,7 +232,7 @@ Exercise 6 gets to it. A few values:
 | 0 | 0.5 | 0.318 |
 | 0 | 2 | 0.807 |
 
-With \\(\\mu = 0\\) and \\(\\sigma = 1\\), the guess is the prior itself, and the KL is zero. Moving the mean away costs something. So does narrowing or widening the bell. When \\(z\\) has several numbers, you add one of these KLs per number.
+With \\(\\mu = 0\\) and \\(\\sigma = 1\\), the guess is the prior itself, and the KL is zero. Moving the mean away costs something. So does narrowing or widening the bell. When \\(z\\) has several numbers, independent of each other in the prior and in the guess, as in the VAE of the paper, you add one of these KLs per number.
 
 # The gradient of a sampled average
 
@@ -248,7 +248,7 @@ The first route is the reparameterization of lesson 28. Write \\(z = \\mu + \\va
 
 Each draw yields the estimate \\(2z\\).
 
-The second route differentiates the density. Write the expected value as an integral and differentiate inside it, since the derivative of a sum is the sum of the derivatives (lesson 8):
+The second route differentiates the density. Write the expected value as an integral and differentiate inside it. In a sum, that is the rule of lesson 8. In an integral, the density has to vary smoothly with \\(\\mu\\), and the stretch where it is not zero cannot move. The normal meets both conditions:
 
 \\[
 \\frac{\\partial}{\\partial \\mu} \\, \\mathbb{E}[f(z)] = \\frac{\\partial}{\\partial \\mu} \\int p\_\\mu(z) \\, f(z) \\, dz = \\int \\frac{\\partial p\_\\mu(z)}{\\partial \\mu} \\, f(z) \\, dz
@@ -292,6 +292,8 @@ Set it to 10 draws and draw again a few times: the mean on top strays little fro
 
 That is why the VAE draws \\(z = \\mu + \\sigma \\varepsilon\\), and not `rng.normal(mu, sigma)`. The second route is for when the first doesn't exist: a discrete \\(z\\), which can't be written as \\(\\mu + \\varepsilon\\), or an \\(f\\) with no derivative. In reinforcement learning, where a program learns to act by trial and reward, \\(z\\) is the chosen action and \\(f\\) is the reward, which the environment hands over with no derivative. The **policy gradient** is the formula above: reward times the gradient of the log of the action's probability (Williams, 1992, "Simple statistical gradient-following algorithms for connectionist reinforcement learning", Machine Learning).
 
+The second route had a condition: the stretch where the density is not zero cannot move. See what happens without it. Draw \\(z\\) from a uniform between 0 and \\(a\\), with \\(f(z) = z\\). The mean is \\(a/2\\), and its derivative in \\(a\\) is \\(1/2\\). The density is \\(1/a\\), its log is \\(-\\ln(a)\\), and the derivative of the log is \\(-1/a\\). The second route would give \\(\\mathbb{E}[z \\cdot (-1/a)] = -\\frac{a/2}{a} = -\\frac{1}{2}\\), with the wrong sign. Increasing \\(a\\) pushes the edge to the right, and the calculation done inside the integral does not see the edge move. The first route gets it right: with \\(z = a u\\) and \\(u\\) uniform between 0 and 1, the derivative of \\(z\\) in \\(a\\) is \\(u\\), which has mean \\(1/2\\).
+
 The diffusion model of lesson 28 is a relative of the VAE with a thousand latent variables in a row, the noisier and noisier versions of the image, and with a guess that isn't learned: it is the noise-adding process itself. The loss \\(\\lVert \\boldsymbol{\\varepsilon} - \\boldsymbol{\\varepsilon}\_\\theta(\\mathbf{x}\_t, t) \\rVert^2\\) read there is a simplified version of that model's ELBO, with the sign flipped and without the weights the calculation gives each step (Ho, Jain and Abbeel, 2020, "Denoising Diffusion Probabilistic Models", NeurIPS).
 
 # A real equation
@@ -327,7 +329,7 @@ The course ends here. Pick up a paper you dropped on the second page and try aga
 
 The most common mistake is mixing up the two KLs. The one that measures the gap goes from the guess to the posterior, and in a real model nobody can compute it. The one in the loss goes from the guess to the prior and has a closed formula. For the roll, with the fifty-fifty guess, they are 0.143 and 0.020.
 
-The second is reading the ELBO as if it were \\(\\ln p(x)\\). A higher ELBO can come from a better model or just from a tighter guess. Comparing two models by their ELBOs is comparing two floors, each with its own gap.
+The second is reading the ELBO as if it were \\(\\ln p(x)\\). A higher ELBO can come from a better model or just from a tighter guess. Comparing two models by their ELBOs is comparing two floors, each with its own gap. And the floor is the mean. A single draw can go above \\(\\ln p(x)\\): for the 56 g roll, with the fifty-fifty guess, the old oven alone gives \\(\\ln(0.03226/0.5) \\approx -2.741\\), above −3.145.
 
 The last is passing \\(\\sigma\\) where the formula asks for \\(\\sigma^2\\), the stumble of lesson 27 again. The encoder usually returns the `logvar` of that lesson, \\(\\ln \\sigma^2\\). In the KL, the \\(\\sigma^2\\) is `exp(logvar)` and the \\(\\ln \\sigma^2\\) is `logvar` itself.
 
@@ -375,7 +377,15 @@ The last is passing \\(\\sigma\\) where the formula asks for \\(\\sigma^2\\), th
 {% solution() %}
 (a) \\(0.2 \\ln\\frac{0.01080}{0.2} + 0.8 \\ln\\frac{0.03226}{0.8} \\approx 0.2 \\cdot (-2.9188) + 0.8 \\cdot (-3.2108) \\approx -3.152\\). The gap is \\(-3.145 + 3.152 = 0.007\\): the guess is almost at the posterior.
 
-(b) Only one term is left: \\(1 \\cdot \\ln\\frac{0.01080}{1} \\approx -4.528\\). The gap is \\(-3.145 + 4.528 = 1.383\\), and \\(-\\ln(0.2508) \\approx 1.383\\). Whoever bets everything on one oven pays the surprise the posterior gives that oven.
+(b) Only one term is left: \\(1 \\cdot \\ln\\frac{0.01080}{1} \\approx -4.528\\). The gap is \\(-3.145 + 4.528 = 1.383\\), and \\(-\\ln(0.2508) \\approx 1.383\\). Whoever bets everything on one oven pays the surprise the posterior gives that oven. The lesson's program returns `nan` with this guess, because for NumPy zero times infinity is not zero. Add only the terms with `q > 0`. The `q[keep]` holds the positions where `keep` is true:
+
+```python
+q = np.array([1.0, 0.0])
+keep = q > 0                                               # [True, False]
+elbo = np.sum(q[keep] * np.log(joint[keep] / q[keep]))
+gap = np.sum(q[keep] * np.log(q[keep] / posterior[keep]))
+print(elbo.round(3), gap.round(3))                         # -4.528 1.383
+```
 {% end %}
 
 **4.** Redo the ELBO of exercise 3(a) with the other form. (a) Compute the reconstruction, with the logs of the heights, −4.0176 and −2.5176. (b) Compute the KL from the guess to the prior and check the total. (c) Which guess makes that KL zero, and what ELBO does it give?

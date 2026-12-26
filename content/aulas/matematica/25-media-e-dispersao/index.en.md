@@ -227,6 +227,8 @@ For two independent dice it is zero, and you can see it in the table of 36 cells
 \\operatorname{Var}(X + Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)
 \\]
 
+Notice that the calculation only needs zero covariance. Independence guarantees that, but it is not the only way: further on there is a pair with zero covariance that is not independent.
+
 For the die added to itself, the covariance is the variance itself, \\(35/12\\), and the three terms add up to \\(4 \\cdot 35/12\\). With the bottom face, it is \\(-35/12\\), and everything cancels.
 
 For \\(n\\) independent terms of variance \\(\\sigma^2\\), the sum has variance \\(n\\sigma^2\\) and standard deviation \\(\\sigma\\sqrt{n}\\). The spread of a sum grows with the square root of the number of terms. Hold on to that square root.
@@ -253,7 +255,7 @@ The sign is easy to read, the size is not. The unit of 8,166.67 is square meter 
 \\rho = \\frac{\\operatorname{Cov}(X, Y)}{\\sigma\_X \\, \\sigma\_Y} = \\frac{8{,}166.67}{17.08 \\cdot 485.63} \\approx 0.985
 \\]
 
-This is the **correlation**, written \\(\\rho\\), the Greek letter rho. It has no unit and always lies between −1 and 1. The reason is in lesson 15. The divisions by 6 cancel, and what is left is \\(49{,}000 / (\\sqrt{1{,}750} \\cdot \\sqrt{1{,}415{,}000})\\): the dot product of the two vectors of distances divided by their lengths. The correlation is the cosine of the angle between those vectors. It is 1 when the points fall on a rising line, −1 on a falling line, and close to 0 when no line fits.
+This is the **correlation**, written \\(\\rho\\), the Greek letter rho. It has no unit and always lies between −1 and 1. The reason is in lesson 15. The divisions by 6 cancel, and what is left is \\(49{,}000 / (\\sqrt{1{,}750} \\cdot \\sqrt{1{,}415{,}000})\\): the dot product of the two vectors of distances divided by their lengths. The correlation is the cosine of the angle between those vectors. It is 1 when the points fall on a rising line, −1 on a falling line, and close to 0 when no line fits. If one of the variables never varies, the division is by zero, and the correlation does not exist.
 
 {{ result_chart(id="correlacao", title="A cloud of points and its correlation", description="Interactive figure: 200 points drawn with the correlation chosen on the control, with the two means marked. With 0.8, most of the points are on the same side of both means and the cloud rises. With 0 the cloud is round, and with −1 it is a falling line.") }}
 
@@ -289,6 +291,8 @@ A high correlation does not say what causes what. In the months when more ice cr
 
 And zero correlation does not mean independence. Draw \\(X\\) from −2, −1, 0, 1 and 2, with equal chances, and set \\(Y = X^2\\). The mean of \\(X\\) is 0, and that of \\(Y\\) is 2. The products of the distances are −4, 1, 0, −1 and 4, which add up to zero. The correlation is 0, and yet \\(X\\) determines \\(Y\\) completely. Correlation only sees straight-line relations. Independence makes the covariance zero, and the way back does not hold.
 
+Even so, the variances of this pair add up. That of \\(X\\) is 2 and that of \\(Y\\) is 2.8. The sum \\(X + Y\\) comes out as 2, 0, 0, 2 or 6, with mean 2 and variance \\((0 + 4 + 4 + 0 + 16)/5 = 4.8\\), which is \\(2 + 2.8\\). To add variances, zero covariance is enough.
+
 # Where this shows up in machine learning
 
 Dropout, normalization and least squares have already come up. Two calculations are left, and both use the square root you held on to.
@@ -322,7 +326,7 @@ for scale in (1.0, 1 / np.sqrt(n)):
 
 In five layers the values went past 6 million, close to \\(22.6^5 \\approx 5.9\\) million. With values like these, or with values that shrink at the same speed, training goes nowhere.
 
-The two most used recipes refine the \\(1/n\\). The one from Glorot and Bengio, 2010, "Understanding the difficulty of training deep feedforward neural networks," AISTATS, uses variance \\(2/(n\_{\\text{in}} + n\_{\\text{out}})\\), with the number of inputs and the number of outputs of the layer: a middle ground that also keeps the size of the gradients in check on the way back. The one from He, Zhang, Ren and Sun, 2015, "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification," ICCV, uses \\(2/n\_{\\text{in}}\\). The ReLU zeroes half of the values, and the 2 makes up for it.
+The two most used recipes refine the \\(1/n\\). The one from Glorot and Bengio, 2010, "Understanding the difficulty of training deep feedforward neural networks," AISTATS, uses variance \\(2/(n\_{\\text{in}} + n\_{\\text{out}})\\), with the number of inputs and the number of outputs of the layer: a middle ground that also keeps the size of the gradients in check on the way back. The one from He, Zhang, Ren and Sun, 2015, "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification," ICCV, uses \\(2/n\_{\\text{in}}\\). With values symmetric around zero, the ReLU erases half of the mean of the squares, and the 2 makes up for it.
 
 # Where people stumble
 
@@ -347,7 +351,7 @@ The last is the division. This lesson divides by \\(n\\), and so does `np.var`. 
 | shortcut | \\(\\operatorname{Var}(X) = \\mathbb{E}[X^2] - \\mathbb{E}[X]^2\\) |
 | \\(z = (x - \\mu)/\\sigma\\) | standardizing: the distance to the mean, in standard deviations |
 | \\(\\operatorname{Cov}(X, Y)\\) | covariance: mean of the product of the two distances |
-| \\(\\operatorname{Var}(X + Y)\\) | \\(\\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\operatorname{Cov}(X, Y)\\); the last term is zero under independence |
+| \\(\\operatorname{Var}(X + Y)\\) | \\(\\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\operatorname{Cov}(X, Y)\\); the last term vanishes when the covariance is zero, as under independence |
 | \\(\\rho\\) | correlation: covariance divided by the two standard deviations, between −1 and 1 |
 | \\(\\Sigma\\) | covariance matrix: variances on the diagonal, covariances off it |
 

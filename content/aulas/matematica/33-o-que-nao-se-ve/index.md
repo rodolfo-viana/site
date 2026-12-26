@@ -232,7 +232,7 @@ O exercício 6 chega a ela. Alguns valores:
 | 0 | 0,5 | 0,318 |
 | 0 | 2 | 0,807 |
 
-Com \\(\\mu = 0\\) e \\(\\sigma = 1\\), o palpite é o próprio prior, e a KL é zero. Afastar a média custa. Estreitar ou alargar o sino também. Quando \\(z\\) tem vários números, soma-se uma KL dessas por número.
+Com \\(\\mu = 0\\) e \\(\\sigma = 1\\), o palpite é o próprio prior, e a KL é zero. Afastar a média custa. Estreitar ou alargar o sino também. Quando \\(z\\) tem vários números, independentes uns dos outros no prior e no palpite, como no VAE do paper, soma-se uma KL dessas por número.
 
 # O gradiente de uma média sorteada
 
@@ -248,7 +248,7 @@ O primeiro caminho é a reparametrização da aula 28. Escreva \\(z = \\mu + \\v
 
 Cada sorteio rende a estimativa \\(2z\\).
 
-O segundo caminho deriva a densidade. Escreva o valor esperado como integral e derive dentro dela, já que a derivada de uma soma é a soma das derivadas (aula 8):
+O segundo caminho deriva a densidade. Escreva o valor esperado como integral e derive dentro dela. Em uma soma, isso é a regra da aula 8. Em uma integral, a densidade precisa variar suavemente com \\(\\mu\\), e o trecho em que ela não é zero não pode se mover. A normal cumpre as duas coisas:
 
 \\[
 \\frac{\\partial}{\\partial \\mu} \\, \\mathbb{E}[f(z)] = \\frac{\\partial}{\\partial \\mu} \\int p\_\\mu(z) \\, f(z) \\, dz = \\int \\frac{\\partial p\_\\mu(z)}{\\partial \\mu} \\, f(z) \\, dz
@@ -292,6 +292,8 @@ Ponha 10 sorteios e sorteie de novo algumas vezes: a média de cima se afasta po
 
 Por isso o VAE sorteia \\(z = \\mu + \\sigma \\varepsilon\\), e não `rng.normal(mu, sigma)`. O segundo caminho fica para quando o primeiro não existe: um \\(z\\) discreto, que não se escreve como \\(\\mu + \\varepsilon\\), ou uma \\(f\\) sem derivada. Em reinforcement learning, em que um programa aprende a agir por tentativa e recompensa, \\(z\\) é a ação escolhida e \\(f\\) é a recompensa, que o ambiente entrega sem derivada. O **policy gradient** é a fórmula acima: recompensa vezes o gradiente do log da probabilidade da ação (Williams, 1992, "Simple statistical gradient-following algorithms for connectionist reinforcement learning", Machine Learning).
 
+O segundo caminho tinha uma condição: o trecho em que a densidade não é zero não pode se mover. Veja o que acontece sem ela. Sorteie \\(z\\) de uma uniforme entre 0 e \\(a\\), com \\(f(z) = z\\). A média é \\(a/2\\), e a derivada dela em \\(a\\) é \\(1/2\\). A densidade é \\(1/a\\), o log dela é \\(-\\ln(a)\\), e a derivada do log é \\(-1/a\\). O segundo caminho daria \\(\\mathbb{E}[z \\cdot (-1/a)] = -\\frac{a/2}{a} = -\\frac{1}{2}\\), com o sinal trocado. Aumentar \\(a\\) empurra a borda para a direita, e a conta feita dentro da integral não vê a borda andar. O primeiro caminho acerta: com \\(z = a u\\) e \\(u\\) uniforme entre 0 e 1, a derivada de \\(z\\) em \\(a\\) é \\(u\\), que tem média \\(1/2\\).
+
 O modelo de difusão da aula 28 é um parente do VAE com mil variáveis latentes em fila, as versões cada vez mais ruidosas da imagem, e com um palpite que não se aprende: é o próprio processo de somar ruído. A loss \\(\\lVert \\boldsymbol{\\varepsilon} - \\boldsymbol{\\varepsilon}\_\\theta(\\mathbf{x}\_t, t) \\rVert^2\\) lida lá é uma versão simplificada da ELBO desse modelo, com o sinal trocado e sem os pesos que a conta dá a cada passo (Ho, Jain e Abbeel, 2020, "Denoising Diffusion Probabilistic Models", NeurIPS).
 
 # Uma equação de verdade
@@ -327,7 +329,7 @@ O curso termina aqui. Pegue um paper que você largou na segunda página e tente
 
 O erro mais comum é confundir as duas KLs. A que mede a folga vai do palpite ao posterior, e em um modelo de verdade ninguém consegue calculá-la. A que aparece na loss vai do palpite ao prior e tem fórmula fechada. No pão, com o palpite meio a meio, elas valem 0,143 e 0,020.
 
-O segundo é ler a ELBO como se fosse \\(\\ln p(x)\\). Uma ELBO mais alta pode vir de um modelo melhor ou só de um palpite mais justo. Comparar dois modelos pela ELBO é comparar dois pisos, cada um com a sua folga.
+O segundo é ler a ELBO como se fosse \\(\\ln p(x)\\). Uma ELBO mais alta pode vir de um modelo melhor ou só de um palpite mais justo. Comparar dois modelos pela ELBO é comparar dois pisos, cada um com a sua folga. E o piso é a média. Com um único sorteio, a estimativa pode passar de \\(\\ln p(x)\\): no pão de 56 g, com o palpite meio a meio, o forno velho sozinho dá \\(\\ln(0{,}03226/0{,}5) \\approx -2{,}741\\), acima de −3,145.
 
 O último é passar \\(\\sigma\\) onde a fórmula pede \\(\\sigma^2\\), o tropeço da aula 27 de novo. O encoder costuma devolver o `logvar` daquela aula, \\(\\ln \\sigma^2\\). Na KL, o \\(\\sigma^2\\) é `exp(logvar)` e o \\(\\ln \\sigma^2\\) é o próprio `logvar`.
 
@@ -375,7 +377,15 @@ O último é passar \\(\\sigma\\) onde a fórmula pede \\(\\sigma^2\\), o trope�
 {% solution() %}
 (a) \\(0{,}2 \\ln\\frac{0{,}01080}{0{,}2} + 0{,}8 \\ln\\frac{0{,}03226}{0{,}8} \\approx 0{,}2 \\cdot (-2{,}9188) + 0{,}8 \\cdot (-3{,}2108) \\approx -3{,}152\\). A folga é \\(-3{,}145 + 3{,}152 = 0{,}007\\): o palpite está quase no posterior.
 
-(b) Só sobra uma parcela: \\(1 \\cdot \\ln\\frac{0{,}01080}{1} \\approx -4{,}528\\). A folga é \\(-3{,}145 + 4{,}528 = 1{,}383\\), e \\(-\\ln(0{,}2508) \\approx 1{,}383\\). Quem aposta tudo em um forno paga a surpresa que o posterior dá a esse forno.
+(b) Só sobra uma parcela: \\(1 \\cdot \\ln\\frac{0{,}01080}{1} \\approx -4{,}528\\). A folga é \\(-3{,}145 + 4{,}528 = 1{,}383\\), e \\(-\\ln(0{,}2508) \\approx 1{,}383\\). Quem aposta tudo em um forno paga a surpresa que o posterior dá a esse forno. O programa da aula devolve `nan` com esse palpite, porque para o NumPy zero vezes infinito não é zero. Some só as parcelas com `q > 0`. O `q[keep]` fica com as posições em que `keep` é verdadeiro:
+
+```python
+q = np.array([1.0, 0.0])
+keep = q > 0                                               # [True, False]
+elbo = np.sum(q[keep] * np.log(joint[keep] / q[keep]))
+gap = np.sum(q[keep] * np.log(q[keep] / posterior[keep]))
+print(elbo.round(3), gap.round(3))                         # -4.528 1.383
+```
 {% end %}
 
 **4.** Refaça a ELBO do exercício 3(a) pela outra forma. (a) Calcule a reconstrução, com os logs das alturas, −4,0176 e −2,5176. (b) Calcule a KL do palpite ao prior e confira o total. (c) Que palpite zera essa KL, e que ELBO ele dá?

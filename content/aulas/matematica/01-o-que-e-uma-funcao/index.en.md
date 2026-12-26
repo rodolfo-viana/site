@@ -153,7 +153,9 @@ Practice with the temperature over one day. Let's call \\(T(h)\\) the temperatur
 
 There is something new about this function: nobody wrote a formula for it. There is a rule (look at the thermometer at that hour), there is an output for each hour, and that is enough. A formula is a convenient way of describing a function, but the function does not depend on it.
 
-This explains what machine learning is for. The function that takes a photo to the name of the animal in it exists, since you look and answer. The problem is that nobody knows how to write the formula. Training a model is searching for a function that behaves similarly, based on examples.
+This explains what machine learning is for. Think of photos with a single animal in each. The function that takes the photo to the name of the animal exists, since you look and answer. The problem is that nobody knows how to write the formula. Training a model is searching for a function that behaves similarly, based on examples.
+
+And if the photo has two animals? The output can be a list of both. The whole list counts as a single output, and it is still a function.
 
 ## What can go in
 
@@ -247,7 +249,7 @@ The most common stumble is reading \\(f(x)\\) as a multiplication. When in doubt
 
 The second is replacing only one of the \\(x\\)'s. In \\(f(x) = x^2 - 3x + 1\\), \\(x\\) appears twice, and the number goes in both places.
 
-The third is thinking that \\(f(a + b)\\) equals \\(f(a) + f(b)\\). It only does when the function just multiplies the input by a number, like the one on the bakery scale. For the others, it doesn't. With \\(f(x) = x^2\\), we have \\(f(1 + 2) = f(3) = 9\\), while \\(f(1) + f(2) = 1 + 4 = 5\\). Work out what is inside the parentheses and only then apply the function.
+The third is thinking that \\(f(a + b)\\) always equals \\(f(a) + f(b)\\). That holds when the function just multiplies the input by a number, like the one on the bakery scale. With the others, don't count on it. With \\(f(x) = x^2\\), we have \\(f(1 + 2) = f(3) = 9\\), while \\(f(1) + f(2) = 1 + 4 = 5\\). Work out what is inside the parentheses and only then apply the function.
 
 # Summary
 

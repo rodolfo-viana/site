@@ -91,6 +91,8 @@ f^{\\prime}(x) &= 4 \\cdot 3x^2 - 2 \\cdot 2x + 7 \\cdot 1 - 0 \\\\
 \\end{aligned}
 \\]
 
+Uma soma dessas, de números vezes \\(x\\), \\(x^2\\), \\(x^3\\) e assim por diante, com ou sem uma constante, se chama **polinômio**. A reta e a parábola são os mais simples. A derivada de um polinômio é outro polinômio, e o maior expoente cai 1.
+
 A pipoca da aula 3 rendia \\(R(p) = 100p - 10p^2\\). Agora sai em uma linha: \\(R^{\\prime}(p) = 100 - 20p\\). Ao preço de R$ 2 a derivada é +60, e subir o preço aumenta o caixa. A R$ 8 é −60, e subir o preço piora. A R$ 5 é zero, o topo da parábola. Você achou o melhor preço sem tabela e sem gráfico.
 
 # Produto
@@ -188,7 +190,7 @@ Com base menor que 1, \\(\\ln(a)\\) é negativo e a função desce, como a cafe�
 
 Se um dólar custa 5 reais, um real custa 1/5 de dólar. Trocar a pergunta de lado inverte a taxa. Com funções inversas acontece a mesma coisa, e o logaritmo é a inversa da exponencial.
 
-Chame \\(y = \\ln(x)\\). Então \\(x = e^y\\). A derivada de \\(x\\) em relação a \\(y\\) é \\(e^y\\), ou seja, o próprio \\(x\\). Invertendo a taxa:
+Chame \\(y = \\ln(x)\\). Então \\(x = e^y\\). A derivada de \\(x\\) em relação a \\(y\\) é \\(e^y\\), ou seja, o próprio \\(x\\). Como \\(e^y\\) nunca é zero, dá para inverter a taxa:
 
 \\[
 \\frac{d}{dx} \\ln(x) = \\frac{1}{x}
@@ -221,14 +223,14 @@ Escolha uma função e compare a curva com a derivada:
 | \\(c\\) (constante) | \\(0\\) |
 | \\(x^n\\) | \\(n \\, x^{n-1}\\) |
 | \\(1/x\\) | \\(-1/x^2\\) |
-| \\(\\sqrt{x}\\) | \\(1/(2\\sqrt{x})\\) |
+| \\(\\sqrt{x}\\), com \\(x > 0\\) | \\(1/(2\\sqrt{x})\\) |
 | \\(e^x\\) | \\(e^x\\) |
 | \\(a^x\\) | \\(a^x \\ln(a)\\) |
-| \\(\\ln(x)\\) | \\(1/x\\) |
+| \\(\\ln(x)\\), com \\(x > 0\\) | \\(1/x\\) |
 | \\(c \\cdot f\\) | \\(c \\cdot f^{\\prime}\\) |
 | \\(f + g\\) | \\(f^{\\prime} + g^{\\prime}\\) |
 | \\(f \\cdot g\\) | \\(f^{\\prime} g + f g^{\\prime}\\) |
-| \\(f / g\\) | \\((f^{\\prime} g - f g^{\\prime})/g^2\\) |
+| \\(f / g\\), onde \\(g\\) não é zero | \\((f^{\\prime} g - f g^{\\prime})/g^2\\) |
 
 Ninguém decora isso lendo. Faça os exercícios com a tabela ao lado, e em uma semana você não vai mais precisar dela.
 

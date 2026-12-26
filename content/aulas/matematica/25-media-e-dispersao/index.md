@@ -227,6 +227,8 @@ Para dois dados independentes ela é zero, e dá para ver na tabela das 36 casas
 \\operatorname{Var}(X + Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)
 \\]
 
+Repare que a conta só precisa de covariância zero. A independência garante isso, mas não é o único jeito: mais adiante aparece um par de covariância zero que não é independente.
+
 No dado somado com ele mesmo, a covariância é a própria variância, \\(35/12\\), e a soma dos três termos dá \\(4 \\cdot 35/12\\). Com a face de baixo, ela é \\(-35/12\\), e tudo se cancela.
 
 Para \\(n\\) parcelas independentes de variância \\(\\sigma^2\\), a soma tem variância \\(n\\sigma^2\\) e desvio padrão \\(\\sigma\\sqrt{n}\\). O espalhamento de uma soma cresce com a raiz do número de parcelas. Guarde essa raiz.
@@ -253,7 +255,7 @@ O sinal é fácil de ler, o tamanho não. A unidade de 8.166,67 é metro quadrad
 \\rho = \\frac{\\operatorname{Cov}(X, Y)}{\\sigma\_X \\, \\sigma\_Y} = \\frac{8.166{,}67}{17{,}08 \\cdot 485{,}63} \\approx 0{,}985
 \\]
 
-É a **correlação**, escrita \\(\\rho\\), a letra grega rô. Ela não tem unidade e fica sempre entre −1 e 1. O motivo está na aula 15. As divisões por 6 se cancelam, e sobra \\(49.000 / (\\sqrt{1.750} \\cdot \\sqrt{1.415.000})\\): o produto interno dos dois vetores de distâncias dividido pelos comprimentos deles. A correlação é o cosseno do ângulo entre esses vetores. Vale 1 quando os pontos caem em uma reta que sobe, −1 em uma reta que desce, e fica perto de 0 quando nenhuma reta serve.
+É a **correlação**, escrita \\(\\rho\\), a letra grega rô. Ela não tem unidade e fica sempre entre −1 e 1. O motivo está na aula 15. As divisões por 6 se cancelam, e sobra \\(49.000 / (\\sqrt{1.750} \\cdot \\sqrt{1.415.000})\\): o produto interno dos dois vetores de distâncias dividido pelos comprimentos deles. A correlação é o cosseno do ângulo entre esses vetores. Vale 1 quando os pontos caem em uma reta que sobe, −1 em uma reta que desce, e fica perto de 0 quando nenhuma reta serve. Se uma das variáveis nunca varia, a divisão é por zero, e a correlação não existe.
 
 {{ result_chart(id="correlacao", title="Uma nuvem de pontos e a sua correlação", description="Figura interativa: 200 pontos sorteados com a correlação escolhida no controle, e as duas médias marcadas. Com 0,8, a maioria dos pontos fica do mesmo lado das duas médias e a nuvem sobe. Com 0 a nuvem é redonda, e com −1 é uma reta que desce.") }}
 
@@ -289,6 +291,8 @@ Uma correlação alta não diz quem causa o quê. Nos meses em que se vende mais
 
 E correlação zero não quer dizer independência. Sorteie \\(X\\) entre −2, −1, 0, 1 e 2, com chances iguais, e faça \\(Y = X^2\\). A média de \\(X\\) é 0, e a de \\(Y\\) é 2. Os produtos das distâncias são −4, 1, 0, −1 e 4, que somam zero. A correlação é 0, e no entanto \\(X\\) determina \\(Y\\) por completo. A correlação só enxerga relações em linha reta. A independência zera a covariância, e o caminho de volta não vale.
 
+Mesmo assim, as variâncias deste par se somam. A de \\(X\\) é 2 e a de \\(Y\\) é 2,8. A soma \\(X + Y\\) sai 2, 0, 0, 2 ou 6, com média 2 e variância \\((0 + 4 + 4 + 0 + 16)/5 = 4{,}8\\), que é \\(2 + 2{,}8\\). Para somar variâncias basta a covariância zero.
+
 # Onde isso aparece em machine learning
 
 Dropout, normalização e mínimos quadrados já apareceram. Faltam duas contas que usam a raiz guardada há pouco.
@@ -322,7 +326,7 @@ for scale in (1.0, 1 / np.sqrt(n)):
 
 Em cinco camadas os valores passaram de 6 milhões, perto de \\(22{,}6^5 \\approx 5{,}9\\) milhões. Com valores assim, ou com valores que encolhem na mesma velocidade, o treino não sai do lugar.
 
-As duas receitas mais usadas refinam o \\(1/n\\). A de Glorot e Bengio, 2010, "Understanding the difficulty of training deep feedforward neural networks", AISTATS, usa variância \\(2/(n\_{\\text{in}} + n\_{\\text{out}})\\), com o número de entradas e o de saídas da camada: um meio-termo que também segura o tamanho dos gradientes na volta. A de He, Zhang, Ren e Sun, 2015, "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification", ICCV, usa \\(2/n\_{\\text{in}}\\). A ReLU zera metade dos valores, e o 2 compensa.
+As duas receitas mais usadas refinam o \\(1/n\\). A de Glorot e Bengio, 2010, "Understanding the difficulty of training deep feedforward neural networks", AISTATS, usa variância \\(2/(n\_{\\text{in}} + n\_{\\text{out}})\\), com o número de entradas e o de saídas da camada: um meio-termo que também segura o tamanho dos gradientes na volta. A de He, Zhang, Ren e Sun, 2015, "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification", ICCV, usa \\(2/n\_{\\text{in}}\\). Com valores simétricos em volta do zero, a ReLU apaga metade da média dos quadrados, e o 2 compensa.
 
 # Onde as pessoas tropeçam
 
@@ -347,7 +351,7 @@ O último é a divisão. Esta aula divide por \\(n\\), e o `np.var` também. O `
 | atalho | \\(\\operatorname{Var}(X) = \\mathbb{E}[X^2] - \\mathbb{E}[X]^2\\) |
 | \\(z = (x - \\mu)/\\sigma\\) | padronizar: a distância até a média, em desvios padrão |
 | \\(\\operatorname{Cov}(X, Y)\\) | covariância: média do produto das duas distâncias |
-| \\(\\operatorname{Var}(X + Y)\\) | \\(\\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\operatorname{Cov}(X, Y)\\); o último termo é zero com independência |
+| \\(\\operatorname{Var}(X + Y)\\) | \\(\\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\operatorname{Cov}(X, Y)\\); o último termo some quando a covariância é zero, como na independência |
 | \\(\\rho\\) | correlação: covariância dividida pelos dois desvios padrão, entre −1 e 1 |
 | \\(\\Sigma\\) | matriz de covariância: variâncias na diagonal, covariâncias fora dela |
 

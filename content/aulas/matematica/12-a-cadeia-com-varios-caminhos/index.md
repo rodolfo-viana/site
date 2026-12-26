@@ -231,9 +231,11 @@ Uma conta desse tamanho termina em uma subtração: **probabilidade menos respos
 
 {{ result_chart(id="gradiente", title="O gradiente da loss em cada nota", description="Figura interativa: três notas ajustáveis, a classe certa e o gradiente da cross-entropy em cada nota, igual à probabilidade menos a resposta. Com notas 2, 1 e −1 e gato como resposta certa, o gradiente é −0,295, 0,259 e 0,035.") }}
 
-Se o certo é gato, o gradiente é \\((0{,}705 - 1; \\; 0{,}259; \\; 0{,}035) = (-0{,}295; \\; 0{,}259; \\; 0{,}035)\\). O gradient descent anda contra ele. A nota do gato sobe, as outras duas descem, como a aula 6 adiantou, e cada uma se mexe na medida do próprio erro. Quando o modelo dá quase 100% para a resposta certa, o gradiente fica perto de zero e não há mais o que corrigir.
+Se o certo é gato, o gradiente é \\((0{,}705 - 1; \\; 0{,}259; \\; 0{,}035) = (-0{,}295; \\; 0{,}259; \\; 0{,}035)\\). O gradient descent anda contra ele: empurra a nota do gato para cima e as outras duas para baixo, como a aula 6 adiantou, cada uma na medida do próprio erro. Quando o modelo dá quase 100% para a resposta certa, o gradiente fica perto de zero e não há mais o que corrigir.
 
-Esse \\(p - y\\) é o ponto de partida do backpropagation em quase todo classificador e em todo modelo de linguagem treinado para prever a próxima palavra. Dele para trás, é a regra da cadeia, camada por camada.
+O empurrão não é uma garantia, porque o treino mexe nos pesos, e um mesmo peso pode entrar em várias notas. Veja um caso em que uma das notas não obedece. São duas classes, a primeira é a certa, e as notas \\(2w\\) e \\(w\\) saem do mesmo peso. Em \\(w = 0\\), as duas notas são 0, a softmax dá 0,5 para cada classe, e o gradiente nas notas é \\((-0{,}5; \\; 0{,}5)\\): suba a primeira, desça a segunda. O peso recebe a soma dos dois caminhos, \\(2 \\cdot (-0{,}5) + 1 \\cdot 0{,}5 = -0{,}5\\). Um passo com \\(\\eta = 0{,}2\\) leva o peso de 0 a 0,1, e as notas vão a 0,2 e 0,1. As duas subiram, a segunda contra o empurrão, e mesmo assim a loss caiu, de 0,693 para 0,644, porque a primeira abriu distância da segunda. No exercício 5 da aula 18 cada classe tem os próprios pesos, e ali as notas obedecem.
+
+O \\(p - y\\) é o ponto de partida do backpropagation em quase todo classificador e em todo modelo de linguagem treinado para prever a próxima palavra. Dele para trás, é a regra da cadeia, camada por camada.
 
 # O que ainda falta
 
@@ -326,14 +328,14 @@ O valor que entra na primeira ReLU é \\(1 \\cdot 0{,}5 - 1 = -0{,}5\\), negativ
 A derivada da loss em relação a \\(w\_1\\) é um produto que contém esse 0, então vale 0. Esse exemplo não ensina nada ao \\(w\_1\\).
 {% end %}
 
-**7.** Um modelo com três classes dá probabilidades \\((0{,}2; \\; 0{,}5; \\; 0{,}3)\\), e a resposta certa é a terceira. Escreva o gradiente da cross-entropy em relação às notas. Quais notas vão subir?
+**7.** Um modelo com três classes dá probabilidades \\((0{,}2; \\; 0{,}5; \\; 0{,}3)\\), e a resposta certa é a terceira. Escreva o gradiente da cross-entropy em relação às notas. Se as próprias notas fossem os parâmetros, quais subiriam em um passo de gradient descent?
 
 {% solution() %}
 \\[
 p - y = (0{,}2; \\; 0{,}5; \\; 0{,}3 - 1) = (0{,}2; \\; 0{,}5; \\; -0{,}7)
 \\]
 
-O passo é contra o gradiente, então só a terceira nota sobe. A segunda é a que mais desce, porque é a que mais roubou probabilidade.
+O passo é contra o gradiente, então só a terceira nota subiria. A segunda é a que mais desceria, porque é a que mais roubou probabilidade.
 {% end %}
 
 **8.** Mostre que o gradiente \\(p - y\\) sempre soma zero. O que isso tem a ver com o fato de que somar o mesmo número a todas as notas não muda a softmax?

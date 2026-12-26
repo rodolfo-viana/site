@@ -91,6 +91,8 @@ f^{\\prime}(x) &= 4 \\cdot 3x^2 - 2 \\cdot 2x + 7 \\cdot 1 - 0 \\\\
 \\end{aligned}
 \\]
 
+A sum like this one, of numbers times \\(x\\), \\(x^2\\), \\(x^3\\) and so on, with or without a constant, is called a **polynomial**. The line and the parabola are the simplest ones. The derivative of a polynomial is another polynomial, and the largest exponent drops by 1.
+
 The popcorn from lesson 3 brought in \\(R(p) = 100p - 10p^2\\). Now it takes one line: \\(R^{\\prime}(p) = 100 - 20p\\). At a price of $2 the derivative is +60, and raising the price brings in more money. At $8 it is −60, and raising the price makes things worse. At $5 it is zero, the top of the parabola. You found the best price with no table and no graph.
 
 # Product
@@ -188,7 +190,7 @@ With a base smaller than 1, \\(\\ln(a)\\) is negative and the function goes down
 
 If one dollar costs 5 reais, one real costs 1/5 of a dollar. Turning the question around inverts the rate. The same happens with inverse functions, and the logarithm is the inverse of the exponential.
 
-Let \\(y = \\ln(x)\\). Then \\(x = e^y\\). The derivative of \\(x\\) with respect to \\(y\\) is \\(e^y\\), that is, \\(x\\) itself. Inverting the rate:
+Let \\(y = \\ln(x)\\). Then \\(x = e^y\\). The derivative of \\(x\\) with respect to \\(y\\) is \\(e^y\\), that is, \\(x\\) itself. Since \\(e^y\\) is never zero, the rate can be inverted:
 
 \\[
 \\frac{d}{dx} \\ln(x) = \\frac{1}{x}
@@ -221,14 +223,14 @@ Pick a function and compare the curve with its derivative:
 | \\(c\\) (constant) | \\(0\\) |
 | \\(x^n\\) | \\(n \\, x^{n-1}\\) |
 | \\(1/x\\) | \\(-1/x^2\\) |
-| \\(\\sqrt{x}\\) | \\(1/(2\\sqrt{x})\\) |
+| \\(\\sqrt{x}\\), with \\(x > 0\\) | \\(1/(2\\sqrt{x})\\) |
 | \\(e^x\\) | \\(e^x\\) |
 | \\(a^x\\) | \\(a^x \\ln(a)\\) |
-| \\(\\ln(x)\\) | \\(1/x\\) |
+| \\(\\ln(x)\\), with \\(x > 0\\) | \\(1/x\\) |
 | \\(c \\cdot f\\) | \\(c \\cdot f^{\\prime}\\) |
 | \\(f + g\\) | \\(f^{\\prime} + g^{\\prime}\\) |
 | \\(f \\cdot g\\) | \\(f^{\\prime} g + f g^{\\prime}\\) |
-| \\(f / g\\) | \\((f^{\\prime} g - f g^{\\prime})/g^2\\) |
+| \\(f / g\\), where \\(g\\) is not zero | \\((f^{\\prime} g - f g^{\\prime})/g^2\\) |
 
 Nobody memorizes this by reading it. Do the exercises with the table next to you, and in a week you won't need it anymore.
 

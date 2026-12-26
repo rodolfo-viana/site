@@ -169,7 +169,7 @@ print(posterior.round(4))              # [0.0917 0.9083]
 
 ## Um segundo exame
 
-Com 9% de chance, o sensato é repetir o exame. O posterior do primeiro vira o prior do segundo: quem refaz o exame são as 981 pessoas da coluna do positivo. Dos 90 doentes, 90% dão positivo de novo, 81 pessoas. Dos 891 saudáveis, 9% dão positivo de novo: 80,19, outro número quebrado, que a fração aceita sem reclamar.
+Suponha agora que todos os que deram positivo repitam o exame. O posterior do primeiro vira o prior do segundo: quem refaz o exame são as 981 pessoas da coluna do positivo. Dos 90 doentes, 90% dão positivo de novo, 81 pessoas. Dos 891 saudáveis, 9% dão positivo de novo: 80,19, outro número quebrado, que a fração aceita sem reclamar.
 
 \\[
 \\begin{aligned}
@@ -180,7 +180,7 @@ P(\\text{doente} \\mid \\text{dois positivos}) &= \\frac{81}{81 + 80{,}19} \\\\[
 
 Depois de dois positivos, a chance é meio a meio. Um terceiro levaria a 0,91.
 
-A conta supõe que os erros de um exame e do outro são independentes. Se o alarme falso vem de alguma coisa no corpo da pessoa que confunde o exame, repetir o mesmo exame repete a confusão, e o segundo positivo vale bem menos do que a conta diz.
+A conta supõe que, entre os doentes e também entre os saudáveis, errar no primeiro exame não muda a chance de errar no segundo. Se o alarme falso vem de alguma coisa no corpo da pessoa que confunde o exame, repetir o mesmo exame repete a confusão, e o segundo positivo vale bem menos do que a conta diz.
 
 # Independência, de novo
 
@@ -205,7 +205,7 @@ Com três eventos, a regra se repete, e cada fator novo é condicionado em tudo 
 \\end{aligned}
 \\]
 
-É a **regra da cadeia** da probabilidade. O nome é o mesmo da aula 9, e a ideia é outra. Ela vale para qualquer número de eventos, e é assim que um modelo de linguagem dá probabilidade a uma frase. A aula 4 ficou devendo este porquê: o produto vale sem independência, já que cada fator leva em conta as palavras anteriores. O modelo nunca avalia a frase de uma vez. Para cada posição, devolve uma categórica sobre o vocabulário, dadas as palavras anteriores. Para "o gato bebe leite", com números inventados:
+É a **regra da cadeia** da probabilidade. O nome é o mesmo da aula 9, e a ideia é outra. Ela vale para qualquer número de eventos, e é assim que um modelo de linguagem dá probabilidade a uma frase. A aula 4 ficou devendo este porquê: o produto vale sem independência, já que cada fator leva em conta as palavras anteriores. O modelo não devolve um número para a frase inteira. Para cada posição, devolve uma categórica sobre o vocabulário, dadas as palavras anteriores. Em "o gato bebe leite", com números inventados:
 
 | Palavra | Condicional | Valor |
 |---|---|:-:|
@@ -221,7 +221,7 @@ Com três eventos, a regra se repete, e cada fator novo é condicionado em tudo 
 \\end{aligned}
 \\]
 
-Repare no 0,4. Sozinha, "leite" é uma palavra rara, mas depois de "o gato bebe" ela é a aposta óbvia. As mesmas palavras em outra ordem, "leite bebe o gato", passam por outras condicionais: \\(0{,}001 \\cdot 0{,}002 \\cdot 0{,}2 \\cdot 0{,}01 = 0{,}000000004\\), ou \\(4 \\cdot 10^{-9}\\), 5.000 vezes menos.
+Repare no 0,4. Sozinha, "leite" é uma palavra rara, mas depois de "o gato bebe" ela é a aposta óbvia. As mesmas palavras em outra ordem, "leite bebe o gato", passam por outras condicionais: \\(0{,}001 \\cdot 0{,}002 \\cdot 0{,}2 \\cdot 0{,}01 = 0{,}000000004\\), ou \\(4 \\cdot 10^{-9}\\), 5.000 vezes menos. Um detalhe: 0,00002 é a chance de o texto começar com essas quatro palavras. Para ele acabar ali, entra mais um fator, a chance do token que marca o fim.
 
 {{ result_chart(id="frase", title="A probabilidade de uma frase, palavra por palavra", description="Figura interativa: a probabilidade condicional de cada palavra de uma frase e o produto acumulado. Para 'o gato bebe leite', 0,1 · 0,01 · 0,05 · 0,4 = 0,00002, e a soma dos logaritmos é −10,82. Para 'leite bebe o gato', o produto é 0,000000004.") }}
 
@@ -237,9 +237,18 @@ Os produtos encolhem depressa, e a saída é a da aula passada, o logaritmo:
 
 Trocando o sinal e dividindo pelas 4 palavras, dá 2,70 por palavra. Esse número é a loss do modelo de linguagem nessa frase: a cross-entropy da aula 5, com uma condicional por palavra. Treinar o modelo é fazer subir as condicionais das frases que as pessoas de fato escreveram.
 
+No treino a frase já está escrita, e dá para pedir as quatro previsões de uma vez. A entrada é a frase empurrada uma posição, com um token de início na frente. O alvo é a própria frase:
+
+| Posição | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Entrada | início | o | gato | bebe |
+| Alvo | o | gato | bebe | leite |
+
+A máscara causal da aula 19 deixa cada posição ver a própria entrada e as anteriores. Na posição 3, o modelo vê "início", "o" e "gato", e o alvo é "bebe". Sem a máscara, veria também o "bebe" que entra na posição 4, e a resposta estaria na frente dele. Ao gerar texto, a frase ainda não existe. A entrada da posição 4 é a palavra escolhida na posição 3, e as previsões têm de sair uma de cada vez.
+
 ## Como os papers escrevem
 
-A mesma barra está em todo paper de classificação. \\(p(y \\mid x)\\) é a distribuição da classe \\(y\\) dada a entrada \\(x\\). As três probabilidades que a softmax devolveu na aula 6 eram \\(p(y \\mid x)\\) para uma imagem \\(x\\) específica. Outra imagem, outra distribuição. Quando os parâmetros do modelo entram na notação, ela vira \\(p\_\\theta(y \\mid x)\\). Em modelos de linguagem, \\(p(w\_t \\mid w\_1, \\dots, w\_{t-1})\\) é a distribuição da palavra na posição \\(t\\) dadas as anteriores, às vezes abreviada para \\(p(w\_t \\mid w\_{\\lt t})\\).
+A barra das condicionais está em todo paper de classificação. \\(p(y \\mid x)\\) é a distribuição da classe \\(y\\) dada a entrada \\(x\\). As três probabilidades que a softmax devolveu na aula 6 eram \\(p(y \\mid x)\\) para uma imagem \\(x\\) específica. Outra imagem, outra distribuição. Quando os parâmetros do modelo entram na notação, ela vira \\(p\_\\theta(y \\mid x)\\). Em modelos de linguagem, \\(p(w\_t \\mid w\_1, \\dots, w\_{t-1})\\) é a distribuição da palavra na posição \\(t\\) dadas as anteriores, às vezes abreviada para \\(p(w\_t \\mid w\_{\\lt t})\\).
 
 # Um filtro de spam
 

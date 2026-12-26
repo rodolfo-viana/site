@@ -139,7 +139,7 @@ R(\\mathbf{a} + \\mathbf{b}) = R\\mathbf{a} + R\\mathbf{b} \\qquad\\qquad R(c \\
 
 A function with these two properties is called **linear**, and every matrix is one. It is the "linear function" from the vocabulary note in lesson 2, the one without the \\(b\\).
 
-The two properties also show what a matrix alone cannot do. A zero order gives a zero list, always, so there is no way to charge a fixed fee. And twice the input always gives twice the output, so there is no kink and no ceiling. A network needs both things, which is why a layer has other parts besides the matrix.
+The two properties also show what a matrix alone cannot do. A zero order gives a zero list, always, so there is no way to charge a fixed fee. And twice the input always gives twice the output, so there is no kink and no ceiling. That is why a layer usually has two parts besides the matrix: an addition, which shifts the output, and a function that is not linear.
 
 ## Two matrices you will meet again
 
@@ -275,7 +275,7 @@ The second is multiplying position by position and forgetting the sum. Each entr
 
 The third is reading `Linear(2, 3)` and expecting a \\(2 \\times 3\\) matrix. The matrix has one row per output, so it is \\(3 \\times 2\\). When in doubt, print the shape.
 
-The last one is calling the whole layer linear. The \\(W\\mathbf{x}\\) part is. The bias moves the output away from zero when the input is zero, and the activation puts a kink in each neuron. Without the kink, stacking layers would achieve nothing, as lesson 3 showed with lines.
+The last one is calling the whole layer linear. The \\(W\\mathbf{x}\\) part is. The bias moves the output away from zero when the input is zero, and the activation puts a kink or a curve in each neuron. Without the activation, stacking layers would achieve nothing, as lesson 3 showed with lines.
 
 # Summary
 

@@ -56,7 +56,7 @@ Take the steps here and change \\(\\eta\\):
 
 # The size of the step
 
-Try 0.02, 0.5, 0.9, 1 and 1.1. They behave in five different ways, and one calculation explains them all. Measure the distance to the bottom, \\(w - 3\\), after one step:
+Try 0.02, 0.5, 0.9, 1 and 1.1. They behave in five different ways, and one calculation explains them all. Look at what one step does to \\(w - 3\\). The size of this number is the distance to the bottom, and its sign tells which side you are on:
 
 \\[
 \\begin{aligned}
@@ -66,7 +66,7 @@ w\_{\\text{new}} - 3 &= w - \\eta \\cdot 2(w - 3) - 3 \\\\
 \\end{aligned}
 \\]
 
-Each step **multiplies** the distance by \\(1 - 2\\eta\\). It is an exponential, and everything depends on that factor:
+Each step **multiplies** \\(w - 3\\) by \\(1 - 2\\eta\\). If the factor is negative, the step crosses the bottom. It is an exponential, and everything depends on that factor:
 
 | \\(\\eta\\) | Factor \\(1 - 2\\eta\\) | What happens |
 |---|---|---|
@@ -253,16 +253,16 @@ The second derivative is \\(6x\\). At \\(x = 1\\) it is 6, and the point is a mi
 They are a local minimum and a local maximum. The function as a whole has neither, because it goes up and down without limit at the ends.
 {% end %}
 
-**5.** For \\(L(w) = 5(w - 2)^2\\), what is the largest learning rate that doesn't diverge? Which one reaches the bottom in one step?
+**5.** For \\(L(w) = 5(w - 2)^2\\), with which learning rates does training reach the bottom? With which does it diverge? Which one gets there in one step?
 
 {% solution() %}
-The derivative is \\(10(w - 2)\\). Redoing the calculation of the distance:
+The derivative is \\(10(w - 2)\\). Redoing the calculation of the lesson:
 
 \\[
 w\_{\\text{new}} - 2 = (1 - 10\\eta)(w - 2)
 \\]
 
-To avoid diverging, the factor has to stay between −1 and 1. The limit is \\(1 - 10\\eta = -1\\), that is, \\(\\eta = 0.2\\), and at that exact value the training keeps jumping without getting anywhere. Below it, it gets there. It is \\(2 / f^{\\prime\\prime}\\), with \\(f^{\\prime\\prime} = 10\\).
+To get there, the factor has to stay between −1 and 1, without being either of them. That gives \\(0 < \\eta < 0.2\\). At \\(\\eta = 0.2\\) the factor is −1, and training keeps jumping from one side to the other, always at the same distance: it doesn't get there, but it doesn't diverge either. Above 0.2, it diverges. The limit is \\(2 / f^{\\prime\\prime}\\), with \\(f^{\\prime\\prime} = 10\\).
 
 To get there in one step, the factor has to be zero: \\(\\eta = 0.1\\).
 {% end %}

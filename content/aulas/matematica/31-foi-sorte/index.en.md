@@ -159,7 +159,7 @@ p = \\frac{118}{252} \\approx 0.47
 
 Now pick "Paired" and shuffle again. The swaps happen only within each seed, the differences never go past ±0.5, and what happened sits at the edge. It is the test of the 32 patterns seen another way.
 
-The same ten numbers give 0.47 in one test and 0.0625 in the other. Without the pairs, the difference of 0.5 competes with the variation from one seed to another, which has a standard deviation near 1 point. With the pairs, the shared part cancels in the subtraction, and what is left is the variation of the five differences, with a standard deviation of 0.29.
+The same ten numbers give 0.47 in one test and 0.0625 in the other. Without the pairs, the difference of 0.5 competes with the variation from one seed to another, which has a standard deviation near 1 point. With the pairs, the shared part cancels in the subtraction, and what is left is the variation of the five differences, with a standard deviation of 0.29. The runs came in pairs, so the test for this experiment is the second. The 0.47 only shows what you lose by ignoring the pairs.
 
 This works only when there is something in common. If the seed drew only the initial weights of two different architectures, each model would have its own luck, runs with the same seed would not move together, and pairing would not help. And the pairs have to be defined before you look at the results.
 
@@ -236,6 +236,8 @@ The simplest remedy is the **Bonferroni correction**: with \\(m\\) tests, requir
 
 With hundreds of tests, Bonferroni gets too strict. The alternative is to control the **false discovery rate** (FDR). Instead of avoiding every false alarm, you accept that a small fraction of the results declared significant, 5% on average for example, is false. The usual procedure is the one by Benjamini and Hochberg (1995, "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing", Journal of the Royal Statistical Society: Series B).
 
+All of this assumes tests that give a false alarm 5% of the time. The two-sided sign flip with five seeds never gets down to 0.05. With it, the chance of a false alarm over the twenty datasets is zero. So is the chance of noticing a real improvement: a test that never flags anything guarantees nothing.
+
 # The best seed and the best checkpoint
 
 Multiple comparisons also happen with no test on paper.
@@ -277,7 +279,7 @@ The last is getting the unit wrong. With five seeds and 10,000 test examples, it
 | power | probability of rejecting \\(H\_0\\) when the difference exists |
 | paired t test | mean of the differences divided by its standard error, compared with Student's t |
 | effect size | how much changed, in the units of the problem, with an interval |
-| multiple comparisons | with 20 tests and no effect, a 64% chance of some false alarm |
+| multiple comparisons | with 20 independent tests, at 5% each, and no effect, a 64% chance of some false alarm |
 | Bonferroni, FDR | require \\(p \\le \\alpha/m\\); or limit the fraction of false ones among the significant |
 | confounder | another explanation for the difference, such as more tuning or a leak |
 
@@ -364,9 +366,9 @@ Zero is inside, barely, and the t test does not reject the null hypothesis. But 
 **8.** A paper compares a new model with a baseline, the reference model, on 12 datasets and highlights three wins with \\(p < 0.05\\): the p-values are 0.04, 0.03 and 0.001. The checkpoint of the new model was chosen by test accuracy, and the baseline's numbers were copied from the original paper. Point out the problems and say which wins survive Bonferroni.
 
 {% solution() %}
-Multiple comparisons: with 12 tests and no real difference, the chance of at least one \\(p < 0.05\\) is \\(1 - 0.95^{12} \\approx 0.46\\). The Bonferroni threshold is \\(0.05/12 \\approx 0.0042\\), and only the win with \\(p = 0.001\\) survives.
+Multiple comparisons: with 12 independent tests, at 5% each, and no real difference, the chance of at least one \\(p < 0.05\\) is \\(1 - 0.95^{12} \\approx 0.46\\). The Bonferroni threshold is \\(0.05/12 \\approx 0.0042\\), and only the win with \\(p = 0.001\\) survives.
 
-Selection on the test set: a checkpoint chosen by the test set carries the luck of the test set, which inflates the new model's numbers.
+Selection on the test set: a checkpoint chosen by the test set carries the luck of the test set, which inflates the new model's numbers. The p-values come from those numbers, so not even the 0.001 can be trusted, although it passes the Bonferroni calculation.
 
-Confounders: the baseline's numbers come from another experiment, with different preprocessing and a different tuning budget. A fair comparison runs both models in the same code, with the same seeds and the same tuning effort.
+Confounders: the baseline's numbers come from another experiment, perhaps with different preprocessing and a different tuning budget. A fair comparison runs both models in the same code, with the same seeds and the same tuning effort.
 {% end %}

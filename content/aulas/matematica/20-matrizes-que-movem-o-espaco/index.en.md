@@ -65,7 +65,7 @@ There, the columns were what one tray of bread and one tray of cake use up. Here
 
 {{ result_chart(id="grade", title="What a matrix does to the grid", description="Interactive figure: a grid of the plane and a letter F, before and after going through a matrix of four adjustable numbers. At the start the matrix is the slant one, with columns (1, 0) and (1, 1), and the point (2, 1) goes to (3, 1).") }}
 
-The pale grid is the plane before the matrix, and the dark one, after. Go through the buttons and change the four numbers. The lines of the grid stay straight, parallel and evenly spaced, and the center never moves. In the extreme case, the "Flatten" button, they all land on a single line; it comes back later. That is the picture of the word "linear". An effect that bends the lines, like a fisheye lens, does not fit in any matrix.
+The pale grid is the plane before the matrix, and the dark one, after. Go through the buttons and change the four numbers. The lines of the grid stay straight, and the center never moves. The ones that were parallel stay parallel and evenly spaced, though the gap between them can change size. In the extreme case, the "Flatten" button, they all land on a single line; it comes back later. That is the picture of the word "linear". An effect that bends the lines, like a fisheye lens, does not fit in any matrix.
 
 ## Rotating
 
@@ -277,7 +277,7 @@ The rank can be read from the columns. Everything the matrix returns is a linear
 
 Move the control slowly to the end. The lists squeeze together, and only at the last step do they pile up. The four highlighted orders, all with 3 trays, end at the same list.
 
-Flattening has another symptom. With \\(B\\), the arrow \\((1, \\; -1)\\) goes to \\((3 - 3, \\; 1 - 1) = (0, \\; 0)\\): swapping one tray of cake for one of bread does not change the list. A matrix with an inverse never does that. If \\(A\\mathbf{v} = \\mathbf{0}\\), then \\(\\mathbf{v} = A^{-1}\\mathbf{0} = \\mathbf{0}\\), and the only arrow that goes to the origin is the one that was already there. Only the matrices that flatten send a nonzero vector to zero. And every matrix that flattens does it: when \\(ad - bc = 0\\), the arrow \\((d, \\; -c)\\) goes to \\((ad - bc, \\; cd - dc) = (0, \\; 0)\\). In \\(B\\), it is \\((1, \\; -1)\\) itself. (If \\(c\\) and \\(d\\) are zero, use \\((b, \\; -a)\\).) Lesson 21 starts from this fact.
+Flattening has another symptom. With \\(B\\), the arrow \\((1, \\; -1)\\) goes to \\((3 - 3, \\; 1 - 1) = (0, \\; 0)\\): swapping one tray of cake for one of bread does not change the list. A matrix with an inverse never does that. If \\(A\\mathbf{v} = \\mathbf{0}\\), then \\(\\mathbf{v} = A^{-1}\\mathbf{0} = \\mathbf{0}\\), and the only arrow that goes to the origin is the one that was already there. Only the matrices that flatten send a nonzero vector to zero. And every matrix that flattens does it: when \\(ad - bc = 0\\), the arrow \\((d, \\; -c)\\) goes to \\((ad - bc, \\; cd - dc) = (0, \\; 0)\\). In \\(B\\), it is \\((1, \\; -1)\\) itself. (If \\(c\\) and \\(d\\) are zero, use \\((b, \\; -a)\\). If all four are zero, any arrow will do.) Lesson 21 starts from this fact.
 
 In larger matrices the idea is the same, and the rank never exceeds the smaller side of the matrix. A layer that receives 768 numbers and returns 64 has rank 64 at most, and throws the rest away on purpose. In the LoRA of lesson 17, the product of the two thin matrices has rank \\(r\\) at most, and that is the "low-rank" in the name.
 

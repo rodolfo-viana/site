@@ -123,7 +123,7 @@ Two wrong readings are tempting.
 
 The first: "there is a 95% probability that \\(p\\) is between 0.801 and 0.899". In this calculation, \\(p\\) is a fixed number, and what varies from sample to sample is the interval. Once computed, it either contains \\(p\\) or it does not, like each stroke in the figure. Putting a probability on \\(p\\) takes a prior and the Bayes calculation of lesson 29. The result of that other calculation is called a credible interval, and it answers a different question even when the numbers come out similar.
 
-The second: "if I test on another 200 examples, there is a 95% chance that the new accuracy falls in this interval". The interval is about \\(p\\). The new accuracy brings its own draw on top, and the chance is close to 83% on average.
+The second: "if I test on another 200 examples, there is a 95% chance that the new accuracy falls in this interval". The interval is about \\(p\\). The new accuracy brings its own draw on top. If you draw two samples of 200 many times over, the interval made with the first contains the accuracy of the second about 83% of the time.
 
 The recipe also delivers what it promises only under conditions:
 
@@ -231,7 +231,7 @@ The ideal would be to draw new samples from the population, as the first figure 
 1. Draw 200 examples from your own 200, with replacement: the same example can come out more than once.
 2. Compute the metric on that resample.
 3. Repeat a thousand times or more.
-4. The standard deviation of the thousand metrics estimates the standard error. Throw away the smallest 2.5% and the largest 2.5%, and what is left is a 95% interval.
+4. The standard deviation of the thousand metrics estimates the standard error. Throw away the smallest 2.5% and the largest 2.5%, and what is left is an approximate 95% interval.
 
 {{ result_chart(id="bootstrap", title="Resampling the same 200 examples", description="Interactive figure: a grid with the 200 test examples, 170 right and 30 wrong, and the histogram of the accuracies of the resamples. In the first resample, 74 examples are left out, 55 come in more than once and the accuracy is 0.855. After 1,001 resamples, the standard deviation of the accuracies is 0.0253 and the middle 95% runs from 0.80 to 0.895.") }}
 
@@ -246,9 +246,9 @@ print(means.std())                        # 0.0252...
 print(np.percentile(means, [2.5, 97.5]))  # [0.8 0.9]
 ```
 
-Swap `.mean()` for whatever metric you like, and the rest stays the same.
+Swap `.mean()` for another metric, and the recipe is the same, with two precautions. If the metric uses the right answer and the prediction, like the precision of lesson 24, draw the indices of the examples, `i = rng.integers(0, 200, size=200)`, and compute with `y[i]` and `pred[i]`, so that each answer stays next to its prediction. And to compare two models on the same test, use the same `i` for both.
 
-The bootstrap inherits the flaws of the sample. With the five seeds it would give 84.4 to 85.7, narrower than the t interval, because five numbers show little of the population they came from. And if the examples come in groups, like several sentences from the same document, draw whole documents. Drawing sentence by sentence, the interval comes out too narrow.
+The bootstrap inherits the flaws of the sample. With the five seeds it would give 84.4 to 85.7, narrower than the t interval, because five numbers show little of the population they came from. With 200 right out of 200, every resample gives 1, and the interval runs from 1 to 1, as if there were no doubt. And if the examples come in groups, like several sentences from the same document, draw whole documents. Drawing sentence by sentence, the interval comes out too narrow.
 
 # Monte Carlo and the mini-batch
 

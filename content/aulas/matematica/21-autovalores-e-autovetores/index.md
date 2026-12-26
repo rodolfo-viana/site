@@ -175,6 +175,8 @@ print((v @ A @ v).round(4))     # estimate of the largest eigenvalue
 
 A seta vai para \\((0{,}707; \\; 0{,}707)\\), que é \\((1; \\; 1)\\) com norma 1. A última linha calcula \\(\\mathbf{v} \\cdot A\\mathbf{v}\\), que devolve \\(\\lambda\\) quando \\(\\mathbf{v}\\) é um autovetor de norma 1. O método só multiplica, e por isso serve para matrizes enormes.
 
+"Maior", aqui, é em tamanho, sem olhar o sinal. Se os autovalores fossem −3 e 2, o método ficaria com o −3, e a seta trocaria de lado a cada passo. Ele também precisa que um autovalor ganhe de todos os outros em tamanho, e que o ponto de partida tenha alguma parcela na direção dele. Um vetor sorteado quase sempre tem.
+
 # Explodir ou sumir
 
 Cem aplicações multiplicam cada parcela por \\(\\lambda^{100}\\). Com \\(\\lambda = 1{,}1\\), dá perto de 13.781. Com \\(\\lambda = 0{,}9\\), perto de 0,0000266. São o exploding gradient e o vanishing gradient da aula 9, agora com um autovalor no papel de cada fator.
@@ -185,7 +187,7 @@ A conta vale para a mesma matriz repetida. Em uma rede comum cada camada tem a s
 
 # Matrizes simétricas
 
-A matriz \\(A\\) é igual à sua transposta. Matrizes assim são **simétricas**, e os autovetores delas têm uma propriedade a mais. Os de \\(A\\), \\((1; \\; 1)\\) e \\((1; \\; -1)\\), têm produto interno \\(1 \\cdot 1 + 1 \\cdot (-1) = 0\\): são perpendiculares (aula 15). Toda matriz simétrica tem um autovetor para cada dimensão, todos perpendiculares entre si (é o teorema espectral, que fica sem demonstração). A matriz das bicicletas não é simétrica, e nela \\((2; \\; 1) \\cdot (1; \\; -1) = 1\\).
+A matriz \\(A\\) é igual à sua transposta. Matrizes assim são **simétricas**, e os autovetores delas têm uma propriedade a mais. Os de \\(A\\), \\((1; \\; 1)\\) e \\((1; \\; -1)\\), têm produto interno \\(1 \\cdot 1 + 1 \\cdot (-1) = 0\\): são perpendiculares (aula 15). Em toda matriz simétrica dá para escolher um autovetor para cada dimensão, todos perpendiculares entre si (é o teorema espectral, que fica sem demonstração). A matriz das bicicletas não é simétrica, e nela \\((2; \\; 1) \\cdot (1; \\; -1) = 1\\).
 
 Com autovetores perpendiculares monta-se uma matriz ortogonal (aula 20). Divida cada um pela norma, \\(\\sqrt{2}\\), e ponha os dois como colunas de \\(Q\\). Os autovalores vão, na mesma ordem, para a diagonal de \\(\\Lambda\\), o lambda maiúsculo:
 
@@ -247,7 +249,7 @@ Suba a learning rate até passar do limite e veja por qual eixo o caminho escapa
 
 ## O número de condição
 
-A razão \\(\\kappa = \\lambda\_{\\max} / \\lambda\_{\\min}\\) é o **número de condição** (a letra é o kappa grego). Uma tigela redonda tem \\(\\kappa = 1\\). A ravina da figura da aula 11 era \\(L = \\frac{1}{2}(x^2 + k y^2)\\), com alongamento \\(k\\). A hessiana dela é diagonal, com 1 e \\(k\\), e \\(\\kappa = k\\). Com \\(k = 20\\) e a melhor learning rate fixa, \\(2/21\\), os fatores são \\(19/21\\) e \\(-19/21\\), e \\((19/21)^{30} \\approx 0{,}05\\): os 5% que faltavam depois de 30 passos.
+Em uma tigela, todos os autovalores são positivos, e a razão \\(\\kappa = \\lambda\_{\\max} / \\lambda\_{\\min}\\) é o **número de condição** (a letra é o kappa grego). Uma tigela redonda tem \\(\\kappa = 1\\). A ravina da figura da aula 11 era \\(L = \\frac{1}{2}(x^2 + k y^2)\\), com alongamento \\(k\\). A hessiana dela é diagonal, com 1 e \\(k\\), e \\(\\kappa = k\\). Com \\(k = 20\\) e a melhor learning rate fixa, \\(2/21\\), os fatores são \\(19/21\\) e \\(-19/21\\), e \\((19/21)^{30} \\approx 0{,}05\\): os 5% que faltavam depois de 30 passos.
 
 Nos aluguéis da aula 11, a hessiana do MSE tem autovalores perto de 6.635 e 0,18 (calculei com a `eigh`), e \\(\\kappa\\) passa de 37 mil. O maior impõe \\(\\eta < 2 / 6.635 \\approx 0{,}0003\\). Com \\(\\eta = 0{,}0001\\), a direção plana encolhe por 0,999982 a cada passo, e depois de 100 mil passos ainda sobram 17% da distância: era o \\(b\\) parado em 381. Normalizar a área derruba \\(\\kappa\\) para 2,9.
 
@@ -274,7 +276,7 @@ O último é esperar autovetores perpendiculares de qualquer matriz. Essa garant
 | autovalor \\(\\lambda\\) | por quanto essa direção é multiplicada |
 | \\(\\det(A - \\lambda I) = 0\\) | a equação que dá os autovalores |
 | \\(A^n\\mathbf{v} = \\lambda^n\\mathbf{v}\\) | aplicar \\(n\\) vezes eleva o autovalor a \\(n\\) |
-| power iteration | multiplicar e normalizar até sobrar a direção do maior autovalor |
+| power iteration | multiplicar e normalizar até sobrar a direção do autovalor de maior tamanho |
 | \\(A = Q\\Lambda Q^{\\top}\\) | matriz simétrica: autovetores perpendiculares em \\(Q\\), autovalores em \\(\\Lambda\\) |
 | hessiana \\(H\\) | tabela das derivadas segundas; os autovalores são curvaturas |
 | \\(\\eta < 2 / \\lambda\_{\\max}\\) | limite da learning rate em uma tigela |

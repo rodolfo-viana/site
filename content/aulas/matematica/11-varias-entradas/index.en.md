@@ -84,7 +84,7 @@ It is the little nudge from lesson 7, one for each input. Starting from \\((2, 1
 
 A trail map shows the landscape with **contour lines**. Each line connects points of the same altitude, and from one line to the next the altitude always changes by the same amount. That is why, where the lines are tightly packed, the climb is steep. Walking along a line, you go neither up nor down.
 
-The gradient is a list of two numbers, and you can draw it on the map as an arrow: so much sideways, so much upward. Drag the point:
+The gradient is a list of two numbers, and you can draw it on the map as an arrow: so much sideways, so much upward. The map below belongs to another function, \\(x^2 + 3y^2\\), with gradient \\((2x, \\; 6y)\\). Drag the point:
 
 {{ result_chart(id="mapa", title="Contour lines and the gradient", description="Interactive figure: contour lines of the function x squared plus 3 y squared, with a point you can drag. The gradient arrow crosses the contour lines at a right angle. At the point (2, 1), the gradient is (4, 6).") }}
 
@@ -102,7 +102,7 @@ The solid arrow is the gradient, and the dashed one points the opposite way. You
 
 Adding up the effects works for small moves, and a step of length 1 may not be small. Picture every step in the table shrunk a hundred times: the climbs shrink along with it, and the comparison between directions stays the same.
 
-The fourth row wins. The step \\((0.6, \\; 0.8)\\) is \\((3, 4)\\) itself divided by 5, so it points the same way. The last row is the contour line: walking at a right angle to the gradient doesn't change the height. The proof for any direction uses the dot product, a topic of the next module.
+The fourth row wins. The step \\((0.6, \\; 0.8)\\) is \\((3, 4)\\) itself divided by 5, so it points the same way. The last row follows the contour line: at a right angle to the gradient, the predicted climb is zero. In a large step a difference is left over, because the line bends and the step goes straight. The proof for any direction uses the dot product, a topic of the next module.
 
 # Going down with two parameters
 
@@ -196,7 +196,7 @@ Fill in the table:
 w = \\frac{49{,}000}{1{,}750} = 28 \\qquad\\qquad b = 2{,}000 - 28 \\cdot 55 = 460
 \\]
 
-It is the line from lesson 2, exact, in a single calculation. This is called the method of **least squares**. It works for linear regression because the equations are simple. For a neural network there is no formula like this, and what is left is going down step by step.
+It is the line from lesson 2, exact, in a single calculation. This is called the method of **least squares**. It works for linear regression because the equations are simple. All it asks is that the \\(x\_i\\) are not all the same. If the six apartments had 55 m², the sum at the bottom would be zero, and the data would say nothing about the slope: every line through the mean rent at 55 would have the same MSE. For a neural network there is no formula like this, and what is left is going down step by step.
 
 # Ravines
 

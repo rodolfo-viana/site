@@ -42,7 +42,7 @@ The job of this lesson is to find a function that takes any scores and returns a
 \\frac{2}{2} = 1 \\qquad \\frac{1}{2} = 0.5 \\qquad \\frac{-1}{2} = -0.5
 \\]
 
-The sum is 1, but the duck got a −50% chance. That won't do. Dividing by the total only works if the inputs are all positive or zero, with at least one positive.
+The sum is 1, but the duck got a −50% chance. That won't do. With other scores, the total itself can be zero. And when all of them are negative, the numbers add up to 1 but the order is reversed: −1 and −3 become 0.25 and 0.75, and the worse score gets the larger chance. Dividing by the total is only safe when the inputs are positive or zero, with at least one positive.
 
 **Cut the negatives first.** You know a function that replaces negatives with zero, ReLU. The scores become 2, 1 and 0, the total is 3, and the probabilities are 0.67, 0.33 and 0. Both rules hold now, but other defects appeared. The duck got a probability of exactly zero, and the \\(-\\ln(0)\\) of the loss doesn't exist. A score of −1 and one of −100 give the same result. And if all the scores are negative, the total is zero and the division can't be done.
 
@@ -186,9 +186,11 @@ If it was a dog, \\(-\\ln(0.259) \\approx 1.35\\). If it was a duck, \\(-\\ln(0.
 
 The exponential of the softmax and the logarithm of the loss partly cancel, and the score of the correct class is left. The second term is the same whichever class is correct: here, \\(\\ln(10.475) \\approx 2.349\\). Check with the cat: \\(-2 + 2.349 = 0.349\\).
 
-To lower this loss, the correct score has to pull away from the others: either it goes up or they go down. Training does both at the same time.
+To lower this loss, the correct score has to pull away from the others: either it goes up or they go down. Training pushes both ways at the same time.
 
-This form is also safer on the computer, which is why PyTorch's `CrossEntropyLoss` asks for the logits and does the softmax internally. If you apply a softmax before calling it, it will be applied twice. The code runs, the loss even goes down, and the model learns worse without a single error message.
+This form is also safer on the computer. With scores 0 and −800 and the second class correct, the computed softmax returns 0 for it, because \\(e^{-800}\\) is too small for the computer to store, and the log of 0 ruins the training (lesson 4). With the form above, the loss is \\(800 + \\ln(e^0 + e^{-800}) \\approx 800\\). With high scores, subtract the largest one first, as in the trick above. Scores 1,000 and 999 would overflow the exponentials. Subtract 1,000 and they become 0 and −1, and, with the first class correct, the loss is \\(\\ln(e^0 + e^{-1}) \\approx 0.313\\).
+
+That is why PyTorch's `CrossEntropyLoss` asks for the logits and does the softmax internally. If you apply a softmax before calling it, it will be applied twice. The code runs, the loss even goes down, and the model learns worse without a single error message.
 
 # 70% of what?
 

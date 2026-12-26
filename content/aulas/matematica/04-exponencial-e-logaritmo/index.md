@@ -121,7 +121,7 @@ Todo logaritmo é um expoente. Se você travar em um, reescreva como potência:
 
 As duas últimas linhas mostram o sinal: o log de 1 é zero em qualquer base, e, com base maior que 1, o log de um número entre 0 e 1 é negativo.
 
-O domínio são só os números positivos. Nenhum expoente faz \\(2^?\\) dar zero ou dar −8. Em código, `log(0)` vira `-inf` ou um erro, e essa é uma causa comum de `nan` no meio de um treino.
+O domínio são só os números positivos. Nenhum expoente faz \\(2^?\\) dar zero ou dar −8. A base também tem de ser positiva, e diferente de 1: como \\(1^?\\) dá sempre 1, a pergunta não teria uma resposta só. Em código, `log(0)` vira `-inf` ou um erro, e essa é uma causa comum de `nan` no meio de um treino.
 
 Com base \\(e\\), o logaritmo se chama **natural** e se escreve \\(\\ln\\). As duas funções são inversas:
 
@@ -178,7 +178,7 @@ Isso muda a leitura de muita figura de paper. Se só o eixo vertical é logarít
 
 ## Produtos que somem
 
-Uma probabilidade é um número de 0 a 1 que mede a chance de algo acontecer: 0 é impossível, 1 é certeza, e uma moeda dá cara com probabilidade 0,5. A probabilidade de várias coisas independentes acontecerem juntas é o produto das probabilidades. Independentes quer dizer que o resultado de uma não muda as chances da outra, assunto do módulo de probabilidade. Duas moedas dão cara as duas com probabilidade \\(0{,}5 \\cdot 0{,}5 = 0{,}25\\).
+Uma probabilidade é um número de 0 a 1 que mede a chance de algo acontecer. Por enquanto, leia 0 como impossível e 1 como certeza (a aula 26 corrige um detalhe disso). Uma moeda dá cara com probabilidade 0,5. A probabilidade de várias coisas independentes acontecerem juntas é o produto das probabilidades. Independentes quer dizer que o resultado de uma não muda as chances da outra, assunto do módulo de probabilidade. Duas moedas dão cara as duas com probabilidade \\(0{,}5 \\cdot 0{,}5 = 0{,}25\\).
 
 Um modelo de linguagem dá uma probabilidade a cada palavra, levando em conta as anteriores, e a do texto inteiro é o produto delas. As palavras de um texto não são independentes, mas o produto continua valendo, porque cada probabilidade já considera o que veio antes. A aula 24 mostra por quê. Com 400 palavras, cada uma com probabilidade 0,1, o produto é \\(0{,}1^{400} = 10^{-400}\\). O `float` do Python, que é um `float64`, não consegue guardar um número tão perto de zero. O menor valor positivo que ele aceita é da ordem de \\(10^{-324}\\). A conta devolve 0, e a informação se perde.
 
@@ -261,7 +261,7 @@ O último acontece em gráficos: comparar alturas em escala logarítmica como se
 | \\(C \\cdot a^x\\) | começa em \\(C\\) e multiplica por \\(a\\) a cada passo |
 | \\(e\\) | constante, aproximadamente 2,718 |
 | \\(e^x\\) ou \\(\\exp(x)\\) | exponencial de base \\(e\\), sempre positiva |
-| \\(\\log\_a(x)\\) | o expoente que leva \\(a\\) até \\(x\\) |
+| \\(\\log\_a(x)\\) | o expoente que leva \\(a\\) até \\(x\\), com \\(a\\) positivo e diferente de 1 |
 | \\(\\ln(x)\\) | logaritmo de base \\(e\\), só para \\(x > 0\\) |
 | \\(\\ln(xy) = \\ln(x) + \\ln(y)\\) | multiplicação vira soma |
 | \\(-\\ln(p)\\) | loss pequena se \\(p\\) está perto de 1, grande se está perto de 0 |

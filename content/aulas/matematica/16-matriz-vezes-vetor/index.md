@@ -139,7 +139,7 @@ R(\\mathbf{a} + \\mathbf{b}) = R\\mathbf{a} + R\\mathbf{b} \\qquad\\qquad R(c \\
 
 Uma função com essas duas propriedades se chama **linear**, e toda matriz é uma. É a "função linear" da nota de vocabulário da aula 2, aquela sem o \\(b\\).
 
-As duas propriedades também mostram o que uma matriz sozinha não consegue fazer. Encomenda zero dá lista zero, sempre, então não há como cobrar uma taxa fixa. E o dobro da entrada dá sempre o dobro da saída, então não há quina nem teto. Uma rede precisa das duas coisas, e por isso uma camada tem outras peças além da matriz.
+As duas propriedades também mostram o que uma matriz sozinha não consegue fazer. Encomenda zero dá lista zero, sempre, então não há como cobrar uma taxa fixa. E o dobro da entrada dá sempre o dobro da saída, então não há quina nem teto. Por isso uma camada costuma ter duas peças além da matriz: uma soma, que desloca a saída, e uma função que não é linear.
 
 ## Duas matrizes que você vai rever
 
@@ -275,7 +275,7 @@ O segundo é multiplicar posição por posição e esquecer a soma. Cada item de
 
 O terceiro é ler `Linear(2, 3)` e esperar uma matriz \\(2 \\times 3\\). A matriz tem uma linha por saída, então é \\(3 \\times 2\\). Na dúvida, imprima o formato.
 
-O último é chamar a camada inteira de linear. A parte \\(W\\mathbf{x}\\) é. O viés tira a saída do zero quando a entrada é zero, e a ativação põe uma quina em cada neurônio. Sem a quina, empilhar camadas não adiantaria nada, como a aula 3 mostrou com retas.
+O último é chamar a camada inteira de linear. A parte \\(W\\mathbf{x}\\) é. O viés tira a saída do zero quando a entrada é zero, e a ativação põe uma quina ou uma curva em cada neurônio. Sem a ativação, empilhar camadas não adiantaria nada, como a aula 3 mostrou com retas.
 
 # Resumo
 
