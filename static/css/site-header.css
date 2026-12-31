@@ -100,7 +100,7 @@ header.site-header a:hover,
   top: 100%;
   right: 15px;
   box-sizing: border-box;
-  width: 15rem;
+  width: 18rem;
   max-height: calc(100dvh - var(--site-header-height));
   overflow-y: auto;
   padding: 0.5rem 1rem;
