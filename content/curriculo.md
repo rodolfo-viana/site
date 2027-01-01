@@ -11,6 +11,7 @@ back_to_top = true
 +++
 
 # Informações pessoais
+
 Rodolfo Viana<br />
 São Paulo, Brasil<br />
 [E-mail](mailto:eu@rodolfoviana.com.br) / [LinkedIn](https://www.linkedin.com/in/rodolfoviana/) / [GitHub](https://github.com/rodolfo-viana) / [Lattes](https://lattes.cnpq.br/9571452574404221) / [ORCID](https://orcid.org/0009-0008-1356-5699)
@@ -27,7 +28,7 @@ No mestrado, pesquisa a confiabilidade da segmentação de gliomas em imagens de
 [agosto de 2021 — presente]
 
 > Desenvolvimento e operação de pipelines de ETL e automações, com suporte a mais de 200 processos e foco na disponibilidade, integridade e eficiência dos dados.
-> 
+>
 > - Liderou projeto de otimização da infraestrutura de dados, com ações que reduziram o tempo de processamento em **63%**, aumentaram a performance de entrada e saída (IOPS) em **88%** e geraram **67%** de economia nos custos mensais.
 > - Deu mentoria e treinamento a mais de **10 profissionais**, aprimorando suas habilidades técnicas.
 > - Desenvolve aplicações de web scraping e parsers para ingestão de dados externos e realiza análises de consistência e confiabilidade dos dados.
@@ -36,7 +37,7 @@ No mestrado, pesquisa a confiabilidade da segmentação de gliomas em imagens de
 [janeiro — novembro de 2026]
 
 > Docência em cursos de graduação em Inteligência Artificial e demais áreas de TI.
-> 
+>
 > - Ministrou as disciplinas "Sistemas Autônomos e Agentes Inteligentes" e "Introdução à Inteligência Artificial".
 > - Planejou e elaborou materiais didáticos, aulas, atividades avaliativas e materiais de apoio.
 
@@ -49,7 +50,7 @@ No mestrado, pesquisa a confiabilidade da segmentação de gliomas em imagens de
 [dezembro de 2018 — agosto de 2021]
 
 > Aplicação de ciência de dados à produção jornalística, à inteligência de negócios e à personalização de conteúdo.
-> 
+>
 > - Concebeu e implementou sistema responsável por fornecer estatísticas em tempo real de SARS-CoV-2 para mais de **500 jornalistas**, expandindo a cobertura de notícias e aumentando o engajamento dos telespectadores em **41%**.
 > - Desenvolveu e implementou modelos preditivos, incluindo algoritmos de classificação e redes neurais, para business intelligence e personalização de conteúdo.
 > - Liderou o desenvolvimento de pipelines de ETL e processos de web scraping em larga escala e realizou análises exploratórias e modelagem estatística para apoiar pautas e planejamento editorial.
@@ -59,14 +60,14 @@ No mestrado, pesquisa a confiabilidade da segmentação de gliomas em imagens de
 ⟶ Mestrado em Ciência da Computação @ [IBILCE/Unesp](https://www.ibilce.unesp.br/)<br />
 [2025 — em andamento]
 
-> Dissertação [em desenvolvimento]: *SCoRe-Glioma: fusão guiada por risco para segmentação de tumor cerebral*
+> Dissertação [em desenvolvimento]: _SCoRe-Glioma: fusão guiada por risco para segmentação de tumor cerebral_
 >
 > Orientação: Prof Dr Wallace Correa de Oliveira Casaca
 
 ⟶ MBA em Data Science e Analytics @ [Esalq/USP](https://www.esalq.usp.br/)<br />
 [2022 — 2023]
 
-> Monografia: *[Detecção de anomalias em gastos de deputados estaduais de São Paulo usando K-Means](/projetos/alesp-kmeans/)* 
+> Monografia: _[Detecção de anomalias em gastos de deputados estaduais de São Paulo usando K-Means](/publicacoes/alesp-kmeans/)_
 >
 > Orientação: Profª Drª Ana Julia Righetto
 

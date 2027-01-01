@@ -10,6 +10,7 @@ back_to_top = true
 +++
 
 # Personal info
+
 Rodolfo Viana<br />
 São Paulo, Brazil<br />
 [Email](mailto:eu@rodolfoviana.com.br) / [LinkedIn](https://www.linkedin.com/in/rodolfoviana/) / [GitHub](https://github.com/rodolfo-viana) / [Lattes](https://lattes.cnpq.br/9571452574404221) / [ORCID](https://orcid.org/0009-0008-1356-5699)
@@ -58,14 +59,14 @@ His master's research investigates the reliability of glioma segmentation in mag
 ⟶ M.Sc. in Computer Science @ [IBILCE/UNESP](https://www.ibilce.unesp.br/)<br />
 [2025 — in progress]
 
-> Master's thesis [in progress]: *SCoRe-Glioma: risk-guided fusion for brain tumor segmentation*
+> Master's thesis [in progress]: _SCoRe-Glioma: risk-guided fusion for brain tumor segmentation_
 >
 > Advisor: Prof. Wallace Correa de Oliveira Casaca, PhD
 
 ⟶ MBA in Data Science and Analytics @ [ESALQ/USP](https://www.esalq.usp.br/)<br />
 [2022 — 2023]
 
-> Capstone project: *[Anomaly detection in São Paulo state deputies' expenses using K-Means](/en/projetos/alesp-kmeans/)*
+> Capstone project: _[Anomaly detection in São Paulo state deputies' expenses using K-Means](/en/publicacoes/alesp-kmeans/)_
 >
 > Advisor: Prof. Ana Julia Righetto, PhD
 
