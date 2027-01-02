@@ -2,10 +2,10 @@
 title = "Paired Decomposition of Lesion-Wise Dice Differences in Glioma MRI Segmentation"
 journal = "IEEE Access"
 publisher = "IEEE"
-date = 2026-12-25
-year = 2026
-volume = "14"
-#pages = "18912--18936"
+date = 2027-01-01
+year = 2027
+volume = "15"
+pages = "682--698"
 doi = "10.1109/ACCESS.2026.3768469"
 access = "gold"
 article_url = "https://ieeexplore.ieee.org/document/11868083"
